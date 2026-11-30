@@ -8,7 +8,9 @@ less conserved, <1 slower/more conserved). No fabrication.
 Conservation directionality ONCE: **higher = more conserved.**
 - `site_rate_raw`   : IQ-TREE raw rate preserved.
 - `conservation_raw`: preserved raw site rate (as produced).
-- `conservation_score`: higher=more conserved = inverse rate (1/rate, rate>0).
+- `conservation_score`: higher=more conserved = **negated rate (−rate)** (decision c,
+  2026-11-29). Finite for every site; invariant sites (rate 0) get the maximum, 0.
+  Replaces 1/rate, which was undefined at rate 0 and dropped the most conserved sites.
 - `conservation_norm`: min-max of conservation_score over reference residues.
 - Shannon-entropy baseline retained separately (conservation_entropy).
 Merged with locked `residue_mapping.tsv` (P69441==4AKE-A==1AKE-A; unmapped/gaps
@@ -97,7 +99,7 @@ def main():
     for m in mapping:
         col = int(m["alignment_column"]); resnum = m["pdb_resseq"]; aa = m["aa"]
         rate = rates.get(col)
-        score = (1.0 / rate) if (rate and rate > 0) else float("nan")
+        score = -rate if rate is not None else float("nan")   # decision c: −rate
         rows.append(dict(residue_id=m.get("column_id", f"ref{resnum}"), alignment_column=col,
                          aa=aa, reference_resnum=resnum, site_rate_raw=rate,
                          conservation_raw=rate, conservation_score=score,

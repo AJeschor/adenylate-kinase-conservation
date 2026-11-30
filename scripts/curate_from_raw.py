@@ -67,6 +67,12 @@ def main() -> int:
             seen.add(seq)
             records.append((acc, name, org, taxid, seq))
 
+    # Output sorted by accession. Exact-duplicate removal above keeps the FIRST
+    # occurrence in raw-TSV (UniProt) order; only the written order is sorted.
+    # This reproduces the stored v1 file curated_adk_v1.fasta, which had been
+    # sorted in an unrecorded manual step (found 2026-11-29). CD-HIT breaks
+    # length ties by input order, so this order is part of the method.
+    records.sort(key=lambda r: r[0])
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w") as o:
         for acc, name, org, taxid, seq in records:
@@ -85,7 +91,7 @@ def main() -> int:
         "tsv_file": "", "tsv_sha256": "",
         "fasta_file": str(out), "fasta_sha256": out_sha,
         "taxon_scope": "Bacteria (tax_id:2)", "reviewed_status": "reviewed (Swiss-Prot)",
-        "filters_applied": "D2: length150-250; PF00406; no ambiguous/non-std AA; no exact-seq dup; pre-CD-HIT",
+        "filters_applied": "D2: length150-250; PF00406; no ambiguous/non-std AA; no exact-seq dup (first in TSV order kept); output sorted by accession; pre-CD-HIT",
         "notes": f"scripts/curate_from_raw.py; in={n_in} len_fail={n_len} noPF00406={n_fam} amb={n_amb} dup={n_dup}; input_sha256={in_sha}",
     }
     man = Path(args.manifest); man.parent.mkdir(parents=True, exist_ok=True)

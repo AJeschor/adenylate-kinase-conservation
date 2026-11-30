@@ -15,6 +15,7 @@ Usage:
 import argparse
 import hashlib
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -44,38 +45,54 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def query_uniprot(query: str, size: int, fields: str) -> list[dict]:
-    params = {
-        "query": query,
-        "format": "tsv",
-        "fields": fields,
-        "size": str(size),
-    }
-    url = UNIPROT_BASE + "?" + parse.urlencode(params)
-    print(f"Querying UniProt: {url}")
+def _get(url: str):
     req = request.Request(url, headers={"User-Agent": "adk-conservation-plan/1.0"})
     try:
-        with request.urlopen(req, timeout=60) as resp:
+        with request.urlopen(req, timeout=120) as resp:
             if resp.status != 200:
                 raise RuntimeError(f"UniProt returned HTTP {resp.status}")
-            text = resp.read().decode("utf-8")
+            return resp.read().decode("utf-8"), dict(resp.headers)
     except HTTPError as e:
         body = e.read().decode("utf-8", errors="replace")[:500]
         raise RuntimeError(f"UniProt HTTP error {e.code}: {body}") from e
     except URLError as e:
         raise RuntimeError(f"UniProt URL error: {e}") from e
 
-    lines = text.strip().split("\n")
-    if not lines or not lines[0]:
-        return []
-    header = lines[0].split("\t")
-    records = []
-    for line in lines[1:]:
-        parts = line.split("\t")
-        if len(parts) != len(header):
-            continue
-        records.append(dict(zip(header, parts)))
-    return records
+
+def query_uniprot(query: str, size: int, fields: str):
+    """Retrieve ALL results, following UniProt's `Link: <...>; rel="next"` cursor pagination.
+
+    `size` is the page size (UniProt maximum 500). Returns (records, total, release).
+    Raises if the number of records differs from UniProt's `x-total-results`.
+    (Before 2026-11-29 this function fetched a single page, which truncated the
+    695-entry result set to 500; see reports/reviews/analysis-decisions-2026-11-29.md.)
+    """
+    params = {"query": query, "format": "tsv", "fields": fields, "size": str(size)}
+    url = UNIPROT_BASE + "?" + parse.urlencode(params)
+    header, records, total, release, pages = None, [], None, None, 0
+    while url:
+        print(f"Querying UniProt: {url}")
+        text, hdrs = _get(url)
+        h = {k.lower(): v for k, v in hdrs.items()}
+        total = int(h.get("x-total-results", "-1")) if total is None else total
+        release = release or h.get("x-uniprot-release")
+        lines = text.rstrip("\n").split("\n")
+        if header is None:
+            header = lines[0].split("\t")
+        elif lines[0].split("\t") != header:
+            raise RuntimeError("TSV header changed between pages")
+        for line in lines[1:]:
+            parts = line.split("\t")
+            if len(parts) != len(header):
+                raise RuntimeError(f"malformed TSV line on page {pages + 1}: {line[:80]}")
+            records.append(dict(zip(header, parts)))
+        pages += 1
+        m = re.search(r'<([^>]+)>;\s*rel="next"', h.get("link", ""))
+        url = m.group(1) if m else None
+    if total != len(records):
+        raise RuntimeError(f"retrieved {len(records)} records but UniProt reports {total}")
+    print(f"Retrieved {len(records)} records in {pages} page(s); x-total-results={total}; release={release}")
+    return records, total, release
 
 
 def write_tsv(records: list[dict], path: Path) -> None:
@@ -124,7 +141,8 @@ def append_manifest_row(manifest_path: Path, row: dict) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--size", type=int, default=500, help="max records to retrieve")
+    ap.add_argument("--size", type=int, default=500, help="page size (UniProt max 500); all pages are fetched")
+    ap.add_argument("--dataset-id", default="DS-001", help="manifest dataset ID for this retrieval")
     ap.add_argument("--out", default="data/raw", help="output directory")
     ap.add_argument("--manifest", default="manifests/datasets.tsv", help="manifest path")
     args = ap.parse_args()
@@ -132,8 +150,7 @@ def main() -> int:
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    records = query_uniprot(DEFAULT_QUERY, args.size, FIELDS)
-    print(f"Retrieved {len(records)} records from UniProt")
+    records, total, release = query_uniprot(DEFAULT_QUERY, args.size, FIELDS)
 
     if not records:
         print("No records retrieved; nothing written.", file=sys.stderr)
@@ -161,7 +178,7 @@ def main() -> int:
         )
 
     manifest_row = {
-        "dataset_id": "DS-001",
+        "dataset_id": args.dataset_id,
         "dataset_type": "raw",
         "source_database": "UniProtKB",
         "source_url": UNIPROT_BASE,
@@ -175,7 +192,8 @@ def main() -> int:
         "taxon_scope": "Bacteria (tax_id:2)",
         "reviewed_status": "reviewed (Swiss-Prot)",
         "filters_applied": "reviewed:true; bacteria; adenylate kinase name/gene",
-        "notes": "Stage B1 primary retrieval; length distribution printed for D2 length rule",
+        "notes": f"Stage B1 retrieval; all pages (x-total-results={total}); UniProt release {release}",
+        "uniprot_release": release, "total_results": total,
     }
     append_manifest_row(Path(args.manifest), manifest_row)
     print(f"Appended manifest row to {args.manifest}")

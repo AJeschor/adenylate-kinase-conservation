@@ -55,12 +55,13 @@ def classify(rsa):
         return "partially_exposed"
     return "exposed"
 
-def prep_chainA(src_pdb, out_pdb):
-    """Chain A only; remove ligands/waters; handle altloc (keep blank/'A'); no modeling."""
+def prep_chainA(src_pdb, out_pdb, chains=("A",)):
+    """Protein ATOM records of `chains` (default chain A only; None = all chains of the
+    asymmetric unit); remove ligands/waters (HETATM); altloc blank/'A'; no modeling."""
     kept = []
     for line in open(src_pdb):
         if line.startswith("ATOM"):
-            if line[21] != "A":
+            if chains is not None and line[21] not in chains:
                 continue
             altloc = line[16]
             if altloc not in (" ", "A", ""):
@@ -80,6 +81,9 @@ def main():
     ap.add_argument("--out-combined", required=True)  # conservation_rsa_combined.tsv
     ap.add_argument("--work", default="data/processed/goal5_work")
     ap.add_argument("--gap-threshold", type=float, default=GAP_EXCLUSION_THRESHOLD)
+    ap.add_argument("--annotation", default=None, help="annotation_mapped.tsv; provides the domain column")
+    ap.add_argument("--assembly", choices=["chainA", "au"], default="chainA",
+                    help="chainA = isolated chain A (primary, decision g); au = full asymmetric unit, chain A reported (sensitivity)")
     args = ap.parse_args()
 
     import freesasa  # FreeSASA python module (2.2.1); not CLI
@@ -92,13 +96,16 @@ def main():
         probe = 1.4
 
     def rsa_for(pdb, tag):
-        clean = os.path.join(args.work, f"{tag}_chainA_nolig_altloc.pdb")
-        prep_chainA(pdb, clean)
+        suffix = "chainA" if args.assembly == "chainA" else "AU"
+        clean = os.path.join(args.work, f"{tag}_{suffix}_nolig_altloc.pdb")
+        prep_chainA(pdb, clean, chains=("A",) if args.assembly == "chainA" else None)
         struct = freesasa.Structure(clean)
         result = freesasa.calc(struct, params)
         areas = result.residueAreas()
         per_res = {}
         for chain, residues in areas.items():
+            if chain != "A":
+                continue   # AU mode: partner chains only occlude; report chain A
             for num, area in residues.items():
                 try:
                     resnum = int(num)
@@ -132,7 +139,9 @@ def main():
                 rsa = r["rsa"]
                 clamped = None
                 qc = "PASS"
-                if rsa is None:
+                if r["aa"] == "X":
+                    qc = "NONSTANDARD_RESIDUE"
+                elif rsa is None:
                     qc = "NO_MAXASA"
                 else:
                     clamped = min(1.0, max(0.0, rsa))
@@ -149,6 +158,11 @@ def main():
                 o.write("\t".join(str(x) for x in row) + "\n")
 
     # --- conservation_rsa_combined.tsv (reference-state RSA primary; DeltaRSA contextual) ---
+    domains = {}
+    if args.annotation:
+        with open(args.annotation) as fh:
+            for r in csv.DictReader(fh, delimiter="\t"):
+                domains[int(r["reference_resnum"])] = r["domain"]
     conservation = {}
     if args.conservation and os.path.exists(args.conservation):
         with open(args.conservation) as fh:
@@ -200,8 +214,8 @@ def main():
                    ("" if rsa_open is None else round(rsa_open, 4)),
                    ("" if rsa_closed is None else round(rsa_closed, 4)),
                    ("" if delta is None else round(delta, 4)),
-                   classify(rsa_open), con.get("domain", ""), MAXASA_SOURCE,
-                   "PASS", "yes" if included else "no", exclude_reason]
+                   classify(rsa_open), domains.get(num, con.get("domain", "")), MAXASA_SOURCE,
+                   ("PASS" if included else "EXCLUDED"), "yes" if included else "no", exclude_reason]
             o.write("\t".join(str(x) for x in row) + "\n")
 
     print(f"Goal5 RSA: FreeSASA probe={probe}; total SASA open={tot_open:.1f} closed={tot_closed:.1f}; "
