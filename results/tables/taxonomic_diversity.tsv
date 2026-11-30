@@ -1,0 +1,5 @@
+set	n	distinct_taxids	distinct_organisms	distinct_genera	top_genus	top5_genera
+full curated pool (389)	389	389	389	215	Clostridium (12; 3.1%)	Clostridium 12; Streptococcus 11; Rickettsia 9; Neisseria 9; Prochlorococcus 8
+primary: CD-HIT-90% + P69441 (278)	278	278	278	207	Clostridium (8; 2.9%)	Clostridium 8; Prochlorococcus 6; Corynebacterium 6; Streptococcus 5; Chlamydia 4
+CD-HIT-80% + P69441 (225)	225	225	225	186	Clostridium (6; 2.7%)	Clostridium 6; Prochlorococcus 6; Chlorobium 4; Synechococcus 4; Chlamydia 4
+CD-HIT-70% + P69441 (168)	168	168	168	149	Prochlorococcus (4; 2.4%)	Prochlorococcus 4; Buchnera 4; Campylobacter 3; Synechococcus 3; Clostridium 3

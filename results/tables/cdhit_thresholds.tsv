@@ -1,0 +1,4 @@
+threshold	clusters	singletons	largest_cluster	median_size	p69441_is_representative	p69441_cluster_rep	p69441_identity_to_rep	p69441_cluster_size	analysis_set
+90%	277	218	9	1	no	A4W7F8	95.79	7	278
+80%	224	159	17	1	no	A1JNB1	86.45	17	225
+70%	167	104	37	1	no	Q65UF7	72.9	37	168

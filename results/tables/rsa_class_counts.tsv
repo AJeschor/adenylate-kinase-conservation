@@ -1,0 +1,9 @@
+structure	domain	n	buried	partially_exposed	exposed	median_rsa	rsa_gt_1
+4AKE	all	214	61	36	117	0.286	0
+4AKE	CORE	146	48	25	73	0.249	0
+4AKE	NMP	30	4	8	18	0.336	0
+4AKE	LID	38	9	3	26	0.359	0
+1AKE	all	214	64	49	101	0.234	0
+1AKE	CORE	146	47	35	64	0.201	0
+1AKE	NMP	30	8	8	14	0.244	0
+1AKE	LID	38	9	6	23	0.293	0

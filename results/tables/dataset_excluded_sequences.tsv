@@ -1,0 +1,112 @@
+accession	entry_name	organism	length	reason
+P69442	KAD_ECO57	Escherichia coli O157:H7	214	exact duplicate of P69441
+P53398	KAD_STRGR	Streptomyces griseus	36	length outside 150-250 aa
+P43417	KAD_STRSC	Streptomyces scabiei	70	length outside 150-250 aa
+Q59628	KAD_NEIPH	Neisseria pharyngis	174	exact duplicate of Q59615
+P35141	KAD_STACA	Staphylococcus carnosus	40	length outside 150-250 aa
+B5R612	KAD_SALG2	Salmonella gallinarum (strain 287/91 / NCTC 13346)	214	exact duplicate of P0A1V4
+P0A0U6	KAD_NEIMA	Neisseria meningitidis serogroup A / serotype 4A (strain DSM 15465 / Z2491)	215	exact duplicate of P0DH56
+P9WKF4	KAD_MYCTO	Mycobacterium tuberculosis (strain CDC 1551 / Oshkosh)	181	exact duplicate of P9WKF5
+B5BD44	KAD_SALPK	Salmonella paratyphi A (strain AKU_12601)	214	exact duplicate of P0A1V4
+P65201	KAD_STAAM	Staphylococcus aureus (strain Mu50 / ATCC 700699)	215	exact duplicate of Q6GEK4
+P99062	KAD_STAAN	Staphylococcus aureus (strain N315)	215	exact duplicate of Q6GEK4
+Q5PFK8	KAD_SALPA	Salmonella paratyphi A (strain ATCC 9150 / SARB42)	214	exact duplicate of P0A1V4
+Q66DP7	KAD_YERPS	Yersinia pseudotuberculosis serotype I (strain IP32953)	214	exact duplicate of O69172
+Q6G792	KAD_STAAS	Staphylococcus aureus (strain MSSA476)	215	exact duplicate of Q6GEK4
+P65202	KAD_STAAW	Staphylococcus aureus (strain MW2)	215	exact duplicate of Q6GEK4
+Q2P743	KAD_XANOM	Xanthomonas oryzae pv. oryzae (strain MAFF 311018)	187	exact duplicate of Q5H4A4
+Q4QNJ1	KAD_HAEI8	Haemophilus influenzae (strain 86-028NP)	214	exact duplicate of P24323
+Q5M2D4	KAD_STRT2	Streptococcus thermophilus (strain ATCC BAA-250 / LMG 18311)	218	exact duplicate of Q5LXT2
+A1KT73	KAD_NEIMF	Neisseria meningitidis serogroup C / serotype 2a (strain ATCC 700532 / DSM 15464 / FAM18)	215	exact duplicate of P0DH56
+Q5HDX9	KAD_STAAC	Staphylococcus aureus (strain COL)	215	exact duplicate of Q6GEK4
+Q8DRD4	KAD_STRR6	Streptococcus pneumoniae (strain ATCC BAA-255 / R6)	212	exact duplicate of B8ZKQ1
+B0VSA9	KAD_ACIBS	Acinetobacter baumannii (strain SDF)	217	exact duplicate of B0V9Q9
+B5QU77	KAD_SALEP	Salmonella enteritidis PT4 (strain P125109)	214	exact duplicate of P0A1V4
+P65204	KAD_STRA5	Streptococcus agalactiae serotype V (strain ATCC BAA-611 / 2603 V/R)	212	exact duplicate of P65203
+Q5LGH0	KAD_BACFN	Bacteroides fragilis (strain ATCC 25285 / DSM 2151 / CCUG 4856 / JCM 11019 / LMG 10263 / NCTC 9343 / Onslow / VPI 2553 / EN-2)	189	exact duplicate of Q64XA6
+Q62HI0	KAD_BURMA	Burkholderia mallei (strain ATCC 23344)	220	exact duplicate of Q63WL6
+Q8PH23	KAD_XANC3	Xanthomonas citri pv. citri (strain 306)	187	exact duplicate of Q3BPM9
+A0Q713	KAD_FRATN	Francisella tularensis subsp. novicida (strain ATCC 15482 / CCUG 33449 / U112)	218	exact duplicate of Q14H66
+A3M3G1	KAD_ACIBT	Acinetobacter baumannii (strain ATCC 17978 / DSM 105126 / CIP 53.77 / LMG 1025 / NCDC KC755 / 5377)	217	exact duplicate of B0V9Q9
+A4TPA4	KAD_YERPP	Yersinia pestis (strain Pestoides F)	214	exact duplicate of O69172
+A5U0B9	KAD_MYCTA	Mycobacterium tuberculosis (strain ATCC 25177 / H37Ra)	181	exact duplicate of P9WKF5
+A5W880	KAD_PSEP1	Pseudomonas putida (strain ATCC 700007 / DSM 6899 / JCM 31910 / BCRC 17059 / LMG 24140 / F1)	216	exact duplicate of P0A137
+B0BBB5	KAD_CHLTB	Chlamydia trachomatis serovar L2b (strain UCH-1/proctitis)	245	exact duplicate of B0B9N6
+B1LJN2	KAD_ECOSM	Escherichia coli (strain SMS-3-5 / SECEC)	214	exact duplicate of P69441
+B2SGC2	KAD_FRATM	Francisella tularensis subsp. mediasiatica (strain FSC147)	218	exact duplicate of Q14H66
+B4TMG6	KAD_SALSV	Salmonella schwarzengrund (strain CVM19633)	214	exact duplicate of P0A1V4
+B5FLJ7	KAD_SALDC	Salmonella dublin (strain CT_02021853)	214	exact duplicate of P0A1V4
+B6I0C6	KAD_ECOSE	Escherichia coli (strain SE11)	214	exact duplicate of P69441
+B7GXT4	KAD_ACIB3	Acinetobacter baumannii (strain AB307-0294)	217	exact duplicate of B0V9Q9
+B9DYD0	KAD_CLOK1	Clostridium kluyveri (strain NBRC 12016)	217	exact duplicate of A5N4R8
+B9K8A7	KAD_THENN	Thermotoga neapolitana (strain ATCC 49049 / DSM 4359 / NBRC 107923 / NS-E)	220	exact duplicate of Q8GGL2
+C1CPA9	KAD_STRZT	Streptococcus pneumoniae (strain Taiwan19F-14)	212	exact duplicate of B8ZKQ1
+P49973	KAD_CORGL	Corynebacterium glutamicum (strain ATCC 13032 / DSM 20300 / JCM 1318 / BCRC 11384 / CCUG 27702 / LMG 3730 / NBRC 12168 / NCIMB 10025 / NRRL B-2784 / 534)	181	exact duplicate of A4QBP4
+Q0HHZ7	KAD_SHESM	Shewanella sp. (strain MR-4)	214	exact duplicate of A0KY01
+Q0TKG7	KAD_ECOL5	Escherichia coli O6:K15:H31 (strain 536 / UPEC)	214	exact duplicate of Q8FK84
+Q4UYC6	KAD_XANC8	Xanthomonas campestris pv. campestris (strain 8004)	187	exact duplicate of Q8P5P5
+Q72I25	KAD_THET2	Thermus thermophilus (strain ATCC BAA-163 / DSM 7039 / HB27)	186	exact duplicate of Q5SHQ9
+Q83G05	KAD_TROWT	Tropheryma whipplei (strain Twist) (Whipple's bacillus)	186	exact duplicate of Q83I60
+Q87ES6	KAD_XYLFT	Xylella fastidiosa (strain Temecula1 / ATCC 700964)	187	exact duplicate of B2I757
+A0R8K1	KAD_BACAH	Bacillus thuringiensis (strain Al Hakam)	216	exact duplicate of Q63H69
+A1B049	KAD_PARDP	Paracoccus denitrificans (strain Pd 1222)	218	exact duplicate of P10772
+A1KGL4	KAD_MYCBP	Mycobacterium bovis (strain BCG / Pasteur 1173P2)	181	exact duplicate of P9WKF5
+A2RNN2	KAD_LACLM	Lactococcus lactis subsp. cremoris (strain MG1363)	215	exact duplicate of P27143
+A3NS87	KAD_BURP0	Burkholderia pseudomallei (strain 1106a)	220	exact duplicate of Q63WL6
+A5UGF8	KAD_HAEIG	Haemophilus influenzae (strain PittGG)	214	exact duplicate of P24323
+A9L567	KAD_SHEB9	Shewanella baltica (strain OS195)	214	exact duplicate of B8E732
+B0BUN9	KAD_RICRO	Rickettsia rickettsii (strain Iowa)	212	exact duplicate of A8GT48
+B1IZC0	KAD_ECOLC	Escherichia coli (strain ATCC 8739 / DSM 1576 / NBRC 3972 / NCIMB 8545 / WDCM 00012 / Crooks)	214	exact duplicate of P69441
+B1JHN1	KAD_YERPY	Yersinia pseudotuberculosis serotype O:3 (strain YPIII)	214	exact duplicate of O69172
+B2IS63	KAD_STRPS	Streptococcus pneumoniae (strain CGSP14)	212	exact duplicate of Q97SU1
+B2U4S7	KAD_SHIB3	Shigella boydii serotype 18 (strain CDC 3083-94 / BS512)	214	exact duplicate of P69441
+B4SWY1	KAD_SALNS	Salmonella newport (strain SL254)	214	exact duplicate of P0A1V4
+B7I8U4	KAD_ACIB5	Acinetobacter baumannii (strain AB0057)	217	exact duplicate of B0V9Q9
+B7JKE1	KAD_BACC0	Bacillus cereus (strain AH820)	216	exact duplicate of Q63H69
+B7LV13	KAD_ESCF3	Escherichia fergusonii (strain ATCC 35469 / DSM 13698 / CCUG 18766 / IAM 14443 / JCM 21226 / LMG 7866 / NBRC 102419 / NCTC 12128 / CDC 0568-73)	214	exact duplicate of P69441
+B7MQI9	KAD_ECO81	Escherichia coli O81 (strain ED1a)	214	exact duplicate of Q8FK84
+B7NIF6	KAD_ECO7I	Escherichia coli O7:K1 (strain IAI39 / ExPEC)	214	exact duplicate of Q8FK84
+B9IZL5	KAD_BACCQ	Bacillus cereus (strain Q1)	216	exact duplicate of B7HQW5
+C0Q812	KAD_SALPC	Salmonella paratyphi C (strain RKS4594)	214	exact duplicate of P0A1V4
+C1ET60	KAD_BACC3	Bacillus cereus (strain 03BB102)	216	exact duplicate of Q63H69
+C4ZUS8	KAD_ECOBW	Escherichia coli (strain K12 / MC4100 / BW2952)	214	exact duplicate of P69441
+Q02W46	KAD_LACLS	Lactococcus lactis subsp. cremoris (strain SK11)	215	exact duplicate of P27143
+Q0HU97	KAD_SHESR	Shewanella sp. (strain MR-7)	214	exact duplicate of A0KY01
+Q1JJ40	KAD_STRPD	Streptococcus pyogenes serotype M2 (strain MGAS10270)	212	exact duplicate of Q1JE38
+Q3JVB1	KAD_BURP1	Burkholderia pseudomallei (strain 1710b)	220	exact duplicate of Q63WL6
+Q3KMP1	KAD_CHLTA	Chlamydia trachomatis serovar A (strain ATCC VR-571B / DSM 19440 / HAR-13)	245	exact duplicate of O84130
+Q72NI2	KAD_LEPIC	Leptospira interrogans serogroup Icterohaemorrhagiae serovar copenhageni (strain Fiocruz L1-130)	187	exact duplicate of Q9XD15
+Q73F75	KAD_BACC1	Bacillus cereus (strain ATCC 10987 / NRS 248)	216	exact duplicate of B7HQW5
+Q9PKR0	KAD_CHLMU	Chlamydia muridarum (strain MoPn / Nigg)	253	length outside 150-250 aa
+A1RIQ3	KAD_SHESW	Shewanella sp. (strain W3-18-1)	214	exact duplicate of A4Y7T5
+A1VYZ9	KAD_CAMJJ	Campylobacter jejuni subsp. jejuni serotype O:23/36 (strain 81-176)	192	exact duplicate of A8FL60
+A3MN48	KAD_BURM7	Burkholderia mallei (strain NCTC 10247)	220	exact duplicate of Q63WL6
+A4IYJ6	KAD_FRATW	Francisella tularensis subsp. tularensis (strain WY96-3418)	218	exact duplicate of Q14H66
+A7ZXD2	KAD_ECOHS	Escherichia coli O9:H4 (strain HS)	214	exact duplicate of P69441
+A9M3Q2	KAD_NEIM0	Neisseria meningitidis serogroup C (strain 053442)	215	exact duplicate of P0DH56
+B0BQN2	KAD_ACTPJ	Actinobacillus pleuropneumoniae serotype 3 (strain JL03)	214	exact duplicate of A3N1U8
+B0SSF7	KAD_LEPBP	Leptospira biflexa serovar Patoc (strain Patoc 1 / ATCC 23582 / Paris)	186	exact duplicate of B0SA26
+B2S658	KAD_BRUA1	Brucella abortus (strain S19)	194	exact duplicate of C0RJI0
+B5XJ57	KAD_STRPZ	Streptococcus pyogenes serotype M49 (strain NZ131)	212	exact duplicate of Q1JE38
+B6J8H9	KAD_COXB1	Coxiella burnetii (strain CbuK_Q154) (Coxiella burnetii (strain Q154))	231	exact duplicate of A9NBU5
+B7N927	KAD_ECOLU	Escherichia coli O17:K52:H18 (strain UMN026 / ExPEC)	214	exact duplicate of P69441
+B7UKF4	KAD_ECO27	Escherichia coli O127:H6 (strain E2348/69 / EPEC)	214	exact duplicate of Q8FK84
+B8D813	KAD_BUCAT	Buchnera aphidicola subsp. Acyrthosiphon pisum (strain Tuc7)	215	exact duplicate of P57556
+B8H4F5	KAD_CAUVN	Caulobacter vibrioides (strain NA1000 / CB15N) (Caulobacter crescentus)	191	exact duplicate of Q9A8T2
+C3P9S6	KAD_BACAA	Bacillus anthracis (strain A0248)	216	exact duplicate of Q63H69
+C5CC42	KAD_MICLC	Micrococcus luteus (strain ATCC 4698 / DSM 20030 / JCM 1464 / CCM 169 / CCUG 5858 / IAM 1056 / NBRC 3333 / NCIMB 9278 / NCTC 2665 / VKM Ac-2230) (Micrococcus lysodeikticus)	205	exact duplicate of P33107
+P0DB92	KAD_STRP3	Streptococcus pyogenes serotype M3 (strain ATCC BAA-595 / MGAS315)	212	exact duplicate of P0DB93
+Q02RF8	KAD_PSEAB	Pseudomonas aeruginosa (strain UCBPP-PA14)	215	exact duplicate of Q9HXV4
+Q0T7B1	KAD_SHIF8	Shigella flexneri serotype 5b (strain 8401)	214	exact duplicate of P69441
+Q1BD73	KAD_MYCSS	Mycobacterium sp. (strain MCS)	181	exact duplicate of A1UBR9
+Q48VS8	KAD_STRPM	Streptococcus pyogenes serotype M28 (strain MGAS6180)	212	exact duplicate of Q1JE38
+Q57CS9	KAD_BRUAB	Brucella abortus biovar 1 (strain 9-941)	194	exact duplicate of C0RJI0
+Q57S76	KAD_SALCH	Salmonella choleraesuis (strain SC-B67)	214	exact duplicate of P0A1V4
+Q5E6Q8	KAD_ALIF1	Aliivibrio fischeri (strain ATCC 700601 / ES114) (Vibrio fischeri)	214	exact duplicate of B5FBZ5
+Q6HPN7	KAD_BACHK	Bacillus thuringiensis subsp. konkukian (strain 97-27)	216	exact duplicate of Q63H69
+Q8CRI0	KAD_STAES	Staphylococcus epidermidis (strain ATCC 12228 / FDA PCI 1200)	215	exact duplicate of Q5HM20
+Q9KTB7	KAD_VIBCH	Vibrio cholerae serotype O1 (strain ATCC 39315 / El Tor Inaba N16961)	214	exact duplicate of C3LTN4
+A1V117	KAD_BURMS	Burkholderia mallei (strain SAVP1)	220	exact duplicate of Q63WL6
+A2S516	KAD_BURM9	Burkholderia mallei (strain NCTC 10229)	220	exact duplicate of Q63WL6
+A3PVF5	KAD_MYCSJ	Mycobacterium sp. (strain JLS)	181	exact duplicate of A1UBR9
+A4VSH4	KAD_STRSY	Streptococcus suis (strain 05ZYH33)	213	exact duplicate of A4VYR4

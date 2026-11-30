@@ -1,0 +1,5 @@
+alignment	file	sequences	columns	overall_gap_fraction	columns_gap_gt_0_5	reference_residues	ref_excluded_gap_gt_0.5	ref_excluded_gap_gt_0.3	ref_excluded_gap_gt_0.2
+primary MAFFT (278; FFT-NS-i)	data/processed/adk_nr90_ref_mafft.fasta	278	316	0.341	102	214	5	16	35
+MUSCLE 5.3 (278)	data/processed/sensitivity/adk_nr90_ref_muscle.fasta	278	343	0.393	129	214	5	13	32
+MAFFT CD-HIT-70% (168; L-INS-i)	data/processed/sensitivity/adk_nr70_ref_mafft.fasta	168	312	0.334	97	214	5	22	32
+MAFFT full pool (389; FFT-NS-i)	data/processed/sensitivity/adk_pool389_mafft.fasta	389	308	0.322	94	214	5	5	29

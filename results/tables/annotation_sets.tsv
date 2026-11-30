@@ -1,0 +1,85 @@
+reference_resnum	aa	domain	functional	dynamics_associated	flags	evidence_tier	annotation_confidence
+9	P	CORE	yes	no	p_loop,characterised_mutation	annotation	high
+10	G	CORE	yes	no	nucleotide_binding,p_loop,characterised_mutation	annotation	high
+11	A	CORE	yes	no	nucleotide_binding,p_loop	annotation	high
+12	G	CORE	yes	no	nucleotide_binding,p_loop	annotation	high
+13	K	CORE	yes	no	nucleotide_binding,p_loop,lys13,characterised_mutation	annotation	high
+14	G	CORE	yes	no	nucleotide_binding,p_loop	annotation	high
+15	T	CORE	yes	no	nucleotide_binding,p_loop	annotation	high
+30	S	NMP	no	yes		none	low
+31	T	NMP	yes	yes	nucleotide_binding	annotation	high
+32	G	NMP	no	yes		none	low
+33	D	NMP	no	yes		none	low
+34	M	NMP	no	yes		none	low
+35	L	NMP	no	yes		none	low
+36	R	NMP	yes	yes	nucleotide_binding,catalytic,conserved_arg_cluster	annotation	high
+37	A	NMP	no	yes		none	low
+38	A	NMP	no	yes		none	low
+39	V	NMP	no	yes		none	low
+40	K	NMP	no	yes		none	low
+41	S	NMP	no	yes		none	low
+42	G	NMP	no	yes		none	low
+43	S	NMP	no	yes		none	low
+44	E	NMP	no	yes		none	low
+45	L	NMP	no	yes		none	low
+46	G	NMP	no	yes		none	low
+47	K	NMP	no	yes		none	low
+48	Q	NMP	no	yes		none	low
+49	A	NMP	no	yes		none	low
+50	K	NMP	no	yes		none	low
+51	D	NMP	no	yes		none	low
+52	I	NMP	no	yes		none	low
+53	M	NMP	no	yes		none	low
+54	D	NMP	no	yes		none	low
+55	A	NMP	no	yes		none	low
+56	G	NMP	no	yes		none	low
+57	K	NMP	yes	yes	nucleotide_binding	annotation	high
+58	L	NMP	yes	yes	nucleotide_binding	annotation	high
+59	V	NMP	yes	yes	nucleotide_binding	annotation	high
+84	D	CORE	yes	no	catalytic,dgfpr_loop	annotation	high
+85	G	CORE	yes	no	nucleotide_binding,dgfpr_loop	annotation	high
+86	F	CORE	yes	no	nucleotide_binding,dgfpr_loop	annotation	high
+87	P	CORE	yes	no	nucleotide_binding,dgfpr_loop	annotation	high
+88	R	CORE	yes	no	nucleotide_binding,catalytic,dgfpr_loop,conserved_arg_cluster	annotation	high
+92	Q	CORE	yes	no	nucleotide_binding	annotation	high
+119	R	CORE	yes	no	nucleotide_binding	annotation	high
+122	G	LID	no	yes		none	low
+123	R	LID	yes	yes	nucleotide_binding,catalytic,conserved_arg_cluster	annotation	high
+124	R	LID	no	yes		none	low
+125	V	LID	no	yes		none	low
+126	H	LID	no	yes		none	low
+127	A	LID	no	yes		none	low
+128	P	LID	no	yes		none	low
+129	S	LID	no	yes		none	low
+130	G	LID	no	yes		none	low
+131	R	LID	no	yes		none	low
+132	V	LID	yes	yes	nucleotide_binding	annotation	high
+133	Y	LID	yes	yes	nucleotide_binding	annotation	high
+134	H	LID	no	yes		none	low
+135	V	LID	no	yes		none	low
+136	K	LID	no	yes		none	low
+137	F	LID	no	yes		none	low
+138	N	LID	no	yes		none	low
+139	P	LID	no	yes		none	low
+140	P	LID	no	yes		none	low
+141	K	LID	no	yes		none	low
+142	V	LID	no	yes		none	low
+143	E	LID	no	yes		none	low
+144	G	LID	no	yes		none	low
+145	K	LID	no	yes		none	low
+146	D	LID	no	yes		none	low
+147	D	LID	no	yes		none	low
+148	V	LID	no	yes		none	low
+149	T	LID	no	yes		none	low
+150	G	LID	no	yes		none	low
+151	E	LID	no	yes		none	low
+152	E	LID	no	yes		none	low
+153	L	LID	no	yes		none	low
+154	T	LID	no	yes		none	low
+155	T	LID	no	yes		none	low
+156	R	LID	yes	yes	nucleotide_binding,catalytic,conserved_arg_cluster	annotation	high
+157	K	LID	no	yes		none	low
+158	D	LID	yes	yes	d_orienting	inferred	medium
+159	D	LID	yes	yes	d_orienting	inferred	medium
+167	R	CORE	yes	no	nucleotide_binding,catalytic,conserved_arg_cluster	annotation	high
+200	K	CORE	yes	no	nucleotide_binding	annotation	high
