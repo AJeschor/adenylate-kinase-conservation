@@ -60,6 +60,11 @@ Gap rule (pre-registered 2026-11-29): `goal4_iqtree_conservation.py` defines `GA
 |---|---|
 | `run_sensitivity_inputs.sh` | CD-HIT-70%/80% + reference forcing; MAFFT (locked parameters) on the nr70 set and the 389 pool; MUSCLE 5.3 on the primary 278 set → `data/processed/sensitivity/` (RUN-010–012). **No conservation scoring and no statistics.** |
 
+## Results compendium
+| Script | Purpose |
+|---|---|
+| `compile_results.py` | Recomputes every descriptive and QC result from `data/` and writes `results/*.md` + `results/tables/*.tsv`, with status labels and source checksums, for the written Results section. It asserts consistency with earlier records and runs **no hypothesis tests**. Re-run after any pipeline change. |
+
 ## External tools (cited; see methods + references.bib)
 CD-HIT 4.8.1 `[@Fu2012CDHIT;@Li2006CDHIT]`; MAFFT 7.526 `[@Katoh2013MAFFT]`; **IQ-TREE 3.1.4 `[@Wong2026IQTREE3]` (+ ModelFinder, Kalyaanamoorthy et al. 2017 — not yet in references.bib)**; FreeSASA 2.2.1 `[@Mitternacht2016FreeSASA]`; mkdssp/DSSP 4.6.1 `[@Kabsch1983DSSP;@Touw2015DSSP]`; MUSCLE 5.3 `[@Edgar2022MUSCLE5]` (installed 2026-11-29; sensitivity); Rate4Site not used `[@Pupko2002Rate4Site]`.
 
