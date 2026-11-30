@@ -6,19 +6,22 @@
 
 | Test | Result | Record |
 |---|---|---|
-| CD-HIT 90% re-run (`-c 0.9 -n 5 -d 0`) reproduces RUN-004 representatives and `.clstr` byte-identically | pass | RUN-010 |
-| MAFFT re-run of the primary alignment in the conda env reproduces `adk_nr90_ref_mafft.fasta` (made with `tools/mafft-7.526`) | pass | RUN-011 |
-| `curate_from_raw.py` re-run (scratch) vs stored `curated_adk_v1.fasta` | records identical (same 389 headers + sequences); **not byte-identical** — stored file is sorted by accession (unrecorded step) | 2026-11-29 check; RUN-003 claimed set-level match |
-| `goal5_rsa.py` re-run (scratch) reproduces `rsa_per_state.tsv` exactly | pass | RUN-013 notes |
-| Regenerated full-AU DSSP files equal the legacy `goal5_work/{4AKE,1AKE}.dssp` (excluding header line) | pass | RUN-013 |
-| P69441 sequence identical to 4AKE and 1AKE chain A (1–214) | pass | inspection 2026-11-29 |
-| Explicit lock and pinned spec dry-run create (181 packages; spec re-solves to installed set) | pass | `manifests/software-versions.md` |
-| Previous lock (pre-2026-11-29) dry-run create | fail (no `@EXPLICIT`) | `manifests/software-versions.md` |
-| MUSCLE determinism (second run) | not tested | RUN-012 |
+| UniProt retrieval complete: records = `x-total-results` (695) | pass | RUN-014 (asserted in `curate_sequences.py`) |
+| v1 raw = first page of v2 raw, identical sequences | pass | this script |
+| `curate_from_raw.py` (with accession sort) reproduces the stored v1 `curated_adk_v1.fasta` byte-identically | pass | 2026-11-29 check; corrects RUN-003 |
+| CD-HIT input-order sensitivity (v1 data, 90%): unsorted vs sorted input | differs: 276 vs 277 clusters; 39 representatives differ → sorted order is part of the method | `reports/reviews/analysis-decisions-2026-11-29.md` |
+| CD-HIT 90% re-run reproduces RUN-004 outputs byte-identically (`-d 0`) | pass | RUN-010 |
+| MAFFT re-run reproduces the v1 primary alignment | pass | RUN-011 |
+| v2 isolated-chain RSA identical to v1 RSA | pass | this script |
+| v2 annotation table identical to v1 | pass | this script |
+| All 214 v2 primary conservation scores finite | pass | this script |
+| Regenerated full-AU DSSP files equal the legacy DSSP files | pass | RUN-013 |
+| Explicit lock and pinned spec dry-run create (181 packages) | pass | `manifests/software-versions.md` |
+| MUSCLE / IQ-TREE determinism (second run) | not tested | — |
 
 ## Checksum verification of recorded run outputs
 
-35 output files recorded in `manifests/runs.tsv`; **32 match**, 3 do not:
+105 output files recorded in `manifests/runs.tsv`: **102 match**, 3 do not.
 
 | Run | File | Recorded | Current | Match |
 |---|---|---|---|---|
@@ -26,7 +29,8 @@
 | RUN-009 | data/processed/goal4_iqtree.treefile | 04300dbc95a2 | dc11b8eb80f6 | NO |
 | RUN-009 | data/processed/goal4_iqtree_rates.rate | 136a5fa97d55 | f4eea5ffac99 | NO |
 
-The RUN-009 mismatches arise because the IQ-TREE outputs were regenerated after RUN-009 was recorded (provisional; see 03). Full table: `results/tables/checksum_verification.tsv`.
+The RUN-009 mismatches are superseded v1 IQ-TREE outputs, regenerated in `/tmp` after RUN-009 was recorded. They are not used for any result.
+Full table: `results/tables/checksum_verification.tsv`.
 
 ## Dataset manifest verification
 
@@ -45,11 +49,15 @@ The RUN-009 mismatches arise because the IQ-TREE outputs were regenerated after 
 | DS-006 | data/processed/sensitivity/curated_adk_v1_nr70_ref.fasta | yes |
 | DS-007 | data/processed/sensitivity/curated_adk_v1_cdhit80 | yes |
 | DS-008 | data/processed/sensitivity/curated_adk_v1_nr80_ref.fasta | yes |
+| DS-009 | data/raw/uniprot_bacterial_adk_reviewed_20261130-040612.fasta | yes |
+| DS-010 | data/processed/v2/curated/curated_adk_v2.fasta | yes |
+| DS-011 | data/processed/v2/curated/nr90_ref.fasta | yes |
+| DS-012 | data/processed/v2/curated/nr70_ref.fasta | yes |
+| DS-013 | data/processed/v2/curated/nr80_ref.fasta | yes |
 
-## Gaps in the record (known)
+## Known gaps in the record (v1, superseded)
 
-- The Goal 5 RSA run (`rsa_per_state.tsv`, `conservation_rsa_combined.tsv`) has no run record.
-- The IQ-TREE site-rate run that produced `goal4_iqtree_rates.rate` was interactive, in `/tmp`.
-- The derivation of `curated_adk_v1_nr90.fasta` from the CD-HIT output is unrecorded; it truncated organism names in the headers but left accessions and sequences identical.
-- `curated_adk_v1.fasta` was sorted by accession after `curate_from_raw.py` produced it (unrecorded). Records are unchanged; CD-HIT sorts by length and breaks ties by input order, so cluster representatives can depend on it; the stored order is the one that reproduces the 90% clusters.
-- UniProt retrieval completeness (single request with `size=500`) has not been checked.
+- v1 Goal 5 RSA run unrecorded (values since reproduced exactly).
+- v1 IQ-TREE site rates came from an interactive `/tmp` run (superseded by v2 RUN records).
+- `curated_adk_v1_nr90.fasta` header truncation (v1 only; v2 uses CD-HIT output directly).
+- The v1 curated-file sort was manual (now scripted).

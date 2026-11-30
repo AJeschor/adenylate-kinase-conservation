@@ -1,0 +1,37 @@
+{
+  "command": "goal4_annotate.py --mapping primary_mapping.tsv --uniprot P69441_uniprot.json ...",
+  "duration_seconds": "",
+  "environment_id": ".conda/ak-conservation; lock manifests/conda-linux-64.explicit.txt",
+  "exit_code": 0,
+  "finished_at": "2026-11-29T23:21:18-05:00",
+  "input_files": [
+    {
+      "path": "data/processed/v2/conservation/primary_mapping.tsv",
+      "sha256": "5ddb2ec113980f538fcf1d7b99af934998cfded5eb27f63e63bb5debb8caa5ee"
+    },
+    {
+      "path": "data/reference/P69441_uniprot.json",
+      "sha256": "43e7e0ba2bf6b254752c11889687ac9a01f15e7207ad0925f595908b3f74ee82"
+    }
+  ],
+  "log_file": "logs/RUN-020.log",
+  "notes": "",
+  "operator": "AI agent (scripted)",
+  "output_files": [
+    {
+      "path": "data/processed/v2/annotation_mapped.tsv",
+      "sha256": "df9be80ac3f1cd8e0ab97ff2e310ef2bd3ae2a31ee3f01a71a07062da0625ad2"
+    }
+  ],
+  "parameters": "",
+  "parent_run_id": "",
+  "provenance_operator": "AI agent",
+  "random_seed": "",
+  "run_id": "RUN-020",
+  "schema_version": "1.0",
+  "stage": "C",
+  "started_at": "2026-11-29T23:21:18-05:00",
+  "step": "v2-annotation",
+  "tool": "scripts/goal4_annotate.py",
+  "tool_version": "python 3.11.16"
+}

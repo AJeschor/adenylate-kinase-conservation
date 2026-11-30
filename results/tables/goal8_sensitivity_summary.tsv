@@ -1,0 +1,21 @@
+analysis	description	n	rho	rho_ci	rho_p	mwu_delta	mwu_ci	mwu_p	n_ce	h2_func_delta	h2_func_perm_p	h2_dyn_delta	h2_dyn_perm_p	enrich_func_OR	enrich_func_p	enrich_dyn_OR	enrich_dyn_p
+metric_shannon	Conservation metric: Shannon baseline (−entropy), primary alignment	209	-0.434	[-0.541, -0.316]	<0.0001	0.544	[0.395, 0.684]	<0.0001	18	0.799	<0.0001	0.138	0.1069	23.47	<0.0001	1.75	0.2936
+model_LG	IQ-TREE model LG+I+G4 (primary tree)	209	-0.530	[-0.625, -0.421]	<0.0001	0.625	[0.492, 0.750]	<0.0001	18	0.749	<0.0001	0.122	0.1521	23.47	<0.0001	1.75	0.2871
+model_BLOSUM62F	IQ-TREE model BLOSUM62+F+I+G4 (primary tree)	209	-0.519	[-0.615, -0.409]	<0.0001	0.615	[0.483, 0.736]	<0.0001	18	0.739	<0.0001	0.118	0.1664	23.47	<0.0001	1.75	0.3014
+aln_fftnsi	Alignment: MAFFT FFT-NS-i (primary set)	209	-0.521	[-0.618, -0.409]	<0.0001	0.620	[0.488, 0.740]	<0.0001	19	0.747	<0.0001	0.136	0.1063	20.00	<0.0001	2.00	0.1986
+aln_muscle	Alignment: MUSCLE 5.3 (primary set)	209	-0.514	[-0.613, -0.405]	<0.0001	0.615	[0.483, 0.738]	<0.0001	20	0.736	<0.0001	0.141	0.0972	17.40	<0.0001	2.26	0.0858
+red_nr70	Redundancy: CD-HIT-70% + P69441	209	-0.507	[-0.606, -0.396]	<0.0001	0.605	[0.465, 0.735]	<0.0001	19	0.793	<0.0001	0.119	0.1638	20.00	<0.0001	2.00	0.1957
+red_pool	Redundancy: full curated pool (pre-CD-HIT)	209	-0.514	[-0.610, -0.403]	<0.0001	0.604	[0.470, 0.730]	<0.0001	20	0.742	<0.0001	0.145	0.0932	17.40	<0.0001	2.26	0.1305
+data_v1	Dataset: v1 (truncated 500-entry retrieval) CD-HIT-90% set, L-INS-i	209	-0.514	[-0.611, -0.405]	<0.0001	0.610	[0.476, 0.732]	<0.0001	18	0.750	<0.0001	0.122	0.1472	23.47	<0.0001	1.75	0.3013
+rsa_closed	RSA state: 1AKE closed (isolated chain A)	209	-0.694	[-0.752, -0.623]	<0.0001	0.853	[0.763, 0.928]	<0.0001	4	0.744	<0.0001	0.147	0.0865	2.29	1.0000	2.11	0.5981
+rsa_au	RSA assembly: 4AKE full asymmetric unit (chain A reported)	209	-0.594	[-0.671, -0.502]	<0.0001	0.716	[0.596, 0.817]	<0.0001	12	0.744	<0.0001	0.147	0.0848	12.39	<0.0001	1.04	1.0000
+maxasa_freesasa	MaxASA scale: FreeSASA relative (own reference) instead of Tien 2013	209	-0.515	[-0.611, -0.402]	<0.0001	0.562	[0.426, 0.690]	<0.0001	23	0.744	<0.0001	0.147	0.0783	15.97	<0.0001	1.70	0.2506
+rsa_binary_020	RSA classes: binary cut-off 0.20	209	-0.515	[-0.612, -0.403]	<0.0001	0.479	[0.344, 0.612]	<0.0001	24	0.744	<0.0001	0.147	0.0850	18.52	<0.0001	1.90	0.1597
+rsa_binary_025	RSA classes: binary cut-off 0.25	209	-0.515	[-0.613, -0.405]	<0.0001	0.518	[0.380, 0.646]	<0.0001	19	0.744	<0.0001	0.147	0.0760	20.00	<0.0001	2.00	0.2069
+hc_invariant	Highly conserved: invariant sites only (rate = 0)	209	-0.515	[-0.612, -0.404]	<0.0001	0.610	[0.480, 0.733]	<0.0001	7	0.744	<0.0001	0.147	0.0837	51.71	<0.0001	1.58	0.6824
+hc_tertile	Highly conserved: top tertile	209	-0.515	[-0.610, -0.402]	<0.0001	0.610	[0.477, 0.731]	<0.0001	21	0.744	<0.0001	0.147	0.0840	15.38	<0.0001	2.53	0.0536
+gap_030	Gap rule: exclude gap fraction > 0.3	195	-0.498	[-0.601, -0.379]	<0.0001	0.598	[0.459, 0.730]	<0.0001	18	0.740	<0.0001	0.216	0.0187	21.60	<0.0001	2.28	0.1083
+gap_020	Gap rule: exclude gap fraction > 0.2	185	-0.500	[-0.608, -0.378]	<0.0001	0.599	[0.453, 0.731]	<0.0001	17	0.768	<0.0001	0.235	0.0174	28.62	<0.0001	2.48	0.1360
+h1_no_functional	H1 without the 27 functionally annotated residues (active-site exclusion)	182	-0.618	[-0.704, -0.513]	<0.0001	0.753	[0.636, 0.854]	<0.0001	9	—	—	0.157	0.0914	—	—	8.61	0.0049
+annot_tier	Functional set restricted to UniProt-annotation evidence tier	209	-0.515	[-0.614, -0.403]	<0.0001	0.610	[0.478, 0.731]	<0.0001	19	0.710	<0.0001	0.147	0.0812	17.29	<0.0001	2.00	0.2056
+dyn_evidence	Dynamics set restricted to evidence tier ≠ none	209	-0.515	[-0.614, -0.402]	<0.0001	0.610	[0.476, 0.732]	<0.0001	19	0.744	<0.0001	0.616	0.0005	20.00	<0.0001	6.97	0.0112

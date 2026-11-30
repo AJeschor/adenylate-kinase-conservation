@@ -4,9 +4,33 @@ Numbering restarts at 1 here; each item is a separate goal, not labeled
 "Stage B/C/D/…". Section 6 (Outstanding Decisions) is kept for future
 reference as requested.
 
-> **STATUS CORRECTION (2026-11-29, documentation reconciliation; see
-> `docs/PROJECT_OVERVIEW_AND_RESEARCH_STATE.md` §13–14).** Where the text
-> below disagrees with this box, this box reflects the files on disk.
+> **CURRENT STATUS (2026-11-30).** This box supersedes everything below it.
+> The analysis dataset is the complete 695-entry retrieval (DS-009) and its
+> derivatives under `data/processed/v2/`; all parameter choices are
+> pre-registered in `reports/reviews/analysis-decisions-2026-11-29.md`,
+> committed before any hypothesis test was run.
+> - Dataset: 695 retrieved → 521 curated → CD-HIT-90% 354 → **analysis set 355**
+>   (reference-forced P69441). Sensitivity: CD-HIT-70% (194), full pool (521).
+> - Alignment: MAFFT **L-INS-i fixed for every alignment** (primary 355 × 308);
+>   FFT-NS-i and MUSCLE 5.3 as alignment-tool sensitivity.
+> - Tree and rates: IQ-TREE 3.1.4, ModelFinder BIC → **Q.YEAST+I+G4**,
+>   `-seed 20261129`, tree and `.rate` preserved in the project. This closes the
+>   earlier model/provenance mismatch.
+> - Conservation score: pre-registered `-rate` transform, **finite at invariant
+>   sites**. This closes the earlier `1/rate` defect.
+> - Shannon baseline, residue mapping and annotation table produced (214 positions).
+> - **Outstanding:** write the phylogeny-aware conservation table from
+>   `primary.rate`; run Goal 5 (RSA) on this dataset; then Goal 6.
+> - Still open: D9 independent review (Gate F).
+>
+> The v1 dataset (500-entry first page; 389 curated; analysis set 278) produced
+> no reported result and is retained only as a provenance record. Its files,
+> manifest rows (DS-001–DS-008) and run logs (RUN-001–RUN-013) are left
+> untouched, as stated in `scripts/run_pipeline_v2.sh`.
+>
+> **SUPERSEDED — STATUS CORRECTION (2026-11-29, documentation reconciliation; see
+> `docs/PROJECT_OVERVIEW_AND_RESEARCH_STATE.md` §13–14).** This box described the
+> v1 state and is retained for provenance.
 > 1. **Goal 5 outputs exist but are provisional and unvalidated.**
 >    `data/processed/rsa_per_state.tsv`, `data/processed/conservation_rsa_combined.tsv`
 >    and `data/processed/goal5_work/` were produced (17:59), apparently by
@@ -71,6 +95,39 @@ reference as requested.
 >     found that `curated_adk_v1.fasta` was sorted by accession after
 >     `curate_from_raw.py` produced it (records identical, bytes not; RUN-003's
 >     recorded checksum is that of the sorted file).
+> 12. **Open decisions b, c, e, g, h resolved 2026-11-29** (`reports/reviews/analysis-decisions-2026-11-29.md`). For each,
+>     the chosen option is primary and the others are sensitivity analyses:
+>     - e: complete re-download of 695 entries, because v1 was page 1 of 500
+>       (`scripts/curate_sequences.py` now paginates);
+>     - b: ModelFinder BIC model with a fixed seed;
+>     - c: score = −rate;
+>     - g: isolated chain A (asymmetric unit as sensitivity);
+>     - h: MAFFT L-INS-i for all alignments.
+>
+>     **v2 pipeline** (`scripts/run_pipeline_v2.sh`, auto-recorded RUN-015 onward;
+>     `data/processed/v2/`): 695 → 521 curated → CD-HIT-90% 354 (+P69441 → **355**
+>     primary set); 70% 193 → 194; 80% 280 → 281. v1 outputs and records are
+>     left untouched as the superseded comparison.
+>
+>     **Goal 6/7 analysis** (`scripts/goal6_analysis.py`) was pre-registered in
+>     commit `0a81615` and **run once on 2026-11-30 (RUN-025)**, with the code
+>     verified unchanged. Results: `results/07_hypothesis_tests.md` and
+>     `results/08_sensitivity_analyses.md`, pending D9 review.
+>     - **H1:** ρ = −0.515 [−0.613, −0.404]; Cliff's δ (buried vs exposed) = 0.610
+>       [0.478, 0.733]; q < 0.0001. Robust in all 20 sensitivity analyses.
+>     - **H2:** functional residues are more conserved (δ = 0.744, q = 0.0002) and
+>       enriched in the conserved-exposed set (OR 20.0, q = 0.0002). This enrichment
+>       **depends on the open reference state**: with 1AKE RSA only 4 residues are
+>       conserved-exposed, giving OR 2.29, p = 1.0.
+>     - **Dynamics (NMP + LID membership):** not enriched (OR 2.0, q = 0.21), but
+>       enriched when restricted to residues with evidence (OR 6.97, p = 0.011,
+>       sensitivity analysis).
+>
+>     Items 1–4 above describe superseded v1 files; v2 has no `NO_RATE` residues
+>     and fully recorded runs.
+>
+>     Sorted input is part of D3: on v1 data, unsorted input changes 39 of
+>     277 CD-HIT representatives.
 
 ## 0. Alignment to research questions, objectives, and hypotheses
 
@@ -194,7 +251,8 @@ P69441 used for explicit structure mapping; **P69441 is in curated 389 but NOT
 a CD-HIT-90% representative (cluster 138 member; rep A4W7F8; 95.79%);
 reference-forced for conservation mapping** (see Goal 2/4 + `scripts/ensure_reference.py`).
 
-Result so far (2026-11-29): 500 retrieved → 389 curated
+**v2 (primary, 2026-11-29):** 695 retrieved (complete; DS-009) → 521 curated
+(`data/processed/v2/curated/curated_adk_v2.fasta`; DS-010). **v1 (superseded):** 500 retrieved → 389 curated
 (`data/processed/curated_adk_v1.fasta`). Raw download:
 `data/raw/uniprot_bacterial_adk_reviewed_20261129-075011.tsv/.fasta` (DS-001;
 the earlier `…073852` retrieval is not on disk; review finding 2). **Note:**
@@ -284,7 +342,7 @@ full pre-CD-HIT pool); **human sign-off obtained (approval given)**; record
 
 1. Align the **CD-HIT-90% non-redundant bacterial Adk set** (Goal 2; objective
    1; ~277 cluster representatives in pilot; one per cluster; taxonomically
-   diverse; exact count per run) with **MAFFT v7.526, `--auto`, deterministic,
+   diverse; exact count per run; **v2: 355**) with **MAFFT v7.526, L-INS-i (`--localpair --maxiterate 1000`; decision h, replacing `--auto`), deterministic,
    single-threaded; raw MSA preserved; version + params recorded; sensitivity
    MAFFT vs MUSCLE** (**produced 2026-11-29:** MUSCLE 5.3 of the primary set,
    278 × 343, RUN-012; `--auto` selects FFT-NS-i for the primary 278 set) (**D5 conservation metric resolved + params locked**). Retain the **full
@@ -412,9 +470,9 @@ are computed. Serves objective 2; inputs to H1 (conservation↔RSA on reference
 structure) and contextual interpretation for H2/H3.
 
 1. Download 4AKE and 1AKE mmCIF/PDB; record ID, date, SHA-256, source URL.
-2. Prepare structures per D4: chain/assembly selection (**currently isolated
-   chain A; open decision g** — the 4AKE crystal contact with chain B buries
-   NMP-cleft and catalytic residues, RUN-013), remove ligands for
+2. Prepare structures per D4: chain/assembly selection (**isolated chain A,
+   decision g, 2026-11-29**; full asymmetric unit as sensitivity, because the 4AKE
+   crystal contact with chain B buries NMP-cleft and catalytic residues, RUN-013), remove ligands for
    SASA (report original state), handle alternate locations, exclude missing
    residues/atoms (no modeling).
 3. Compute per-residue SASA with the approved tool (**D6 APPROVED; FreeSASA
@@ -568,7 +626,8 @@ test reported.
 
 D7 approved 2026-11-29 (prescribed tests + multiplicity + confounder policy +
 thresholds; see Completed decisions and `reports/reviews/implementation-approvals.md`).
-Not yet implemented.
+**Implemented** in `scripts/goal6_analysis.py` (committed before its first run in `0a81615`; implementation choices in
+`reports/reviews/analysis-decisions-2026-11-29.md`) and **run once on v2 data (RUN-025)**. Results: `results/07_hypothesis_tests.md`.
 
 ## Goal 7 — Quality control and sensitivity analyses (Stage F1–F2)
 
@@ -589,10 +648,10 @@ QC checks:
 Pre-registered sensitivity analyses:
 - Redundancy threshold (**CD-HIT-90% primary** vs **CD-HIT-70%** vs **full
   curated pre-CD-HIT pool (389; Goal 2 step 3b)**; CD-HIT-80% pilot recorded).
-  *Inputs and alignments produced (RUN-010–011); not yet scored.*
+  *v2: scored and tested (RUN-022–025; `results/08_sensitivity_analyses.md`).*
 - Conservation metric sensitivity (**D5-resolved phylogeny-aware primary** vs
   **Shannon-entropy baseline**; Shannon-only sensitivity).
-- Alignment tool (MAFFT vs MUSCLE 5.3). *MUSCLE alignment produced (RUN-012); not yet scored.*
+- Alignment tool (MAFFT L-INS-i vs FFT-NS-i vs MUSCLE 5.3). *v2: scored and tested (`results/08`).*
 - Reference structure / RSA state (4AKE open vs 1AKE closed RSA; ΔRSA
   contextual; alternate pair if approved); MaxASA scale.
 - **Buried/exposed threshold** sensitivity (e.g., <0.10/>0.25 vs other
@@ -650,19 +709,16 @@ closure + **final D9 sign-off before Gate F** (first independent review recorded
   **D9:** first independent review recorded (`reports/reviews/d9-review-2026-11-29.md`; conditional); finding-6 + Goals 4–8 + re-confirm before Gate F; human name recorded by owner.
 - **D10 missing-residue modeling:** no modeling (confirmed; exclude
   unmapped/missing with QC; verified none in 4AKE/1AKE chain A).
-- **Open (identified 2026-11-29 during reconciliation; not yet decided):**
+- **Identified 2026-11-29 during reconciliation** (b, c, d, e, g, h resolved; see `reports/reviews/analysis-decisions-2026-11-29.md`):
   (a) D5 tool confirmation — IQ-TREE 3 vs Rate4Site (`reports/reviews/rate4site-decision-record.md`);
-  (b) IQ-TREE substitution model (ModelFinder best Q.YEAST+I+G4 vs the
-  BLOSUM62 variants used or scripted), tree and seed;
-  (c) scoring of invariant (rate 0) sites;
+  (b) ~~IQ-TREE substitution model, tree and seed~~ — **resolved**: ModelFinder BIC choice on the final alignment, fixed seed 20261129; LG+I+G4 and BLOSUM62+F+I+G4 as sensitivity;
+  (c) ~~scoring of invariant sites~~ — **resolved**: score = −rate;
   (d) ~~numeric gap/occupancy exclusion threshold~~ — **resolved 2026-11-29**: > 0.5 primary; 0.3 and 0.2 sensitivity (`reports/reviews/gap-occupancy-rule.md`);
-  (e) UniProt retrieval completeness (single request, `size=500`);
+  (e) ~~UniProt retrieval completeness~~ — **resolved**: v1 was truncated (695 hits; 500 fetched); complete re-download is v2 primary;
   (f) whether an AI reviewer satisfies D9 independence;
-  (g) RSA on isolated chain A vs the deposited assembly. 4AKE chain B buries
-  NMP-cleft and catalytic residues of chain A (RUN-013), and the 4AKE header
-  states an author-determined dimer;
-  (h) whether to fix the MAFFT strategy explicitly rather than use `--auto`,
-  which changes with input size (RUN-011).
+  (g) ~~RSA on isolated chain A vs the deposited assembly~~ — **resolved**: isolated chain A primary; asymmetric unit as sensitivity;
+  (h) ~~MAFFT strategy~~ — **resolved**: L-INS-i for all alignments; FFT-NS-i and MUSCLE as sensitivity.
+  **Still open:** (a) owner confirmation of IQ-TREE over Rate4Site (`rate4site-decision-record.md`); (f) D9 reviewer independence; review of the agent's implementation choices listed in the decision record.
 
 Completed decisions (2026-11-29): A1 plan approval, A2 conda/micromamba
 reproducibility standard, A3 local-only-primary web policy, A4 Python primary

@@ -1,0 +1,56 @@
+{
+  "command": "goal4_iqtree_conservation.py --rate-file V.rate --mapping A_mapping.tsv --conservation-in A_shannon.tsv --out V_phylo.tsv",
+  "duration_seconds": "",
+  "environment_id": ".conda/ak-conservation; lock manifests/conda-linux-64.explicit.txt",
+  "exit_code": 0,
+  "finished_at": "2026-11-30T00:37:23-05:00",
+  "input_files": [],
+  "log_file": "logs/RUN-023.log",
+  "notes": "",
+  "operator": "AI agent (scripted)",
+  "output_files": [
+    {
+      "path": "data/processed/v2/conservation/primary_phylo.tsv",
+      "sha256": "ec66e933a48a347233c947eee9798276e838e7623d7aa2ca19f4558ae6afa2a2"
+    },
+    {
+      "path": "data/processed/v2/conservation/model_LG_phylo.tsv",
+      "sha256": "d5380711d0012042da4c1c3794b6b53545addf69c36c70a9b7745b69661d71f6"
+    },
+    {
+      "path": "data/processed/v2/conservation/model_BLOSUM62F_phylo.tsv",
+      "sha256": "9f46266cf8f126e21ba45d75e10e2ad1474eab3e48e3d050470c2efb518cb923"
+    },
+    {
+      "path": "data/processed/v2/conservation/aln_fftnsi_phylo.tsv",
+      "sha256": "97c51128694ed606321e73a5d3a20692abd07a840b29cf6f5cf2338ff462501f"
+    },
+    {
+      "path": "data/processed/v2/conservation/aln_muscle_phylo.tsv",
+      "sha256": "74d02950fc39781aaa21a8ec849515a87af4c35a18571f5127a898463bc7ab6b"
+    },
+    {
+      "path": "data/processed/v2/conservation/red_nr70_phylo.tsv",
+      "sha256": "bfb80e1f71cd206882a0bb8a6f7360c57fe91247598013898f9d10530ebd3d0b"
+    },
+    {
+      "path": "data/processed/v2/conservation/red_pool_phylo.tsv",
+      "sha256": "7e982340df8d854f09ae0fe55bc359fdcd5d64a0d0554799cae5ab5be9337731"
+    },
+    {
+      "path": "data/processed/v2/conservation/data_v1_phylo.tsv",
+      "sha256": "3d7160d2d148c4a91ff1bb3c05289ea4180d4dee3a79fbec36130d8865c633bf"
+    }
+  ],
+  "parameters": "decision c: conservation_score = -rate; gap rule > 0.5 flagged",
+  "parent_run_id": "",
+  "provenance_operator": "AI agent",
+  "random_seed": "",
+  "run_id": "RUN-023",
+  "schema_version": "1.0",
+  "stage": "C",
+  "started_at": "2026-11-30T00:37:23-05:00",
+  "step": "v2-conservation-tables",
+  "tool": "scripts/goal4_iqtree_conservation.py",
+  "tool_version": "python 3.11.16"
+}

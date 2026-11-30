@@ -1,0 +1,9 @@
+test	domain	n	estimate	ci	p	q
+Spearman rho	all	209	-0.515	[-0.613, -0.404]	<0.0001	<0.0001
+Spearman rho	CORE	141	-0.569	[-0.675, -0.442]	<0.0001	<0.0001
+Spearman rho	NMP	30	-0.335	[-0.681, 0.050]	0.0707	0.0713
+Spearman rho	LID	38	-0.627	[-0.782, -0.392]	<0.0001	<0.0001
+Mann-Whitney U buried vs exposed (Cliff's delta)	all	61/113	0.610	[0.478, 0.733]	<0.0001	<0.0001
+Mann-Whitney U buried vs exposed (Cliff's delta)	CORE	48/69	0.664	[0.503, 0.809]	<0.0001	<0.0001
+Mann-Whitney U buried vs exposed (Cliff's delta)	NMP	4/18	0.583	[0.222, 0.889]	0.0713	0.0713
+Mann-Whitney U buried vs exposed (Cliff's delta)	LID	9/26	0.615	[0.316, 0.859]	0.0066	0.0088

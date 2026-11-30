@@ -1,0 +1,41 @@
+{
+  "command": "iqtree3 -s primary_linsi.fasta -m TEST --rate -seed 20261129 -T 8 -pre v2/iqtree/primary",
+  "duration_seconds": "",
+  "environment_id": ".conda/ak-conservation; lock manifests/conda-linux-64.explicit.txt",
+  "exit_code": 0,
+  "finished_at": "2026-11-29T23:39:56-05:00",
+  "input_files": [
+    {
+      "path": "data/processed/v2/msa/primary_linsi.fasta",
+      "sha256": "210b824acf7a0f4988d0e54441d9b2a40183fef5008f6320f5f5110d0536d07f"
+    }
+  ],
+  "log_file": "logs/RUN-021.log",
+  "notes": "",
+  "operator": "AI agent (scripted)",
+  "output_files": [
+    {
+      "path": "data/processed/v2/iqtree/primary.iqtree",
+      "sha256": "f58dd1a38e4ad1df24714c9f35ce3ae70781a3b90e648694adc8df786546f7f4"
+    },
+    {
+      "path": "data/processed/v2/iqtree/primary.treefile",
+      "sha256": "d3f1c3991811324ea275fe6eaf49206d461ed4d39fa45d634562e5fa618e9d27"
+    },
+    {
+      "path": "data/processed/v2/iqtree/primary.rate",
+      "sha256": "4732242297ea5ee6c48286fe6a20255b211c9a82e952ff7d5a6079a2c3dcc29e"
+    }
+  ],
+  "parameters": "decision b: ModelFinder (-m TEST) BIC-best = Q.YEAST+I+G4; ML tree under it; empirical-Bayes site rates on final tree",
+  "parent_run_id": "",
+  "provenance_operator": "AI agent",
+  "random_seed": "20261129",
+  "run_id": "RUN-021",
+  "schema_version": "1.0",
+  "stage": "C",
+  "started_at": "2026-11-29T23:21:18-05:00",
+  "step": "v2-iqtree-primary",
+  "tool": "IQ-TREE",
+  "tool_version": "IQ-TREE version 3.1.4 for Linux x86 64-bit built Sep 29 2026"
+}

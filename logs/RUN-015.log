@@ -1,0 +1,33 @@
+{
+  "command": "python scripts/curate_from_raw.py data/raw/uniprot_bacterial_adk_reviewed_20261130-040612.tsv data/processed/v2/curated/curated_adk_v2.fasta --dataset-id DS-010 --parent DS-009",
+  "duration_seconds": "",
+  "environment_id": ".conda/ak-conservation; lock manifests/conda-linux-64.explicit.txt",
+  "exit_code": 0,
+  "finished_at": "2026-11-29T23:08:48-05:00",
+  "input_files": [
+    {
+      "path": "data/raw/uniprot_bacterial_adk_reviewed_20261130-040612.tsv",
+      "sha256": "5ad79a4b07a6e1f7b479985eb56e7039fa78c509b3dc1c9bac237c17e3a00c0d"
+    }
+  ],
+  "log_file": "logs/RUN-015.log",
+  "notes": "in=695 len_fail=4 noPF00406=0 amb=0 dup=170 out=521",
+  "operator": "AI agent (scripted)",
+  "output_files": [
+    {
+      "path": "data/processed/v2/curated/curated_adk_v2.fasta",
+      "sha256": "39c36cf35fdcd447af27f80a4b4db02ee4b0d6a97df46a81612bfb834a7b0951"
+    }
+  ],
+  "parameters": "D2: length 150-250; PF00406; no non-standard AA; exact duplicates removed (first in TSV order); output sorted by accession",
+  "parent_run_id": "",
+  "provenance_operator": "AI agent",
+  "random_seed": "",
+  "run_id": "RUN-015",
+  "schema_version": "1.0",
+  "stage": "B",
+  "started_at": "2026-11-29T23:08:48-05:00",
+  "step": "v2-curation-D2",
+  "tool": "scripts/curate_from_raw.py",
+  "tool_version": "python 3.11.16"
+}

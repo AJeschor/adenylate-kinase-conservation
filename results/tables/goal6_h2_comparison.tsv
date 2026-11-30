@@ -1,0 +1,6 @@
+family	n_annotated	n_remaining	median_annotated	median_remaining	cliffs_delta	ci	mwu_p	perm_p	q	testable
+functional	27	182	-0.1650	-0.5369	0.744	[0.586, 0.875]	<0.0001	<0.0001	0.0002	True
+dynamics	68	141	-0.5338	-0.5339	0.147	[-0.011, 0.304]	0.0830	0.0814	0.0904	True
+nucleotide_binding	23	186	-0.1650	-0.5344	0.698	[0.510, 0.851]	<0.0001	<0.0001	0.0002	True
+catalytic	6	203	0.0000	-0.5338	0.867	[0.754, 0.961]	0.0003	<0.0001	0.0002	True
+characterised_mutation	3	206	-0.1650	-0.5338	0.762	[0.621, 0.932]	0.0227	0.0235	0.0336	True

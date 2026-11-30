@@ -1,5 +1,7 @@
-alignment	file	sequences	columns	overall_gap_fraction	columns_gap_gt_0_5	reference_residues	ref_excluded_gap_gt_0.5	ref_excluded_gap_gt_0.3	ref_excluded_gap_gt_0.2
-primary MAFFT (278; FFT-NS-i)	data/processed/adk_nr90_ref_mafft.fasta	278	316	0.341	102	214	5	16	35
-MUSCLE 5.3 (278)	data/processed/sensitivity/adk_nr90_ref_muscle.fasta	278	343	0.393	129	214	5	13	32
-MAFFT CD-HIT-70% (168; L-INS-i)	data/processed/sensitivity/adk_nr70_ref_mafft.fasta	168	312	0.334	97	214	5	22	32
-MAFFT full pool (389; FFT-NS-i)	data/processed/sensitivity/adk_pool389_mafft.fasta	389	308	0.322	94	214	5	5	29
+alignment	file	strategy	sequences	columns	overall_gap_fraction	columns_gap_gt_0_5	ref_excluded_gap_gt_0.5	ref_excluded_gap_gt_0.3	ref_excluded_gap_gt_0.2
+PRIMARY: CD-HIT-90% + P69441, L-INS-i	data/processed/v2/msa/primary_linsi.fasta	L-INS-i	355	308	0.324	93	5	19	29
+same set, FFT-NS-i	data/processed/v2/msa/primary_fftnsi.fasta	FFT-NS-i	355	315	0.339	101	5	18	34
+same set, MUSCLE 5.3	data/processed/v2/msa/primary_muscle.fasta	MUSCLE5 PPP	355	343	0.393	129	5	18	32
+CD-HIT-70% + P69441, L-INS-i	data/processed/v2/msa/nr70_linsi.fasta	L-INS-i	194	314	0.338	99	5	25	33
+full curated pool, L-INS-i	data/processed/v2/msa/pool_linsi.fasta	L-INS-i	521	306	0.318	92	5	9	29
+v1 CD-HIT-90% set, L-INS-i	data/processed/v2/msa/v1set_linsi.fasta	L-INS-i	278	305	0.317	90	5	15	32

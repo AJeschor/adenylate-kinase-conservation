@@ -1,0 +1,72 @@
+{
+  "command": "goal4_conservation.py MSA --ref P69441 --out-conservation V_shannon.tsv --out-mapping V_mapping.tsv (per variant)",
+  "duration_seconds": "",
+  "environment_id": ".conda/ak-conservation; lock manifests/conda-linux-64.explicit.txt",
+  "exit_code": 0,
+  "finished_at": "2026-11-29T23:21:18-05:00",
+  "input_files": [],
+  "log_file": "logs/RUN-019.log",
+  "notes": "",
+  "operator": "AI agent (scripted)",
+  "output_files": [
+    {
+      "path": "data/processed/v2/conservation/red_pool_shannon.tsv",
+      "sha256": "a8f331f0e558378d96093de9b66d5490873711c4b1fee2cfd945b060bb9bfead"
+    },
+    {
+      "path": "data/processed/v2/conservation/red_pool_mapping.tsv",
+      "sha256": "7b9095dfe945eaf671fa4b01e6d45c6d6356292ae7ef0ee29d1ce42c33dd95db"
+    },
+    {
+      "path": "data/processed/v2/conservation/data_v1_shannon.tsv",
+      "sha256": "226db62f82060f2cdfcd3330f34898854aee9c2ec19fb89d750717e9356c9061"
+    },
+    {
+      "path": "data/processed/v2/conservation/data_v1_mapping.tsv",
+      "sha256": "656e159134abe5933b00c712e8d97bc5b3f4f195322645f89c066b14ad114a91"
+    },
+    {
+      "path": "data/processed/v2/conservation/aln_muscle_shannon.tsv",
+      "sha256": "bbf5e70ff86546711b355257cfa7709f7f5fd4f930b65c128a4ec5e1cf7c4b61"
+    },
+    {
+      "path": "data/processed/v2/conservation/aln_muscle_mapping.tsv",
+      "sha256": "e214d9b14f866c5b7ad1a9b14a192c8bc63c32af36a7c47b2188153411622e10"
+    },
+    {
+      "path": "data/processed/v2/conservation/aln_fftnsi_shannon.tsv",
+      "sha256": "53ec0a41904aa2ec305c5fa4c2ded5821afba9dcfecfd745d3250b0a23ef1fa1"
+    },
+    {
+      "path": "data/processed/v2/conservation/aln_fftnsi_mapping.tsv",
+      "sha256": "ef9e5d906f3645295166c53f454eed009cbfd998b381212792810df232caf1ae"
+    },
+    {
+      "path": "data/processed/v2/conservation/red_nr70_shannon.tsv",
+      "sha256": "c5d1731454ef451728f19f3f6228efc071ad7574acb5171f3516b5b15936fe42"
+    },
+    {
+      "path": "data/processed/v2/conservation/red_nr70_mapping.tsv",
+      "sha256": "3a1300e625e401c3078b7d5a235f37a194cde2929d6ed2407fc1d15444c5bf85"
+    },
+    {
+      "path": "data/processed/v2/conservation/primary_shannon.tsv",
+      "sha256": "b80df6f67b311a5efa212480af90ad732d7abc96c06884004e13fc311a5ce6ce"
+    },
+    {
+      "path": "data/processed/v2/conservation/primary_mapping.tsv",
+      "sha256": "5ddb2ec113980f538fcf1d7b99af934998cfded5eb27f63e63bb5debb8caa5ee"
+    }
+  ],
+  "parameters": "Shannon baseline (unweighted, gaps excluded); P69441 column->residue mapping",
+  "parent_run_id": "",
+  "provenance_operator": "AI agent",
+  "random_seed": "",
+  "run_id": "RUN-019",
+  "schema_version": "1.0",
+  "stage": "C",
+  "started_at": "2026-11-29T23:21:18-05:00",
+  "step": "v2-shannon-mapping",
+  "tool": "scripts/goal4_conservation.py + goal4_qc.py",
+  "tool_version": "python 3.11.16"
+}

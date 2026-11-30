@@ -1,0 +1,32 @@
+{
+  "command": "python scripts/curate_sequences.py --size 500 --out data/raw --manifest manifests/datasets.tsv --dataset-id DS-009",
+  "duration_seconds": "",
+  "environment_id": ".conda/ak-conservation; lock manifests/conda-linux-64.explicit.txt",
+  "exit_code": 0,
+  "finished_at": "2026-11-29T23:06:12-05:00",
+  "input_files": [],
+  "log_file": "logs/RUN-014.log",
+  "notes": "695 records in 2 pages = x-total-results 695 (decision e). The 500 v1 entries (DS-001) are exactly the first page of this result set, with identical sequences and Pfam annotations; v1 was truncated, not a different query.",
+  "operator": "AI agent (scripted)",
+  "output_files": [
+    {
+      "path": "data/raw/uniprot_bacterial_adk_reviewed_20261130-040612.tsv",
+      "sha256": "5ad79a4b07a6e1f7b479985eb56e7039fa78c509b3dc1c9bac237c17e3a00c0d"
+    },
+    {
+      "path": "data/raw/uniprot_bacterial_adk_reviewed_20261130-040612.fasta",
+      "sha256": "80f5ab20939f179cdf1a2d037f26427549251e90d340830efd023d1f2b27ff9c"
+    }
+  ],
+  "parameters": "query (taxonomy_id:2) AND (reviewed:true) AND (protein_name:\"adenylate kinase\" OR gene:adk); cursor pagination; page size 500",
+  "parent_run_id": "",
+  "provenance_operator": "AI agent",
+  "random_seed": "",
+  "run_id": "RUN-014",
+  "schema_version": "1.0",
+  "stage": "B",
+  "started_at": "2026-11-29T23:06:09-05:00",
+  "step": "v2-retrieval-paginated",
+  "tool": "scripts/curate_sequences.py + UniProt REST",
+  "tool_version": "UniProtKB release 2026_04"
+}

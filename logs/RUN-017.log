@@ -1,0 +1,61 @@
+{
+  "command": "mafft --localpair --maxiterate 1000 --thread 1 --reorder IN (L-INS-i; primary, nr70, pool, v1 set); mafft --retree 2 --maxiterate 1000 --thread 1 --reorder (FFT-NS-i; primary set)",
+  "duration_seconds": "",
+  "environment_id": ".conda/ak-conservation; lock manifests/conda-linux-64.explicit.txt",
+  "exit_code": 0,
+  "finished_at": "2026-11-29T23:12:01-05:00",
+  "input_files": [
+    {
+      "path": "data/processed/v2/curated/nr90_ref.fasta",
+      "sha256": "d183bb65fd58c59a04099d4f38c342f470351c874831c48c9ae9ef914a9617a9"
+    },
+    {
+      "path": "data/processed/v2/curated/nr70_ref.fasta",
+      "sha256": "3447615a909a30ba2514adf12d0e2626065b3bc780d7e754d350fbcccb77f201"
+    },
+    {
+      "path": "data/processed/v2/curated/curated_adk_v2.fasta",
+      "sha256": "39c36cf35fdcd447af27f80a4b4db02ee4b0d6a97df46a81612bfb834a7b0951"
+    },
+    {
+      "path": "data/processed/curated_adk_v1_nr90_ref.fasta",
+      "sha256": "4e61dea181392b536bbc16cb05d203fdb3390d1ea4cd98f2de590fc18ae01264"
+    }
+  ],
+  "log_file": "logs/RUN-017.log",
+  "notes": "",
+  "operator": "AI agent (scripted)",
+  "output_files": [
+    {
+      "path": "data/processed/v2/msa/primary_linsi.fasta",
+      "sha256": "210b824acf7a0f4988d0e54441d9b2a40183fef5008f6320f5f5110d0536d07f"
+    },
+    {
+      "path": "data/processed/v2/msa/nr70_linsi.fasta",
+      "sha256": "3f1a72eb0a56e4e43bdff8ff3193c424c781655c4bd61f3d74275597828eefa2"
+    },
+    {
+      "path": "data/processed/v2/msa/pool_linsi.fasta",
+      "sha256": "5820b3a314467442da2b3c52a1edffb78bb70d4df32b044ca564101a3f3304c2"
+    },
+    {
+      "path": "data/processed/v2/msa/v1set_linsi.fasta",
+      "sha256": "81d5baf5401b434d9820d4af11838d854853dac903e57835fc22f0a8712fe0d1"
+    },
+    {
+      "path": "data/processed/v2/msa/primary_fftnsi.fasta",
+      "sha256": "43bc29bf512b2e1d3517f64332ce90d6ab0893c541c3bb14e01f894238950d8d"
+    }
+  ],
+  "parameters": "decision h: L-INS-i for all; FFT-NS-i sensitivity",
+  "parent_run_id": "",
+  "provenance_operator": "AI agent",
+  "random_seed": "n/a (deterministic, single-threaded)",
+  "run_id": "RUN-017",
+  "schema_version": "1.0",
+  "stage": "C",
+  "started_at": "2026-11-29T23:08:48-05:00",
+  "step": "v2-msa-MAFFT",
+  "tool": "MAFFT",
+  "tool_version": "v7.526 (2024/Apr/26)"
+}

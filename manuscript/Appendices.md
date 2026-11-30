@@ -1,5 +1,7 @@
 # Appendices
 
+> **Status note (2026-11-30).** The primary analysis uses the **v2** data: the complete 695-entry retrieval, decisions in `reports/reviews/analysis-decisions-2026-11-29.md`. Their files are listed in **Appendix D**. Appendix A1 and the file paths in Appendix B describe the superseded **v1** data (the truncated 500-entry retrieval) and are kept for provenance; the v1 analysis set is one of the sensitivity analyses. Column definitions in Appendix B apply to both.
+
 ## Appendix A — Accession lists
 
 ### A1. UniProt sequences used
@@ -170,7 +172,9 @@ Not yet scored for conservation.
 | Conservation scoring | `scripts/goal4_conservation.py`, `scripts/goal4_iqtree_conservation.py` | Computes **phylogeny-aware conservation (primary) + Shannon entropy (baseline)**; **locked residue mapping** `column→pdb_chain→pdb_resseq→icode→aa` P69441↔4AKE-A(+1AKE-A); unmapped+QC; no modeling; **annotation table + named sources**; **Goal 4 executed (finding-6 closed; MAFFT + IQ-TREE 3.1.4 verified):** `scripts/run_goal4.sh` ran; **MAFFT v7.526 raw MSA saved `data/processed/adk_nr90_ref_mafft.fasta` (n=278, width=316, uniform, gap~0.341, 278 organisms / 207 genera);** **Shannon-entropy baseline produced; phylogeny-aware PRIMARY produced via IQ-TREE 3.1.4 `--rate` [@Wong2026IQTREE3]** (`data/processed/conservation_mapped_phylo.tsv`; site-rate preserved; `conservation_score` higher=more conserved); not fabricated;** locked mapping produced `data/processed/residue_mapping.tsv` (214; P69441==4AKE-A==1AKE-A verified); `annotation_mapped.tsv` (214) produced; `conservation_mapped.tsv` (316 cols) produced; QC; **Goal 5 run later (provisional)**; gap/occupancy rule (> 0.5; sensitivity 0.3/0.2) implemented in `goal4_iqtree_conservation.py`; `RUN-008`; **`conservation_mapped_phylo.tsv` produced `RUN-009`.** | C2–C3 |
 | SASA/RSA calculation | External tools (FreeSASA v2.2.1 [@Mitternacht2016FreeSASA] Python module; mkdssp/DSSP v4.6.1 cross-check [@Kabsch1983DSSP; @Touw2015DSSP]), `scripts/goal5_rsa.py` + `scripts/run_goal5.sh` (outputs provisional); cross-check `scripts/run_sasa_crosscheck.sh` + `scripts/qc_sasa_crosscheck.py` (RUN-013) | **D6 approved**: per-residue SASA→RSA (Tien MaxASA); **reference-state 4AKE primary** + 1AKE + ΔRSA contextual; ligands removed; no modeling | D1–D3 |
 | SASA QC cross-check | `scripts/qc_sasa_crosscheck.py` (via `scripts/run_sasa_crosscheck.sh`) | FreeSASA vs DSSP agreement on identical chain-A inputs (ρ, class agreement, κ, flags) + AU-contact context; QC only | D / F1 |
-| Statistical analysis | To be developed | **D7 approved**: **H1 Spearman + Mann–Whitney U**; **H2 permutation + enrichment**; **H3 accessibility-sufficiency**; effect sizes + CIs; **BH-FDR**; domain + gap + annotation; **no predictive modelling** | E1 |
+| Statistical analysis | `scripts/goal6_analysis.py` (pre-registered; committed in `0a81615` before its first run; RUN-025) | **D7 approved**: **H1 Spearman + Mann–Whitney U**; **H2 permutation + enrichment**; **H3 accessibility-sufficiency**; effect sizes + CIs; **BH-FDR**; domain + gap + annotation; **no predictive modelling** | E1 |
+| v2 pipeline | `scripts/run_pipeline_v2.sh` + `scripts/record_run.py` | Complete v2 pipeline (retrieval, curation, CD-HIT, L-INS-i/FFT-NS-i/MUSCLE alignments, Shannon + mapping, annotation, IQ-TREE primary + 7 variants, −rate conservation tables, RSA chain A + AU) with automatic run records (RUN-015–024) | B–D |
+| Results compendium | `scripts/compile_results.py` | Descriptive and QC results 01–06, computed from `data/` with source checksums | F |
 | Figure generation | To be developed | Plots conservation vs. RSA, open vs. closed comparisons, domain stratifications | F |
 
 ### C2. Reproducibility record
@@ -190,3 +194,19 @@ All custom scripts are written in Python 3 (decision A4). External CLI tools (CD
 - the unrecorded Goal 5 run.
 
 All are flagged in `docs/execution_steps.md`.
+
+## Appendix D — v2 (primary) data products and results
+
+| Content | Location | Record |
+|---|---|---|
+| Raw retrieval, 695 entries (UniProt 2026_04; `x-total-results` = 695) | `data/raw/uniprot_bacterial_adk_reviewed_20261130-040612.{tsv,fasta}` | DS-009; RUN-014 |
+| Curated pool, 521 (sorted by accession) | `data/processed/v2/curated/curated_adk_v2.fasta` | DS-010; RUN-015 |
+| CD-HIT 90% / 80% / 70% (354 / 280 / 193 representatives; +P69441 → 355 / 281 / 194) | `data/processed/v2/curated/cdhit{90,80,70}` (+`.clstr`), `nr{90,80,70}_ref.fasta` | DS-011–013; RUN-016 |
+| Alignments: primary L-INS-i (355 × 308); FFT-NS-i; MUSCLE 5.3; nr70 and pool L-INS-i; v1-set L-INS-i | `data/processed/v2/msa/*.fasta` | RUN-017–018 |
+| Shannon baseline + P69441 mapping, per alignment | `data/processed/v2/conservation/*_shannon.tsv`, `*_mapping.tsv` | RUN-019 |
+| Annotation (identical to v1) | `data/processed/v2/annotation_mapped.tsv` | RUN-020 |
+| IQ-TREE primary (ModelFinder BIC: Q.YEAST+I+G4; seed 20261129) and 7 sensitivity runs | `data/processed/v2/iqtree/` | RUN-021–022 |
+| Conservation tables (score = −rate; gap flags), primary + 7 variants | `data/processed/v2/conservation/*_phylo.tsv` | RUN-023 |
+| RSA, isolated chain A (primary) and asymmetric unit (sensitivity); combined tables | `data/processed/v2/rsa/` | RUN-024 |
+| Hypothesis tests (H1–H3) and 20 sensitivity analyses | `results/07_hypothesis_tests.md`, `results/08_sensitivity_analyses.md`, `results/tables/goal6_*.tsv`, `data/processed/v2/goal6/goal6_results.json` | RUN-025 |
+| Descriptive and QC results | `results/01`–`06`, `results/tables/` | `scripts/compile_results.py` |

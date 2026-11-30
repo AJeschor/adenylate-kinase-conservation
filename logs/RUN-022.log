@@ -1,0 +1,80 @@
+{
+  "command": "model_LG / model_BLOSUM62F: iqtree3 -s primary_linsi.fasta -te primary.treefile -m {LG+I+G4,BLOSUM62+F+I+G4} --rate; aln_*/red_*/data_v1: iqtree3 -s MSA -m Q.YEAST+I+G4 --rate (own ML tree); all -seed 20261129 -T 2",
+  "duration_seconds": "",
+  "environment_id": ".conda/ak-conservation; lock manifests/conda-linux-64.explicit.txt",
+  "exit_code": 0,
+  "finished_at": "2026-11-30T00:37:23-05:00",
+  "input_files": [],
+  "log_file": "logs/RUN-022.log",
+  "notes": "",
+  "operator": "AI agent (scripted)",
+  "output_files": [
+    {
+      "path": "data/processed/v2/iqtree/model_LG.rate",
+      "sha256": "2a2c2b863e5699658f6451f0eb4586d3ff0ca766356b9f598d03206c841444d6"
+    },
+    {
+      "path": "data/processed/v2/iqtree/model_LG.iqtree",
+      "sha256": "85fa2d3174f80f6cfa33d8a83fd603e7578d74cb2320498fe7650a2fcf042b72"
+    },
+    {
+      "path": "data/processed/v2/iqtree/model_BLOSUM62F.rate",
+      "sha256": "5d433067c3f2db38481bf58c79239e18a386112f4e1c4ce773ae295c3896985c"
+    },
+    {
+      "path": "data/processed/v2/iqtree/model_BLOSUM62F.iqtree",
+      "sha256": "b8043795c130a7ab3416d47876823ac3ddf97d712f9d7aafb6afec27d4a0c684"
+    },
+    {
+      "path": "data/processed/v2/iqtree/aln_fftnsi.rate",
+      "sha256": "a2bfe1986c45de7c33286858546b5d13dcf463d23f766ec3005ff7734ca0a643"
+    },
+    {
+      "path": "data/processed/v2/iqtree/aln_fftnsi.iqtree",
+      "sha256": "353b3295f33e7371d4dd15a22eb05761b828683e31a147ca1007b04540918f91"
+    },
+    {
+      "path": "data/processed/v2/iqtree/aln_muscle.rate",
+      "sha256": "dac7e4c7775f97f7a1c92dd9463e6af44e2c06c5c549d0e6ca9b8490dbce3d49"
+    },
+    {
+      "path": "data/processed/v2/iqtree/aln_muscle.iqtree",
+      "sha256": "2580f0a9b70aadd58b6678eba0ed892503714bb92f17a2a17b2e59c26a0c0b08"
+    },
+    {
+      "path": "data/processed/v2/iqtree/red_nr70.rate",
+      "sha256": "840829f300a4f81a80d6c83d92c7613f45f8a4da5beb8cb292efec2d13f49ddb"
+    },
+    {
+      "path": "data/processed/v2/iqtree/red_nr70.iqtree",
+      "sha256": "4b9158aa93198e34b2afd187f355e869bc448773a21064e1446f2a6eccb17279"
+    },
+    {
+      "path": "data/processed/v2/iqtree/red_pool.rate",
+      "sha256": "f13ac4c9469fa4f5e0e06cd24702791d68380672d4f834be12a42f81d0f02245"
+    },
+    {
+      "path": "data/processed/v2/iqtree/red_pool.iqtree",
+      "sha256": "796c97612a973f8dd267a97f3f683d9f1488a3ad9667837f15dfdcd0d0ce0455"
+    },
+    {
+      "path": "data/processed/v2/iqtree/data_v1.rate",
+      "sha256": "53704fd14ec536d0c9d2d42a74430bb1ad232c8849a11b9179e665f15c049dfe"
+    },
+    {
+      "path": "data/processed/v2/iqtree/data_v1.iqtree",
+      "sha256": "9e9f4be8074a7fd9d79d97061a0658f0fc32f143e6bfefffd7ea643877cb4a59"
+    }
+  ],
+  "parameters": "model sensitivity on the fixed primary tree; alignment/redundancy/dataset sensitivity under the primary model",
+  "parent_run_id": "",
+  "provenance_operator": "AI agent",
+  "random_seed": "20261129",
+  "run_id": "RUN-022",
+  "schema_version": "1.0",
+  "stage": "F1",
+  "started_at": "2026-11-29T23:39:56-05:00",
+  "step": "v2-iqtree-sensitivity",
+  "tool": "IQ-TREE",
+  "tool_version": "IQ-TREE version 3.1.4 for Linux x86 64-bit built Sep 29 2026"
+}

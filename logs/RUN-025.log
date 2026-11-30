@@ -1,0 +1,109 @@
+{
+  "command": "python scripts/goal6_analysis.py",
+  "duration_seconds": "",
+  "environment_id": ".conda/ak-conservation; lock manifests/conda-linux-64.explicit.txt",
+  "exit_code": 0,
+  "finished_at": "2026-11-30T00:43:54-05:00",
+  "input_files": [
+    {
+      "path": "data/processed/v2/conservation/aln_fftnsi_phylo.tsv",
+      "sha256": "97c51128694ed606321e73a5d3a20692abd07a840b29cf6f5cf2338ff462501f"
+    },
+    {
+      "path": "data/processed/v2/conservation/aln_muscle_phylo.tsv",
+      "sha256": "74d02950fc39781aaa21a8ec849515a87af4c35a18571f5127a898463bc7ab6b"
+    },
+    {
+      "path": "data/processed/v2/conservation/data_v1_phylo.tsv",
+      "sha256": "3d7160d2d148c4a91ff1bb3c05289ea4180d4dee3a79fbec36130d8865c633bf"
+    },
+    {
+      "path": "data/processed/v2/conservation/model_BLOSUM62F_phylo.tsv",
+      "sha256": "9f46266cf8f126e21ba45d75e10e2ad1474eab3e48e3d050470c2efb518cb923"
+    },
+    {
+      "path": "data/processed/v2/conservation/model_LG_phylo.tsv",
+      "sha256": "d5380711d0012042da4c1c3794b6b53545addf69c36c70a9b7745b69661d71f6"
+    },
+    {
+      "path": "data/processed/v2/conservation/primary_phylo.tsv",
+      "sha256": "ec66e933a48a347233c947eee9798276e838e7623d7aa2ca19f4558ae6afa2a2"
+    },
+    {
+      "path": "data/processed/v2/conservation/red_nr70_phylo.tsv",
+      "sha256": "bfb80e1f71cd206882a0bb8a6f7360c57fe91247598013898f9d10530ebd3d0b"
+    },
+    {
+      "path": "data/processed/v2/conservation/red_pool_phylo.tsv",
+      "sha256": "7e982340df8d854f09ae0fe55bc359fdcd5d64a0d0554799cae5ab5be9337731"
+    },
+    {
+      "path": "data/processed/v2/rsa/rsa_per_state.tsv",
+      "sha256": "6c90f154a3624db828b33de5883c41258694a2ee59ee64a0e64165f912ca809a"
+    },
+    {
+      "path": "data/processed/v2/rsa/rsa_per_state_au.tsv",
+      "sha256": "1a80b6ecd4b892a87d4ca98bc368016e325afc233cff26982de0c64af2b4f462"
+    },
+    {
+      "path": "data/processed/v2/annotation_mapped.tsv",
+      "sha256": "df9be80ac3f1cd8e0ab97ff2e310ef2bd3ae2a31ee3f01a71a07062da0625ad2"
+    }
+  ],
+  "log_file": "logs/RUN-025.log",
+  "notes": "First and only run on real data. H1: rho -0.515 [-0.613,-0.404], delta 0.610, q<0.0001. H2 functional enrichment OR 20.0 (open-state RSA), absent with closed-state RSA (OR 2.29, p=1.0). 69.4% tied scores (G4 discretisation).",
+  "operator": "AI agent (scripted)",
+  "output_files": [
+    {
+      "path": "data/processed/v2/goal6/goal6_results.json",
+      "sha256": "2f675468e42a57b06ed99f43282e9b0bd60292c5a086993ece70c4947a1ac5b3"
+    },
+    {
+      "path": "results/07_hypothesis_tests.md",
+      "sha256": "0ec8b7c8c0d132941530cde99e2e943a834d246054c7a2bcfddf80ed18593b66"
+    },
+    {
+      "path": "results/08_sensitivity_analyses.md",
+      "sha256": "edab976011fda167fcfe14af80a8743939e2c52db43fd343ac8ddd55fe295578"
+    },
+    {
+      "path": "results/tables/goal6_conserved_exposed.tsv",
+      "sha256": "d5c7c4eb307fc3836aff72726c1bd180b5b96d27af2faa38fd994c25dba581f8"
+    },
+    {
+      "path": "results/tables/goal6_excluded_residues.tsv",
+      "sha256": "500859e0fb3a034a7e561c5ef920c2ec554fc19b66fda6336be0e890036f94fb"
+    },
+    {
+      "path": "results/tables/goal6_h1.tsv",
+      "sha256": "2c65a65affa226c3b5502500b4bb0aa8a22ed6d47b5d58de6b47105fc163e441"
+    },
+    {
+      "path": "results/tables/goal6_h2_comparison.tsv",
+      "sha256": "e6849dbefbfb4091b740f96087eb9208eb698beda2b6345d389996d736a08c10"
+    },
+    {
+      "path": "results/tables/goal6_h2_enrichment.tsv",
+      "sha256": "d96c4da0cb77343df871c88ffba67a69eb0bba905cfa8d1eec5ddef124e351ed"
+    },
+    {
+      "path": "results/tables/goal6_residue_table.tsv",
+      "sha256": "f070412f116937b554c9fd706c7ec2785a8d640f41d90c79dbb6347826b63c2f"
+    },
+    {
+      "path": "results/tables/goal8_sensitivity_summary.tsv",
+      "sha256": "d8f5e79f6aab68d2073f12e7e91588db26a46dc77dff778463ba636b031b029b"
+    }
+  ],
+  "parameters": "pre-registered (commit 0a81615, code verified unchanged); bootstrap 10000, permutations 10000; BH-FDR per family; 20 sensitivity analyses",
+  "parent_run_id": "RUN-024",
+  "provenance_operator": "AI agent",
+  "random_seed": "20261129",
+  "run_id": "RUN-025",
+  "schema_version": "1.0",
+  "stage": "E",
+  "started_at": "2026-11-30T00:37:54-05:00",
+  "step": "goal6-hypothesis-tests+goal7-sensitivity",
+  "tool": "scripts/goal6_analysis.py",
+  "tool_version": "python 3.11.16; scipy 1.17.1; statsmodels 0.15.0; numpy 2.4.6"
+}

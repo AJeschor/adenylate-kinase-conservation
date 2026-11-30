@@ -1,0 +1,65 @@
+{
+  "command": "cd-hit -i curated_adk_v2.fasta -o cdhitC -c 0.C -n 5 -d 0 (C=90,80,70); ensure_reference.py",
+  "duration_seconds": "",
+  "environment_id": ".conda/ak-conservation; lock manifests/conda-linux-64.explicit.txt",
+  "exit_code": 0,
+  "finished_at": "2026-11-29T23:08:48-05:00",
+  "input_files": [
+    {
+      "path": "data/processed/v2/curated/curated_adk_v2.fasta",
+      "sha256": "39c36cf35fdcd447af27f80a4b4db02ee4b0d6a97df46a81612bfb834a7b0951"
+    }
+  ],
+  "log_file": "logs/RUN-016.log",
+  "notes": "90%: 354 reps -> 355 with P69441; 80%: 280 reps -> 281 with P69441; 70%: 193 reps -> 194 with P69441; ",
+  "operator": "AI agent (scripted)",
+  "output_files": [
+    {
+      "path": "data/processed/v2/curated/cdhit90",
+      "sha256": "e1d60af50711c4e7bfd18b3fd4179d5c4d926af893f7b0815f2be1a4b55392de"
+    },
+    {
+      "path": "data/processed/v2/curated/cdhit90.clstr",
+      "sha256": "8088dda5a8086dad76406028d542bbcc9dd8654d949218496e7dc37064e9ae59"
+    },
+    {
+      "path": "data/processed/v2/curated/nr90_ref.fasta",
+      "sha256": "d183bb65fd58c59a04099d4f38c342f470351c874831c48c9ae9ef914a9617a9"
+    },
+    {
+      "path": "data/processed/v2/curated/cdhit80",
+      "sha256": "0579e714f4014fc64bcaddf584bb7d5e7fbe25f79bc270c403809b70a2a561b2"
+    },
+    {
+      "path": "data/processed/v2/curated/cdhit80.clstr",
+      "sha256": "c2dc6946ea1130ed6ead812d8600b3506ff44523aae8759197905c3a00d5e956"
+    },
+    {
+      "path": "data/processed/v2/curated/nr80_ref.fasta",
+      "sha256": "8d50290f7e16e0b010f491043829d837d2889e01e538b46b06ddb2c986ccda5f"
+    },
+    {
+      "path": "data/processed/v2/curated/cdhit70",
+      "sha256": "7d1ba3d440bd7bd6a4ed1f37f9603e812033ddaa44345717c7758e8143ead94d"
+    },
+    {
+      "path": "data/processed/v2/curated/cdhit70.clstr",
+      "sha256": "7e36d05f521644aa932525ae12b5fdf76ca5b0fc728671f7799c61e68ff49ee0"
+    },
+    {
+      "path": "data/processed/v2/curated/nr70_ref.fasta",
+      "sha256": "3447615a909a30ba2514adf12d0e2626065b3bc780d7e754d350fbcccb77f201"
+    }
+  ],
+  "parameters": "c=0.90 primary, 0.70 sensitivity, 0.80 pilot; n=5; d=0; P69441 reference-forced",
+  "parent_run_id": "",
+  "provenance_operator": "AI agent",
+  "random_seed": "",
+  "run_id": "RUN-016",
+  "schema_version": "1.0",
+  "stage": "B",
+  "started_at": "2026-11-29T23:08:48-05:00",
+  "step": "v2-redundancy-CD-HIT",
+  "tool": "CD-HIT + scripts/ensure_reference.py",
+  "tool_version": "CD-HIT 4.8.1"
+}

@@ -1,0 +1,33 @@
+{
+  "command": "muscle -align nr90_ref.fasta -output primary_muscle.fasta -threads 1",
+  "duration_seconds": "",
+  "environment_id": ".conda/ak-conservation; lock manifests/conda-linux-64.explicit.txt",
+  "exit_code": 0,
+  "finished_at": "2026-11-29T23:21:18-05:00",
+  "input_files": [
+    {
+      "path": "data/processed/v2/curated/nr90_ref.fasta",
+      "sha256": "d183bb65fd58c59a04099d4f38c342f470351c874831c48c9ae9ef914a9617a9"
+    }
+  ],
+  "log_file": "logs/RUN-018.log",
+  "notes": "",
+  "operator": "AI agent (scripted)",
+  "output_files": [
+    {
+      "path": "data/processed/v2/msa/primary_muscle.fasta",
+      "sha256": "fb6fc7f65b580e91ab6e79b47ce1d4a4d9247f2ad429ff8af13b73c9ca51400f"
+    }
+  ],
+  "parameters": "MUSCLE5 PPP default; sensitivity",
+  "parent_run_id": "",
+  "provenance_operator": "AI agent",
+  "random_seed": "0 (MUSCLE5 default)",
+  "run_id": "RUN-018",
+  "schema_version": "1.0",
+  "stage": "C",
+  "started_at": "2026-11-29T23:12:01-05:00",
+  "step": "v2-msa-MUSCLE",
+  "tool": "MUSCLE",
+  "tool_version": "muscle 5.3.linux64 []"
+}
