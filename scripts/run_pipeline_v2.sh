@@ -20,7 +20,9 @@ MAFFT_V="$(mafft --version 2>&1 | head -1)"; IQ_V="$(iqtree3 --version | head -1
 CDHIT_V="CD-HIT 4.8.1"
 LINSI=(mafft --localpair --maxiterate 1000 --thread 1 --reorder)
 FFTNSI=(mafft --retree 2 --maxiterate 1000 --thread 1 --reorder)
-V1SET="data/processed/curated_adk_v1_nr90_ref.fasta"
+# The data_v1 sensitivity variant (truncated v1 set) was dropped on 2026-11-30
+# (deviation in reports/reviews/analysis-decisions-2026-11-29.md). Its outputs
+# from RUN-017/022/023 are kept for provenance but no longer regenerated.
 
 # ---------------------------------------------------------------- Goal 1: curation
 t0=$(ts)
@@ -58,13 +60,12 @@ t0=$(ts)
 "${LINSI[@]}"  "$V2/curated/nr90_ref.fasta"          > "$V2/msa/primary_linsi.fasta"  2> "$V2/logs/mafft_primary_linsi.log"
 "${LINSI[@]}"  "$V2/curated/nr70_ref.fasta"          > "$V2/msa/nr70_linsi.fasta"     2> "$V2/logs/mafft_nr70_linsi.log"
 "${LINSI[@]}"  "$V2/curated/curated_adk_v2.fasta"    > "$V2/msa/pool_linsi.fasta"     2> "$V2/logs/mafft_pool_linsi.log"
-"${LINSI[@]}"  "$V1SET"                              > "$V2/msa/v1set_linsi.fasta"    2> "$V2/logs/mafft_v1set_linsi.log"
 "${FFTNSI[@]}" "$V2/curated/nr90_ref.fasta"          > "$V2/msa/primary_fftnsi.fasta" 2> "$V2/logs/mafft_primary_fftnsi.log"
 REC --stage C --step "v2-msa-MAFFT" --tool MAFFT --tool-version "$MAFFT_V" \
-    --command "mafft --localpair --maxiterate 1000 --thread 1 --reorder IN (L-INS-i; primary, nr70, pool, v1 set); mafft --retree 2 --maxiterate 1000 --thread 1 --reorder (FFT-NS-i; primary set)" \
+    --command "mafft --localpair --maxiterate 1000 --thread 1 --reorder IN (L-INS-i; primary, nr70, pool); mafft --retree 2 --maxiterate 1000 --thread 1 --reorder (FFT-NS-i; primary set)" \
     --params "decision h: L-INS-i for all; FFT-NS-i sensitivity" --seed "n/a (deterministic, single-threaded)" \
-    --inputs "$V2/curated/nr90_ref.fasta" "$V2/curated/nr70_ref.fasta" "$V2/curated/curated_adk_v2.fasta" "$V1SET" \
-    --outputs "$V2/msa/primary_linsi.fasta" "$V2/msa/nr70_linsi.fasta" "$V2/msa/pool_linsi.fasta" "$V2/msa/v1set_linsi.fasta" "$V2/msa/primary_fftnsi.fasta" \
+    --inputs "$V2/curated/nr90_ref.fasta" "$V2/curated/nr70_ref.fasta" "$V2/curated/curated_adk_v2.fasta" \
+    --outputs "$V2/msa/primary_linsi.fasta" "$V2/msa/nr70_linsi.fasta" "$V2/msa/pool_linsi.fasta" "$V2/msa/primary_fftnsi.fasta" \
     --started "$t0" --finished "$(ts)"
 t0=$(ts)
 muscle -align "$V2/curated/nr90_ref.fasta" -output "$V2/msa/primary_muscle.fasta" -threads 1 > "$V2/logs/muscle_primary.log" 2>&1
@@ -74,7 +75,7 @@ REC --stage C --step "v2-msa-MUSCLE" --tool MUSCLE --tool-version "$MUS_V" \
 
 # variants: name -> alignment
 declare -A ALN=( [primary]=primary_linsi [aln_fftnsi]=primary_fftnsi [aln_muscle]=primary_muscle
-                 [red_nr70]=nr70_linsi [red_pool]=pool_linsi [data_v1]=v1set_linsi )
+                 [red_nr70]=nr70_linsi [red_pool]=pool_linsi )
 
 # ---------------------------------------- Shannon baseline + locked mapping per alignment
 t0=$(ts); OUTS=()
@@ -115,19 +116,19 @@ iqtree3 -s "$V2/msa/primary_linsi.fasta" -te "$V2/iqtree/primary.treefile" -m LG
     -pre "$V2/iqtree/model_LG" > "$V2/logs/iqtree_model_LG.stdout" 2>&1 &
 iqtree3 -s "$V2/msa/primary_linsi.fasta" -te "$V2/iqtree/primary.treefile" -m BLOSUM62+F+I+G4 --rate -seed $SEED -T 2 \
     -pre "$V2/iqtree/model_BLOSUM62F" > "$V2/logs/iqtree_model_BLOSUM62F.stdout" 2>&1 &
-for V in aln_fftnsi aln_muscle red_nr70 red_pool data_v1; do
+for V in aln_fftnsi aln_muscle red_nr70 red_pool; do
   iqtree3 -s "$V2/msa/${ALN[$V]}.fasta" -m "$BEST" --rate -seed $SEED -T 2 -pre "$V2/iqtree/$V" > "$V2/logs/iqtree_$V.stdout" 2>&1 &
 done
 wait
-OUTS=(); for V in model_LG model_BLOSUM62F aln_fftnsi aln_muscle red_nr70 red_pool data_v1; do OUTS+=("$V2/iqtree/$V.rate" "$V2/iqtree/$V.iqtree"); done
+OUTS=(); for V in model_LG model_BLOSUM62F aln_fftnsi aln_muscle red_nr70 red_pool; do OUTS+=("$V2/iqtree/$V.rate" "$V2/iqtree/$V.iqtree"); done
 REC --stage F1 --step "v2-iqtree-sensitivity" --tool "IQ-TREE" --tool-version "$IQ_V" \
-    --command "model_LG / model_BLOSUM62F: iqtree3 -s primary_linsi.fasta -te primary.treefile -m {LG+I+G4,BLOSUM62+F+I+G4} --rate; aln_*/red_*/data_v1: iqtree3 -s MSA -m $BEST --rate (own ML tree); all -seed $SEED -T 2" \
+    --command "model_LG / model_BLOSUM62F: iqtree3 -s primary_linsi.fasta -te primary.treefile -m {LG+I+G4,BLOSUM62+F+I+G4} --rate; aln_*/red_*: iqtree3 -s MSA -m $BEST --rate (own ML tree); all -seed $SEED -T 2" \
     --params "model sensitivity on the fixed primary tree; alignment/redundancy/dataset sensitivity under the primary model" \
     --seed "$SEED" --outputs "${OUTS[@]}" --started "$t0" --finished "$(ts)"
 
 # --------------------------------- per-variant phylo conservation tables (-rate; gap rule)
 t0=$(ts); OUTS=()
-for V in primary model_LG model_BLOSUM62F aln_fftnsi aln_muscle red_nr70 red_pool data_v1; do
+for V in primary model_LG model_BLOSUM62F aln_fftnsi aln_muscle red_nr70 red_pool; do
   A="$V"; case "$V" in model_*) A=primary;; esac
   $PY scripts/goal4_iqtree_conservation.py --rate-file "$V2/iqtree/$V.rate" --mapping "$V2/conservation/${A}_mapping.tsv" \
       --conservation-in "$V2/conservation/${A}_shannon.tsv" --out "$V2/conservation/${V}_phylo.tsv" > "$V2/logs/phylo_$V.log"

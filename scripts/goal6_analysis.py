@@ -310,7 +310,6 @@ def main():
     sens("aln_muscle", "Alignment: MUSCLE 5.3 (primary set)", variant="aln_muscle")
     sens("red_nr70", "Redundancy: CD-HIT-70% + P69441", variant="red_nr70")
     sens("red_pool", "Redundancy: full curated pool (pre-CD-HIT)", variant="red_pool")
-    sens("data_v1", "Dataset: v1 (truncated 500-entry retrieval) CD-HIT-90% set, L-INS-i", variant="data_v1")
     sens("rsa_closed", "RSA state: 1AKE closed (isolated chain A)", rsa_key="1AKE_A")
     sens("rsa_au", "RSA assembly: 4AKE full asymmetric unit (chain A reported)", rsa_key="4AKE_AU")
     sens("maxasa_freesasa", "MaxASA scale: FreeSASA relative (own reference) instead of Tien 2013", rsa_key="4AKE_A_freesasa_scale")
