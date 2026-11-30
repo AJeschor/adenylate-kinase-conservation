@@ -4,6 +4,27 @@
 **Prepared by:** AI agent (Claude), read-only inspection. No project file other than this one was created or modified, no package was installed, and nothing was executed that changes data, configuration or environment.
 **Scope of inspection:** every project Markdown file, the three specified environment files, all scripts, manifests, logs, schemas, and header-level inspection of processed outputs (see §19).
 
+> **Update (2026-11-29, later the same day): §17 steps 1–3 completed.**
+> 1. **Git.** Git repository initialised; commit `ae78982` is a snapshot of the
+>    state described in this report. Its `.gitignore` excludes `.conda/`,
+>    `.tools/` and `tools/` and tracks `logs/RUN-*.log`.
+> 2. **Documentation reconciled.** Status corrections were made in
+>    `docs/execution_steps.md`, `scripts/README.md`,
+>    `manifests/software-versions.md`, `manuscript/methods.md`,
+>    `manuscript/Appendices.md`, `manuscript/Introduction & Literature Review.md`,
+>    `data/reference/README.md` and `reports/taxonomic_diversity.md`. Rate4Site
+>    record added: `reports/reviews/rate4site-decision-record.md` (approval and
+>    rationale pending).
+> 3. **Environment record completed.** `configs/environment.yml` is pinned and
+>    includes IQ-TREE 3.1.4. A valid `@EXPLICIT` lock was regenerated (180
+>    packages, md5 per package), and both the lock and the pinned spec pass a
+>    dry-run create.
+>
+> This resolves §11.4 items 1–3, T4 and T6, and contradictions C1–C12. It does
+> **not** fix data or code defects: T1–T3 and T5–T11 remain open, and the
+> provisional outputs have not been regenerated. Unless noted, the rest of this
+> report describes the state *before* these steps.
+
 ### Evidence labels used in this document
 
 | Label | Meaning |

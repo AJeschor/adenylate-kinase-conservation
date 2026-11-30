@@ -3,12 +3,28 @@
 Reproducible, deterministic, scripted CLI; no undocumented manual steps. Project
 env: **`.conda/ak-conservation`** (micromamba 2.10.0; Python 3.11.16) — run with
 `.tools/bin/micromamba run -p .conda/ak-conservation ...` or activate. Prefer the
-conda env; `.venv`/`tools/mafft-7.526` are untouched fallbacks. No extra metric;
-no docking; no predictive modelling; no fabricated outputs.
+conda env; `.venv`/`tools/mafft-7.526` are fallbacks (note: the existing MSA and
+Shannon baseline, RUN-008, were produced with these fallbacks before the conda
+env existed). No extra metric; no docking; no predictive modelling; no fabricated outputs.
 
-## Current progress
-- **Finding 6 CLOSED**; **Goal 1–3 done**; **Goal 4 EXECUTED**; **STOPPED before Goal 5**; Goal 5–8 not run.
-- Run pipeline: `bash scripts/run_goal4.sh` (**stop before Goal 5**).
+## Current progress (corrected 2026-11-29)
+- **Finding 6 CLOSED**; **Goal 1–3 done**; **Goal 4 EXECUTED**, but the
+  phylogeny-aware scores are **provisional**:
+  - the IQ-TREE rates on disk came from an interactive `/tmp` run with
+    `-m BLOSUM62+I+G4`, not from this script;
+  - ModelFinder selected Q.YEAST+I+G4;
+  - RUN-009 checksums are stale;
+  - `1/rate` leaves the 14 invariant reference residues undefined (`NO_RATE`).
+
+  See the status correction in `docs/execution_steps.md`.
+- **Goal 5 outputs exist** (`run_goal5.sh` / `goal5_rsa.py`), but they are
+  **provisional** with **no run record**. Known defects: empty `domain`,
+  hard-coded `qc_flag`, DSSP comparison not implemented.
+- **Goals 6–8 not run.**
+- Pipelines: `bash scripts/run_goal4.sh`, then `bash scripts/run_goal5.sh`. Both
+  should be re-run with run records once the open D5 decisions are made.
+- Known script issue: `run_goal4.sh` masks failures with `|| true` (QC and both
+  IQ-TREE phases) and hard-codes the phase-2 model.
 
 ## Stage B (dataset)
 | Script | Stage | Purpose |
@@ -21,14 +37,22 @@ no docking; no predictive modelling; no fabricated outputs.
 ## Goal 4 (Stage C)
 | Script | Purpose |
 |---|---|
-| `run_goal4.sh` | **Full Goal 4**, conda env; MAFFT → QC → Shannon → **IQ-TREE 3.1.4 `--rate` two-phase** → mapping → annotation → **stop before Goal 5**. |
+| `run_goal4.sh` | **Full Goal 4**, conda env; MAFFT → QC → Shannon → **IQ-TREE 3.1.4 `--rate` two-phase** → mapping → annotation (hard-codes phase-2 model `BLOSUM62+F+I+G4`; was **not** the source of the rates on disk). |
 | `goal4_qc.py` | Alignment QC + objective-1 check. |
 | `goal4_conservation.py` | **Shannon baseline + locked mapping**; phylogeny-aware **not fabricated** (delegates to `goal4_iqtree_conservation.py`); replaces Rate4Site. |
 | `goal4_iqtree_conservation.py` | **PRIMARY phylogeny-aware via IQ-TREE 3 `.rate`**; `conservation_raw`=rate preserved; `conservation_score` higher=more conserved; Shannon merged; model-dependence caveat; `[@Wong2026IQTREE3]`. |
 | `goal4_annotate.py` | Functional/dynamic annotation table; named sources; **no computed contacts/dynamics; no ACT_SITE; no UniProt Variant**; `not_assessed`. |
 
+Rate4Site: investigated and abandoned; see `reports/reviews/rate4site-decision-record.md`.
+
+## Goal 5 (Stage D) — outputs provisional; no run record
+| Script | Purpose |
+|---|---|
+| `run_goal5.sh` | FreeSASA RSA (4AKE reference + 1AKE, ΔRSA) → mkdssp files for cross-check; stop before Goal 6. |
+| `goal5_rsa.py` | Chain A, HETATM removed, altloc blank/A; FreeSASA default parameters; Tien 2013 theoretical MaxASA; writes `rsa_per_state.tsv` + `conservation_rsa_combined.tsv`. **Known defects:** `domain` empty, `qc_flag` hard-coded `PASS`, rows with undefined conservation marked `included=yes`. |
+
 ## External tools (cited; see methods + references.bib)
-CD-HIT 4.8.1 `[@Fu2012CDHIT;@Li2006CDHIT]`; MAFFT 7.526 `[@Katoh2013MAFFT]`; **IQ-TREE 3.1.4 `[@Wong2026IQTREE3;@Nguyen2015IQTREE]`**; FreeSASA 2.2.1 `[@Mitternacht2016FreeSASA]`; mkdssp/DSSP 4.6.1 `[@Kabsch1983DSSP;@Touw2015DSSP]`; MUSCLE `[@Edgar2004MUSCLE]`; Rate4Site replaced `[@Pupko2002Rate4Site]`.
+CD-HIT 4.8.1 `[@Fu2012CDHIT;@Li2006CDHIT]`; MAFFT 7.526 `[@Katoh2013MAFFT]`; **IQ-TREE 3.1.4 `[@Wong2026IQTREE3]` (+ ModelFinder, Kalyaanamoorthy et al. 2017 — not yet in references.bib)**; FreeSASA 2.2.1 `[@Mitternacht2016FreeSASA]`; mkdssp/DSSP 4.6.1 `[@Kabsch1983DSSP;@Touw2015DSSP]`; MUSCLE `[@Edgar2004MUSCLE]` (planned; not installed); Rate4Site not used `[@Pupko2002Rate4Site]`.
 
 ## Provenance
-All runs recorded `manifests/runs.tsv` + `logs/RUN-*.log` (command, version, params, seeds, in/out SHA-256, dates, exit, env). Datasets `manifests/datasets.tsv`; structures `manifests/structures.tsv`. Goal 4 outputs saved `data/processed/` + `data/reference/`.
+Runs RUN-001–009 recorded in `manifests/runs.tsv` + `logs/RUN-*.log` (**gaps:** the Goal 5 run and the interactive `/tmp` IQ-TREE runs have no records; RUN-009 output checksums are stale) (command, version, params, seeds, in/out SHA-256, dates, exit, env). Datasets `manifests/datasets.tsv`; structures `manifests/structures.tsv`. Goal 4 outputs saved `data/processed/` + `data/reference/`.

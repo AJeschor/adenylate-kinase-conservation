@@ -18,7 +18,9 @@ Do **not** copy spec→resolved; values below were version-checked.
 - **FreeSASA 2.2.1 + freesasa-python 2.2.1** (`freesasa`; Python module OK; **not a CLI**; no `__version__` attr). Cite `[@Mitternacht2016FreeSASA]`. (Goal 5.)
 - **DSSP / mkdssp 4.6.1** (`mkdssp`). Cite `[@Kabsch1983DSSP; @Touw2015DSSP]`. (SASA cross-check; not used as an added metric.)
 - **IQ-TREE 3.1.4** (`iqtree3` + `iqtree`; **D5 PRIMARY phylogeny-aware conservation**; `--rate` empirical-Bayes site rates → `.rate`; `--mlrate`; **replaces Rate4Site**; installed + version verified). Cite **`[@Wong2026IQTREE3]`** + `[@Nguyen2015IQTREE]`. **Caveat:** site rates conditional on selected rate-heterogeneity model; model-selection + tree inference documented + justified; **not model-independent.**
-- **Rate4Site:** **replaced by IQ-TREE 3** (historical `[@Pupko2002Rate4Site]`).
+  **Correction (2026-11-29):** ModelFinder selected **Q.YEAST+I+G4**, not BLOSUM62+F+I+G4; the rates on disk were computed with `-m BLOSUM62+I+G4` on an unpreserved `/tmp` tree. Outputs are provisional (see `docs/execution_steps.md` status correction).
+- **Rate4Site:** 3.2 source investigated (patched build + CLI smoke tests), then deleted; **not used**. See `reports/reviews/rate4site-decision-record.md` (historical `[@Pupko2002Rate4Site]`).
+- **Tools actually used for the existing MSA/Shannon outputs (RUN-008):** standalone `tools/mafft-7.526` + `.venv` (Python 3.15.2; numpy 2.5.5, scipy 1.18.1). These ran before the conda env existed.
 - **ConSurf:** literature comparator; not used as primary `[@Ashkenazy2010; @Ashkenazy2016]`.
 - **MUSCLE:** planned sensitivity alignment `[@Edgar2004MUSCLE]` — **not installed** (not in the environment or lock).
 ## Python packages (in `.conda/ak-conservation`, verified)
@@ -33,4 +35,4 @@ See `manuscript/methods.md` "Software citations" + `literature/review/references
 
 ## Record
 - **Date recorded:** 2026-11-29. **Recorded by:** AI agent (read-only verification + version checks + smoke tests; no destructive edits).
-- **No scientific *result* claimed;** Goal 4 executed; **stopped before Goal 5.**
+- **No scientific *result* claimed;** Goal 4 executed (phylogeny-aware scores provisional). Goal 5 outputs exist but are provisional, with no run record. Goals 6–8 not run. (Corrected 2026-11-29.)

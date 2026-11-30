@@ -20,7 +20,8 @@
   identity). It is in the **curated 389** pool. Reference-forcing appends it
   (scripted, documented; `scripts/ensure_reference.py`) → **278**.
 - Pre-CD-HIT sensitivity pool = curated **389**; CD-HIT-70% sensitivity
-  (167 cluster reps) generated only if `cd-hit` available (not installed here).
+  (167 cluster reps in pilot) **not yet generated**; CD-HIT 4.8.1 is now available in
+  `.conda/ak-conservation` (status updated 2026-11-29).
 
 ## Caveats (honest)
 - "Taxonomically diverse" **verified at organism + genus level**; **full clade/

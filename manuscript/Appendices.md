@@ -9,7 +9,7 @@ Raw retrieval (reviewed bacterial adenylate kinase, Bacteria, tax_id:2):
 - Query: `(taxonomy_id:2) AND (reviewed:true) AND (protein_name:"adenylate kinase" OR gene:adk)`
 - Retrieved: 500 records, 2026-11-29
 - Raw file: `data/raw/uniprot_bacterial_adk_reviewed_20261129-075011.tsv` (SHA-256: `2a76efe79451aade7c8e686af540c5a96302c4203bcd8a1a4bbe2b2d95747c50`)
-- Raw FASTA: `data/raw/uniprot_bacterial_adk_reviewed_20261129-075011.fasta` (SHA-256: `abcd02b6969ed2d8b28a6c32402b1c0d15ad0249768370ea002f0997d128d9f0`)
+- Raw FASTA: `data/raw/uniprot_bacterial_adk_reviewed_20261129-075011.fasta` (SHA-256: `93dbe840baa4039f48c201d8c44c5156448fe569dc7580f22cd4d08b9a9e7f23`; regenerated without sequence duplication, RUN-002; *corrected 2026-11-29 — previously listed `abcd02b6…`, the hash of the defective duplicated FASTA still kept as `data/reference/uniprot_bacterial_adk_reviewed_raw.fasta`*)
 
 Curated set (after D2 filters: length 150–250 aa, PF00406 domain present, exact duplicates removed):
 - Count: 389 sequences from 389 distinct organisms
@@ -24,7 +24,7 @@ Non-redundant set (CD-HIT 90% identity; **primary**, objective 1):
 - File: `data/processed/curated_adk_v1_nr90.fasta`
 - CD-HIT clusters file: `data/processed/curated_adk_v1_cdhit90.clstr`
 
-Sensitivity redundancy datasets: **CD-HIT-70%** output + **full curated pre-CD-HIT pool (389)**; CD-HIT-80% pilot recorded.
+Sensitivity redundancy datasets: **CD-HIT-70%** output + **full curated pre-CD-HIT pool (389)**; CD-HIT-80% pilot recorded. *(Status 2026-11-29: the 389 pool exists; the CD-HIT-70% and 80% outputs have not yet been generated.)*
 
 Excluded sequences (curated set):
 | Accession | Name | Organism | Reason |
@@ -57,18 +57,18 @@ State-assignment rationale: 4AKE is the apo open conformation of E. coli adenyla
 
 ## Appendix B — Raw per-residue conservation and RSA data tables
 
-The following tables are generated during Stage C (**Goal 4 executed**) and deposited in `data/processed/`. Column definitions + file locations below; **produced files: `conservation_mapped.tsv`, `conservation_mapped_phylo.tsv`, `residue_mapping.tsv`, `residue_mapping_reference.tsv`, `annotation_mapped.tsv`, `adk_nr90_ref_mafft.fasta`**; later-stage tables (B2/B3 RSA, Goal 5) not yet produced (stopped before Goal 5).
+The following tables are generated during Stage C (**Goal 4 executed**) and deposited in `data/processed/`. Column definitions + file locations below; **produced files: `conservation_mapped.tsv`, `conservation_mapped_phylo.tsv`, `residue_mapping.tsv`, `residue_mapping_reference.tsv`, `annotation_mapped.tsv`, `adk_nr90_ref_mafft.fasta`**; B2/B3 RSA tables (Goal 5) have since been produced but are **provisional** (no run record; known defects). *(Corrected 2026-11-29.)* **The phylogeny-aware scores are also provisional:** there is an IQ-TREE model/provenance mismatch, and the 14 invariant residues have undefined scores. See `docs/execution_steps.md`.
 
 ### B1. Conservation table (per mapped residue)
 
-File: `data/processed/conservation_mapped.tsv` (proposed)
+File: `data/processed/conservation_mapped.tsv` (produced; Shannon baseline, all 316 columns) + `data/processed/conservation_mapped_phylo.tsv` (produced; IQ-TREE, 214 reference residues; provisional). *Not every column below is present yet, e.g. `domain`, `pdb_open`, `pdb_closed`.*
 
 | Column | Description |
 |---|---|
 | residue_id | PDB residue identifier (chain:resseq:insertion) |
 | aa | Amino acid one-letter code |
 | alignment_column | MSA column index |
-| conservation_raw | Raw **phylogeny-aware IQ-TREE 3 `--rate` site evolutionary-rate preserved** [@Wong2026IQTREE3]; `conservation_score` provided separately, higher=more conserved (slower rate); directionality once. **Caveat — model-dependence.** IQ-TREE site-rate estimation is **conditional on its selected rate-heterogeneity model**; **model-selection + tree-inference documented + justified**; scores not model-independent. `iqtree3 -m TEST`→**BLOSUM62+F+I+G4**; tree inferred from MSA; `-m BLOSUM62+F+I+G4 -n 0 --rate`; empirical-Bayes `.rate`; `--mlrate` available; sensitivity=Shannon+model variants. |
+| conservation_raw | Raw **phylogeny-aware IQ-TREE 3 `--rate` site evolutionary-rate preserved** [@Wong2026IQTREE3]; `conservation_score` provided separately, higher=more conserved (slower rate); directionality once. **Caveat — model-dependence.** IQ-TREE site-rate estimation is **conditional on its selected rate-heterogeneity model**; **model-selection + tree-inference documented + justified**; scores not model-independent. `iqtree3 -m TEST`→**Q.YEAST+I+G4** by BIC (*corrected 2026-11-29; previously misreported as BLOSUM62+F+I+G4*); tree inferred from MSA; rates on disk from `-m BLOSUM62+I+G4 -n 0 --rate` on an unpreserved `/tmp` tree (provisional); empirical-Bayes `.rate`; `--mlrate` available; sensitivity=Shannon+model variants. |
 | conservation_norm | Normalized conservation; **higher = more conserved** |
 | site_rate_raw | IQ-TREE `.rate` raw site rate (higher = faster) |
 | conservation_entropy | Shannon entropy baseline (per alignment column) |
@@ -82,7 +82,7 @@ Note: Conservation-score directionality is defined once ("higher = more conserve
 
 ### B2. RSA table (per structure, per residue)
 
-File: `data/processed/rsa_per_state.tsv` (proposed)
+File: `data/processed/rsa_per_state.tsv` (produced 2026-11-29; provisional; no run record)
 
 | Column | Description |
 |---|---|
@@ -99,7 +99,7 @@ File: `data/processed/rsa_per_state.tsv` (proposed)
 
 ### B3. Combined conservation–RSA table (for statistical analysis)
 
-File: `data/processed/conservation_rsa_combined.tsv` (proposed)
+File: `data/processed/conservation_rsa_combined.tsv` (produced 2026-11-29; provisional; `domain` currently empty; rows with undefined conservation marked `included=yes`)
 
 | Column | Description |
 |---|---|
@@ -132,16 +132,16 @@ File: `data/processed/annotation_mapped.tsv`; one row per reference residue; `nu
 |---|---|---|---|
 | Sequence retrieval and curation | `scripts/curate_sequences.py` | Queries UniProtKB REST API for reviewed bacterial ADK sequences; applies D2 filters (length, PF00406, duplicates); writes TSV + FASTA; appends dataset manifest row with checksums and dates | B1 |
 | CD-HIT redundancy reduction | External tool (CD-HIT v4.8.1 [@Fu2012CDHIT; @Li2006CDHIT]), invoked via command line | Clusters curated sequences at **90% identity (primary, objective 1)**; sensitivity **CD-HIT-70% + full pre-CD-HIT pool (389)**; CD-HIT-80% pilot recorded; writes cluster representatives | B2 |
-| Multiple sequence alignment | External tool (MAFFT v7.526 [@Katoh2013MAFFT]), to be invoked via command line | **`--auto`, deterministic, single-threaded**; aligns 277 CD-HIT-90% sequences; raw MSA preserved | C1 |
-| Conservation scoring | To be developed | Computes **phylogeny-aware conservation (primary) + Shannon entropy (baseline)**; **locked residue mapping** `column→pdb_chain→pdb_resseq→icode→aa` P69441↔4AKE-A(+1AKE-A); unmapped+QC; no modeling; **annotation table + named sources**; **Goal 4 executed (finding-6 closed; MAFFT + IQ-TREE 3.1.4 verified):** `scripts/run_goal4.sh` ran; **MAFFT v7.526 raw MSA saved `data/processed/adk_nr90_ref_mafft.fasta` (n=278, width=316, uniform, gap~0.341, 207 organisms);** **Shannon-entropy baseline produced; phylogeny-aware PRIMARY produced via IQ-TREE 3.1.4 `--rate` [@Wong2026IQTREE3]** (`data/processed/conservation_mapped_phylo.tsv`; site-rate preserved; `conservation_score` higher=more conserved); not fabricated;** locked mapping produced `data/processed/residue_mapping.tsv` (214; P69441==4AKE-A==1AKE-A verified); `annotation_mapped.tsv` (214) produced; `conservation_mapped.tsv` (316 cols) produced; QC; **STOPPED before Goal 5 (no RSA)**; `RUN-008`; **`conservation_mapped_phylo.tsv` produced `RUN-009`.** | C2–C3 |
-| SASA/RSA calculation | External tools (FreeSASA v2.2.1 [@Mitternacht2016FreeSASA] Python module; mkdssp/DSSP v4.6.1 cross-check [@Kabsch1983DSSP; @Touw2015DSSP]), to be scripted | **D6 approved**: per-residue SASA→RSA (Tien MaxASA); **reference-state 4AKE primary** + 1AKE + ΔRSA contextual; ligands removed; no modeling | D1–D3 |
+| Multiple sequence alignment | External tool (MAFFT v7.526 [@Katoh2013MAFFT]), invoked by `scripts/run_goal4.sh` | **`--auto`, deterministic, single-threaded**; aligned 278 sequences (277 CD-HIT-90% + reference-forced P69441); raw MSA preserved | C1 |
+| Conservation scoring | `scripts/goal4_conservation.py`, `scripts/goal4_iqtree_conservation.py` | Computes **phylogeny-aware conservation (primary) + Shannon entropy (baseline)**; **locked residue mapping** `column→pdb_chain→pdb_resseq→icode→aa` P69441↔4AKE-A(+1AKE-A); unmapped+QC; no modeling; **annotation table + named sources**; **Goal 4 executed (finding-6 closed; MAFFT + IQ-TREE 3.1.4 verified):** `scripts/run_goal4.sh` ran; **MAFFT v7.526 raw MSA saved `data/processed/adk_nr90_ref_mafft.fasta` (n=278, width=316, uniform, gap~0.341, 207 organisms);** **Shannon-entropy baseline produced; phylogeny-aware PRIMARY produced via IQ-TREE 3.1.4 `--rate` [@Wong2026IQTREE3]** (`data/processed/conservation_mapped_phylo.tsv`; site-rate preserved; `conservation_score` higher=more conserved); not fabricated;** locked mapping produced `data/processed/residue_mapping.tsv` (214; P69441==4AKE-A==1AKE-A verified); `annotation_mapped.tsv` (214) produced; `conservation_mapped.tsv` (316 cols) produced; QC; **Goal 5 run later (provisional)**; `RUN-008`; **`conservation_mapped_phylo.tsv` produced `RUN-009`.** | C2–C3 |
+| SASA/RSA calculation | External tools (FreeSASA v2.2.1 [@Mitternacht2016FreeSASA] Python module; mkdssp/DSSP v4.6.1 cross-check [@Kabsch1983DSSP; @Touw2015DSSP]), `scripts/goal5_rsa.py` + `scripts/run_goal5.sh` (outputs provisional; DSSP comparison not implemented) | **D6 approved**: per-residue SASA→RSA (Tien MaxASA); **reference-state 4AKE primary** + 1AKE + ΔRSA contextual; ligands removed; no modeling | D1–D3 |
 | Statistical analysis | To be developed | **D7 approved**: **H1 Spearman + Mann–Whitney U**; **H2 permutation + enrichment**; **H3 accessibility-sufficiency**; effect sizes + CIs; **BH-FDR**; domain + gap + annotation; **no predictive modelling** | E1 |
 | Figure generation | To be developed | Plots conservation vs. RSA, open vs. closed comparisons, domain stratifications | F |
 
 ### C2. Reproducibility record
 
 - Environment specification: `configs/environment.yml` (micromamba/conda, conda-forge + bioconda channels)
-- Resolved package versions: `manifests/software-versions.md` (to be completed after environment creation)
+- Resolved package versions: `manifests/software-versions.md` (completed 2026-11-29); explicit lock `manifests/conda-linux-64.explicit.txt`
 - Per-run manifests: `manifests/runs.schema.yml` template (tool, version, command, parameters, input/output hashes, timestamps, exit codes)
 - Execution logs: `logs/README.md` convention (command, cwd, start/end time, exit code, input/output SHA-256 hashes)
 - Data manifests: `manifests/datasets.tsv`, `manifests/structures.tsv`, schema templates `manifests/datasets.schema.yml`, `manifests/structures.schema.yml`; **raw + curated + CD-HIT + structures + P69441 snapshot + annotation + mapping + outputs saved**; **D9 independent review** `reports/reviews/review-template.md`,`d9-reviewer-assignment.md`; approvals `reports/reviews/implementation-approvals.md`
