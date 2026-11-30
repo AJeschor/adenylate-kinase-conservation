@@ -1,0 +1,113 @@
+{
+  "purpose": "QC cross-check FreeSASA vs DSSP; not an analysis variable",
+  "maxasa": "Tien2013 theoretical (from scripts/goal5_rsa.py)",
+  "classes": "buried <0.10; partially_exposed 0.10-0.25; exposed >0.25",
+  "acceptance_criteria": "none pre-registered; descriptive",
+  "rsa_flag": 0.1,
+  "au_flag": 10.0,
+  "structures": [
+    {
+      "structure": "4AKE",
+      "n": 214,
+      "spearman_rho_sasa": 0.9954,
+      "pearson_r_sasa": 0.9957,
+      "median_abs_rsa_diff": 0.0109,
+      "max_abs_rsa_diff": 0.0641,
+      "mean_rsa_diff_freesasa_minus_dssp": -0.0006,
+      "class_agreement": 0.9813,
+      "cohen_kappa": 0.9684,
+      "class_counts_freesasa": {
+        "buried": 61,
+        "partially_exposed": 36,
+        "exposed": 117
+      },
+      "class_counts_dssp": {
+        "buried": 61,
+        "partially_exposed": 36,
+        "exposed": 117
+      },
+      "class_disagreements": [
+        "4AKE:A:19",
+        "4AKE:A:43",
+        "4AKE:A:104",
+        "4AKE:A:105"
+      ],
+      "abs_rsa_diff_over_flag": [],
+      "problems": [],
+      "au_context": {
+        "note": "chain A residues whose DSSP ACC drops by >= 10.0 A^2 when chain B (full asymmetric unit) is present; QC context for the chain/assembly decision",
+        "n": 21,
+        "residues": [
+          "4AKE:A:30",
+          "4AKE:A:31",
+          "4AKE:A:32",
+          "4AKE:A:33",
+          "4AKE:A:35",
+          "4AKE:A:36",
+          "4AKE:A:39",
+          "4AKE:A:44",
+          "4AKE:A:48",
+          "4AKE:A:50",
+          "4AKE:A:53",
+          "4AKE:A:54",
+          "4AKE:A:55",
+          "4AKE:A:56",
+          "4AKE:A:57",
+          "4AKE:A:58",
+          "4AKE:A:88",
+          "4AKE:A:156",
+          "4AKE:A:158",
+          "4AKE:A:167",
+          "4AKE:A:170"
+        ],
+        "buried_class_changes": 14
+      }
+    },
+    {
+      "structure": "1AKE",
+      "n": 214,
+      "spearman_rho_sasa": 0.997,
+      "pearson_r_sasa": 0.9955,
+      "median_abs_rsa_diff": 0.009,
+      "max_abs_rsa_diff": 0.0936,
+      "mean_rsa_diff_freesasa_minus_dssp": -0.0021,
+      "class_agreement": 0.9673,
+      "cohen_kappa": 0.9484,
+      "class_counts_freesasa": {
+        "buried": 64,
+        "partially_exposed": 49,
+        "exposed": 101
+      },
+      "class_counts_dssp": {
+        "buried": 67,
+        "partially_exposed": 46,
+        "exposed": 101
+      },
+      "class_disagreements": [
+        "1AKE:A:2",
+        "1AKE:A:144",
+        "1AKE:A:156",
+        "1AKE:A:167",
+        "1AKE:A:179",
+        "1AKE:A:191",
+        "1AKE:A:210"
+      ],
+      "abs_rsa_diff_over_flag": [],
+      "problems": [],
+      "au_context": {
+        "note": "chain A residues whose DSSP ACC drops by >= 10.0 A^2 when chain B (full asymmetric unit) is present; QC context for the chain/assembly decision",
+        "n": 7,
+        "residues": [
+          "1AKE:A:9",
+          "1AKE:A:88",
+          "1AKE:A:169",
+          "1AKE:A:172",
+          "1AKE:A:173",
+          "1AKE:A:174",
+          "1AKE:A:177"
+        ],
+        "buried_class_changes": 6
+      }
+    }
+  ]
+}

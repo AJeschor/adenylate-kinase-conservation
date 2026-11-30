@@ -23,16 +23,11 @@ venv/
 # Local tool indexes
 .codegraph/
 
-# Generated data
-data/raw/*
-data/reference/*
-data/processed/*
+# Generated data: data/ is tracked (owner decision 2026-11-30; 21 MB), so every
+# result can be traced from the repository. Checksums are in manifests/.
 logs/*
 
 # Preserve directory placeholders and documentation
-!data/raw/.gitkeep
-!data/reference/.gitkeep
-!data/processed/.gitkeep
 !logs/.gitkeep
 !logs/README.md
 
@@ -57,3 +52,6 @@ tools/
 
 # Persistent run logs are provenance records (see logs/README.md): track them
 !logs/RUN-*.log
+
+# Tool logs inside data/ are provenance (IQ-TREE, MAFFT, CD-HIT, MUSCLE): track them
+!data/**/*.log

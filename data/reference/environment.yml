@@ -1,0 +1,36 @@
+name: adenylate-kinase-conservation
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  # Python runtime
+  - python>=3.10,<3.12
+  - pip
+
+  # Primary analysis language: Python (decision A4)
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - seaborn
+  - scikit-learn
+  - statsmodels
+  - biopython
+
+  # External CLI tools (local-only-primary decision A3)
+  # MSA (decision D5 pending; MAFFT listed as candidate)
+  - mafft
+  # Redundancy reduction (decision D3: CD-HIT)
+  - cd-hit
+  # Solvent accessibility (decision D6 pending; FreeSASA primary candidate, DSSP cross-check)
+  - freesasa
+  - dssp
+
+  # Reproducibility / provenance tooling
+  - yaml
+
+  # Development / testing
+  - pytest
+  - pip:
+    - pip-tools

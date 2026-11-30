@@ -1,0 +1,502 @@
+IQ-TREE version 3.1.4 for Linux x86 64-bit built Sep 29 2026
+Developed by Bui Quang Minh, Thomas Wong, Nhan Ly-Trong, Huaiyan Ren
+Contributed by Lam-Tung Nguyen, Dominik Schrempf, Chris Bielow,
+Olga Chernomor, Michael Woodhams, Diep Thi Hoang, Heiko Schmidt
+
+Host:    Hal9000 (AVX512, FMA3, 30 GB RAM)
+Command: iqtree3 -s data/processed/v2/msa/v1set_linsi.fasta -m Q.YEAST+I+G4 --rate -seed 20261129 -T 2 -pre data/processed/v2/iqtree/data_v1
+Seed:    20261129 (Using SPRNG - Scalable Parallel Random Number Generator)
+Time:    Sun Nov 29 23:39:56 2026
+Kernel:  AVX+FMA - 2 threads (12 CPU cores detected)
+
+Reading alignment file data/processed/v2/msa/v1set_linsi.fasta ... Fasta format detected
+Reading fasta file: done in 0.00119591 secs using 78.85% CPU
+Alignment most likely contains protein sequences
+Constructing alignment: done in 0.000957966 secs using 105.3% CPU
+Alignment has 278 sequences with 305 columns, 289 distinct patterns
+227 parsimony-informative, 31 singleton sites, 47 constant sites
+                                          Gap/Ambiguity  Composition  p-value
+Analyzing sequences: done in 9.89437e-05 secs using 174.8% CPU
+   1  B0B9N6|KAD_CHLT2|Chlamydia...              19.67%    failed      0.00%
+   2  Q822Z1|KAD_CHLCV|Chlamydia...              29.84%    failed      0.50%
+   3  Q5L5W0|KAD_CHLAB|Chlamydia...              30.16%    failed      0.53%
+   4  Q254P2|KAD_CHLFF|Chlamydia...              30.16%    failed      1.07%
+   5  A9NBU5|KAD_COXBR|Coxiella...               24.26%    passed     66.86%
+   6  A4SVI8|KAD_POLAQ|Polynucleobacter...       27.54%    passed     38.63%
+   7  B2JDV1|KAD_PARP8|Paraburkholderia...       27.54%    passed     98.61%
+   8  A0K9X1|KAD_BURCH|Burkholderia...           27.87%    passed     89.83%
+   9  B3R0X7|KAD_CUPTR|Cupriavidus...            27.54%    passed     77.60%
+  10  A1K5I5|KAD_AZOOL|Azoarcus...               28.85%    passed     61.29%
+  11  Q47B46|KAD_DECAR|Dechloromonas...          28.85%    passed     51.56%
+  12  A1TQ96|KAD_PARC0|Paracidovorax...          28.52%    passed     60.88%
+  13  C5CKV9|KAD_VARPS|Variovorax...             28.52%    passed     49.24%
+  14  A1VNK2|KAD_POLNA|Polaromonas...            28.52%    passed     80.25%
+  15  A1WSH6|KAD_VEREI|Verminephrobacter...      28.52%    passed     13.39%
+  16  A2SIQ4|KAD_METPP|Methylibium...            28.85%    passed     29.48%
+  17  B1Y6I7|KAD_LEPCP|Leptothrix...             28.85%    passed     39.59%
+  18  A9IQ39|KAD_BORPD|Bordetella...             28.52%    passed     28.27%
+  19  P0DKX8|KAD_BORPE|Bordetella...             28.52%    passed     31.31%
+  20  Q2KZE4|KAD_BORA1|Bordetella...             28.52%    failed      3.90%
+  21  A4G7X8|KAD_HERAR|Herminiimonas...          28.52%    passed     63.66%
+  22  C1D6J0|KAD_LARHH|Laribacter...             28.52%    passed     72.95%
+  23  Q7NSS7|KAD_CHRVO|Chromobacterium...        28.52%    passed     27.48%
+  24  P0A0U7|KAD_NEIMB|Neisseria...              29.51%    passed     69.21%
+  25  Q21II4|KAD_SACD2|Saccharophagus...         28.52%    passed     83.43%
+  26  B0KS64|KAD_PSEPG|Pseudomonas...            29.18%    passed     92.47%
+  27  Q3KHE3|KAD_PSEPF|Pseudomonas...            29.18%    passed     81.20%
+  28  A4XXP5|KAD_ECTM1|Ectopseudomonas...        29.51%    passed     83.46%
+  29  Q9HXV4|KAD_PSEAE|Pseudomonas...            29.51%    passed     36.10%
+  30  C1DSX5|KAD_AZOVD|Azotobacter...            29.51%    passed     25.22%
+  31  Q4ZWV2|KAD_PSEU2|Pseudomonas...            29.51%    passed     92.61%
+  32  Q1QZ94|KAD_CHRI1|Chromohalobacter...       28.52%    passed     79.58%
+  33  A1WXY6|KAD_HALHL|Halorhodospira...         28.20%    passed     10.07%
+  34  Q606F1|KAD_METCA|Methylococcus...          29.84%    passed     75.52%
+  35  A6VUQ6|KAD_MARMS|Marinomonas...            28.52%    passed     93.60%
+  36  B3QNN0|KAD_CHLP8|Chlorobaculum...          28.52%    passed     90.95%
+  37  Q8KD69|KAD_CHLTE|Chlorobaculum...          28.52%    passed     93.46%
+  38  Q65UF7|KAD_MANSM|Mannheimia...             28.52%    passed     99.91%
+  39  A6VQC3|KAD_ACTSZ|Actinobacillus...         29.84%    passed     89.79%
+  40  Q7VMY0|KAD_HAEDU|Haemophilus...            29.51%    passed     83.76%
+  41  B6EHK0|KAD_ALISL|Aliivibrio...             29.51%    passed     97.24%
+  42  B7VII5|KAD_VIBA3|Vibrio...                 29.84%    passed     99.06%
+  43  C3LTN4|KAD_VIBCM|Vibrio...                 29.84%    passed     90.01%
+  44  Q5QWR3|KAD_IDILO|Idiomarina...             29.51%    passed     76.58%
+  45  A0KY01|KAD_SHESA|Shewanella...             29.84%    passed     81.00%
+  46  A3QF48|KAD_SHELP|Shewanella...             29.84%    passed     81.29%
+  47  B4RU55|KAD_ALTMD|Alteromonas...            29.84%    passed     91.91%
+  48  Q3IKQ1|KAD_PSET1|Pseudoalteromonas...      29.84%    passed     87.49%
+  49  A1STI3|KAD_PSYIN|Psychromonas...           29.84%    passed     88.41%
+  50  A4SLY1|KAD_AERS4|Aeromonas...              29.84%    passed     82.06%
+  51  C4L8U2|KAD_TOLAT|Tolumonas...              29.84%    passed     99.91%
+  52  Q47XA8|KAD_COLP3|Colwellia...              29.84%    passed     86.70%
+  53  A1JNB1|KAD_YERE8|Yersinia...               29.84%    passed     91.58%
+  54  C6DB87|KAD_PECCP|Pectobacterium...         29.84%    passed     90.79%
+  55  B2VHX2|KAD_ERWT9|Erwinia...                29.84%    passed     83.98%
+  56  A4W7F8|KAD_ENT38|Enterobacter...           29.84%    passed     98.07%
+  57  P69441|KAD_ECOLI|Escherichia               29.84%    passed     97.33%
+  58  Q2NV57|KAD_SODGM|Sodalis...                29.84%    passed     98.36%
+  59  Q7N0P5|KAD_PHOLL|Photorhabdus...           29.84%    passed     99.50%
+  60  B4F1Q2|KAD_PROMH|Proteus...                29.84%    passed     99.84%
+  61  Q3B4C0|KAD_CHLL3|Chlorobium...             27.87%    passed     34.55%
+  62  A4SEQ7|KAD_CHLPM|Chlorobium...             28.52%    passed     64.10%
+  63  B3EJF7|KAD_CHLPB|Chlorobium...             28.52%    passed     96.99%
+  64  B4S810|KAD_PROA2|Prosthecochloris...       28.52%    passed     75.93%
+  65  B4SA64|KAD_PELPB|Pelodictyon...            28.52%    passed     98.08%
+  66  Q3ASD2|KAD_CHLCH|Chlorobium...             28.52%    passed     76.45%
+  67  Q6FD71|KAD_ACIAD|Acinetobacter...          28.20%    passed     97.64%
+  68  Q31DX5|KAD_HYDCU|Hydrogenovibrio...        29.51%    passed     91.17%
+  69  A1AVD5|KAD_RUTMC|Ruthia...                 29.18%    passed     93.21%
+  70  A5IBQ3|KAD_LEGPC|Legionella...             28.52%    passed     88.43%
+  71  Q0BMG1|KAD_FRATO|Francisella...            28.52%    passed     60.08%
+  72  B0TXR2|KAD_FRAP2|Francisella...            29.18%    passed     21.73%
+  73  Q1LTX5|KAD_BAUCH|Baumannia...              30.16%    failed      1.43%
+  74  P57556|KAD_BUCAI|Buchnera...               29.51%    failed      0.00%
+  75  Q8K980|KAD_BUCAP|Buchnera...               29.84%    failed      0.00%
+  76  Q7VRB6|KAD_BLOFL|Blochmanniella...         25.90%    failed      0.00%
+  77  Q493A3|KAD_BLOPB|Blochmanniella...         28.85%    failed      0.02%
+  78  B3QS41|KAD_CHLT3|Chloroherpeton...         28.52%    passed     78.75%
+  79  P61115|KAD_BDEBA|Bdellovibrio...           30.82%    passed     78.48%
+  80  B4U765|KAD_HYDS0|Hydrogenobaculum...       30.82%    passed     60.72%
+  81  O66490|KAD_AQUAE|Aquifex...                32.46%    failed      3.91%
+  82  A5FZU4|KAD_ACICJ|Acidiphilium...           26.56%    passed     20.55%
+  83  Q5NQ43|KAD_ZYMMO|Zymomonas...              26.89%    passed     66.99%
+  84  A5V5Y1|KAD_RHIWR|Rhizorhabdus...           29.51%    passed     17.36%
+  85  Q2W2L1|KAD_PARM1|Paramagnetospirillum...   28.85%    passed     17.87%
+  86  B6IRS7|KAD_RHOCS|Rhodospirillum...         29.51%    passed     17.35%
+  87  B3PWU2|KAD_RHIE6|Rhizobium...              29.18%    passed     85.79%
+  88  B9JDU9|KAD_RHIR8|Rhizobium...              29.18%    passed     87.21%
+  89  Q98N36|KAD_RHILO|Mesorhizobium...          35.08%    passed     13.93%
+  90  Q11HS3|KAD_CHESB|Chelativorans...          36.39%    passed     26.75%
+  91  A5VQY5|KAD_BRUO2|Brucella...               36.39%    passed     77.14%
+  92  A9IVZ9|KAD_BART1|Bartonella...             37.05%    passed     98.14%
+  93  Q6FZE3|KAD_BARQU|Bartonella...             37.05%    passed     42.16%
+  94  Q6G2Y6|KAD_BARHE|Bartonella...             37.05%    passed     88.45%
+  95  A9W4R9|KAD_METEP|Methylorubrum...          34.43%    passed     11.61%
+  96  B1LWQ5|KAD_METRJ|Methylobacterium...       34.43%    passed      5.85%
+  97  B2IK83|KAD_BEII9|Beijerinckia...           36.72%    passed     27.40%
+  98  A7IPP9|KAD_XANVE|Xanthobacter...           36.07%    failed      0.98%
+  99  A7HWT2|KAD_PARL1|Parvibaculum...           32.79%    passed     22.31%
+ 100  P10772|KAD_PARDE|Paracoccus...             28.52%    passed     88.46%
+ 101  Q28UT2|KAD_JANSC|Jannaschia...             37.38%    passed     25.23%
+ 102  Q9A8T2|KAD_CAUVC|Caulobacter...            37.38%    passed     11.89%
+ 103  Q0BYD5|KAD_HYPNA|Hyphomonas...             38.03%    passed     18.66%
+ 104  Q0ANS1|KAD_MARMM|Maricaulis...             38.36%    passed     27.59%
+ 105  Q8R7X4|KAD_CALS4|Caldanaerobacter...       27.54%    passed     70.37%
+ 106  Q88XW5|KAD_LACPL|Lactiplantibacillus...    28.20%    passed     32.47%
+ 107  B2G8V7|KAD_LIMRJ|Limosilactobacillus...    28.85%    passed     20.11%
+ 108  B2GDU8|KAD_LIMF3|Limosilactobacillus...    29.18%    passed     58.12%
+ 109  Q839E3|KAD_ENTFA|Enterococcus...           29.18%    passed     83.75%
+ 110  B3WAJ7|KAD_LACCB|Lacticaseibacillus...     28.52%    passed     68.93%
+ 111  Q38UT2|KAD_LATSS|Latilactobacillus...      28.52%    passed     53.93%
+ 112  Q5LXT2|KAD_STRT1|Streptococcus...          28.52%    passed     97.76%
+ 113  A4VYR4|KAD_STRS2|Streptococcus...          30.16%    passed     89.66%
+ 114  A3CK85|KAD_STRSV|Streptococcus...          30.49%    passed     78.16%
+ 115  B9DSX1|KAD_STRU0|Streptococcus...          30.16%    passed     93.05%
+ 116  A2RC35|KAD_STRPG|Streptococcus...          30.49%    passed     95.01%
+ 117  P27143|KAD_LACLC|Lactococcus...            29.51%    passed     88.71%
+ 118  A4IJK9|KAD_GEOTN|Geobacillus...            28.85%    passed     70.35%
+ 119  C5D3T8|KAD_GEOSW|Geobacillus...            29.18%    passed     97.93%
+ 120  A7Z0Q9|KAD_BACVZ|Bacillus...               28.85%    passed     82.31%
+ 121  A8F9A6|KAD_BACP2|Bacillus...               28.85%    passed     89.04%
+ 122  A7GK41|KAD_BACCN|Bacillus...               29.18%    passed     98.11%
+ 123  P38372|KAD_HALH5|Halalkalibacterium...     28.85%    passed     99.51%
+ 124  Q5WLP1|KAD_SHOC1|Shouchella...             28.85%    passed     99.99%
+ 125  C4KZM5|KAD_EXISA|Exiguobacterium...        29.18%    passed     98.93%
+ 126  B1YGX1|KAD_EXIA2|Exiguobacterium...        29.51%    passed     96.78%
+ 127  Q8ETW3|KAD_OCEIH|Oceanobacillus...         29.51%    passed     97.91%
+ 128  P84139|KAD_SPOGL|Sporosarcina...           28.85%    passed     97.03%
+ 129  A0ALU7|KAD_LISW6|Listeria...               29.51%    passed     55.19%
+ 130  Q5HM20|KAD_STAEQ|Staphylococcus...         29.51%    passed     66.35%
+ 131  A3DJJ3|KAD_ACET2|Acetivibrio...            28.85%    passed     71.19%
+ 132  A4XLR0|KAD_CALS8|Caldicellulosiruptor...   29.51%    passed     90.67%
+ 133  B9MKG1|KAD_CALBD|Caldicellulosiruptor...   29.51%    passed     61.39%
+ 134  B8I800|KAD_RUMCH|Ruminiclostridium...      29.84%    passed     82.43%
+ 135  Q250L1|KAD_DESHY|Desulfitobacterium...     28.85%    passed     73.11%
+ 136  B1I3R5|KAD_DESAP|Desulforudis...           29.84%    passed     61.68%
+ 137  A4J592|KAD_DESRM|Desulforamulus...         30.16%    passed     93.53%
+ 138  Q8XHU4|KAD_CLOPE|Clostridium...            28.52%    passed     53.30%
+ 139  A6LPT2|KAD_CLOB8|Clostridium...            29.18%    passed     53.76%
+ 140  B2UYD1|KAD_CLOBA|Clostridium...            29.51%    passed     67.38%
+ 141  A0PXW7|KAD_CLONN|Clostridium...            29.18%    passed     55.50%
+ 142  A7GJ53|KAD_CLOBL|Clostridium...            29.18%    passed     49.18%
+ 143  A5N4R8|KAD_CLOK5|Clostridium...            28.85%    passed     49.99%
+ 144  Q890Q5|KAD_CLOTE|Clostridium...            29.18%    passed     69.09%
+ 145  Q97EJ9|KAD_CLOAB|Clostridium...            29.51%    passed     72.47%
+ 146  C4ZBT9|KAD_AGARV|Agathobacter...           29.84%    passed     49.49%
+ 147  C4Z2V1|KAD_LACE2|Lachnospira...            30.16%    passed     91.07%
+ 148  A8MLG1|KAD_ALKOO|Alkaliphilus...           29.18%    passed     98.63%
+ 149  Q2RFR8|KAD_MOOTA|Moorella...               28.85%    failed      0.34%
+ 150  B0RZT0|KAD_FINM2|Finegoldia...             29.51%    passed     42.48%
+ 151  A1ALW2|KAD_PELPD|Pelobacter...             27.87%    failed      0.51%
+ 152  B3E851|KAD_TRIL1|Trichlorobacter...        29.84%    passed     11.07%
+ 153  A5GAW3|KAD_GEOUR|Geotalea...               28.85%    passed     73.92%
+ 154  B5EFS1|KAD_CITBB|Citrifermentans...        29.84%    passed     30.74%
+ 155  Q749A8|KAD_GEOSL|Geobacter...              28.85%    passed     35.24%
+ 156  Q3A6M6|KAD_SYNC1|Syntrophotalea...         29.18%    passed      5.90%
+ 157  A0LIL1|KAD_SYNFM|Syntrophobacter...        30.16%    passed     51.78%
+ 158  B2A4G2|KAD_NATTJ|Natranaerobius...         29.84%    passed     97.07%
+ 159  Q67JW4|KAD_SYMTH|Symbiobacterium...        29.18%    passed     24.77%
+ 160  Q82DM5|KAD_STRAW|Streptomyces...           27.87%    passed     97.79%
+ 161  P49974|KAD_STRLI|Streptomyces...           34.43%    passed     59.24%
+ 162  A0LRP1|KAD_ACIC1|Acidothermus...           28.85%    failed      0.01%
+ 163  A4XBM5|KAD_SALTO|Salinispora...            28.85%    passed     10.39%
+ 164  Q47LL4|KAD_THEFY|Thermobifida...           38.03%    passed     45.75%
+ 165  Q0AUK1|KAD_SYNWW|Syntrophomonas...         29.51%    passed     34.13%
+ 166  P33107|KAD_MICLU|Micrococcus...            32.79%    passed     43.51%
+ 167  A9WST7|KAD_RENSM|Renibacterium...          36.72%    passed     71.03%
+ 168  B8HCY6|KAD_PSECP|Pseudarthrobacter...      37.05%    passed     94.99%
+ 169  B2GJ13|KAD_KOCRD|Kocuria...                38.36%    passed      8.83%
+ 170  A5CU93|KAD_CLAM3|Clavibacter...            34.43%    failed      0.10%
+ 171  Q6AD15|KAD_LEIXX|Leifsonia...              34.75%    passed     33.01%
+ 172  Q6A6Q4|KAD_CUTAK|Cutibacterium...          38.03%    passed     96.14%
+ 173  C4LL05|KAD_CORK4|Corynebacterium...        39.67%    passed     85.26%
+ 174  A4QBP4|KAD_CORGB|Corynebacterium...        40.66%    passed     85.54%
+ 175  C3PL31|KAD_CORA7|Corynebacterium...        40.66%    passed     92.33%
+ 176  Q6NJ71|KAD_CORDI|Corynebacterium...        40.66%    passed     94.53%
+ 177  B1VEX6|KAD_CORU7|Corynebacterium...        40.66%    passed     84.70%
+ 178  Q4JTB5|KAD_CORJK|Corynebacterium...        40.66%    passed     60.90%
+ 179  Q5Z1Q1|KAD_NOCFA|Nocardia...               40.66%    passed      6.59%
+ 180  A0PM98|KAD_MYCUA|Mycobacterium...          40.66%    passed     41.38%
+ 181  P9WKF5|KAD_MYCTU|Mycobacterium...          40.66%    passed     35.08%
+ 182  B8ZS96|KAD_MYCLB|Mycobacterium...          40.66%    passed     91.46%
+ 183  A1T4T2|KAD_MYCVP|Mycolicibacterium...      40.66%    passed     14.85%
+ 184  A1UBR9|KAD_MYCSK|Mycobacterium...          40.66%    passed     37.83%
+ 185  B1MGB3|KAD_MYCA9|Mycobacteroides...        40.66%    passed     37.70%
+ 186  B2FT48|KAD_STRMK|Stenotrophomonas...       38.69%    passed     20.17%
+ 187  B2I757|KAD_XYLF2|Xylella...                38.69%    passed      6.16%
+ 188  Q3BPM9|KAD_XANE5|Xanthomonas...            38.69%    passed     26.53%
+ 189  Q8G3Z8|KAD_BIFLO|Bifidobacterium...        39.02%    passed     85.35%
+ 190  Q04PV9|KAD_LEPBJ|Leptospira...             38.69%    passed     96.27%
+ 191  B0SA26|KAD_LEPBA|Leptospira...             39.02%    passed     95.98%
+ 192  Q3J7A3|KAD_NITOC|Nitrosococcus...          28.85%    passed     59.34%
+ 193  Q8RE31|KAD_FUSNN|Fusobacterium...          30.82%    passed     48.01%
+ 194  B8HMS3|KAD_CYAP4|Cyanothece...             36.07%    failed      0.16%
+ 195  Q110C6|KAD_TRIEI|Trichodesmium...          37.38%    passed     75.25%
+ 196  P73302|KAD1_SYNY3|Synechocystis...         38.69%    passed     10.66%
+ 197  Q31L26|KAD_SYNE7|Synechococcus...          39.02%    failed      0.83%
+ 198  A9BCM8|KAD_PROM4|Prochlorococcus...        39.02%    failed      4.86%
+ 199  A5GIS6|KAD_SYNPW|Synechococcus...          40.00%    failed      0.18%
+ 200  Q0ID24|KAD_SYNS3|Synechococcus...          40.00%    failed      0.54%
+ 201  Q7U4I1|KAD_PARMW|Parasynechococcus...      40.00%    passed      5.11%
+ 202  A2CC47|KAD_PROM3|Prochlorococcus...        40.33%    passed      6.40%
+ 203  A5GVX9|KAD_SYNR3|Synechococcus...          40.33%    failed      0.02%
+ 204  Q7V9Y1|KAD_PROMA|Prochlorococcus...        40.33%    passed     19.87%
+ 205  A2C4Y0|KAD_PROM1|Prochlorococcus...        40.33%    passed     13.37%
+ 206  Q7UZW3|KAD_PROMP|Prochlorococcus...        39.67%    failed      4.64%
+ 207  A2BTB8|KAD_PROMS|Prochlorococcus...        40.33%    passed     17.36%
+ 208  Q7NKT5|KAD_GLOVI|Gloeobacter...            27.87%    failed      0.82%
+ 209  A8YXM6|KAD_LACH4|Lactobacillus...          28.52%    passed     79.29%
+ 210  Q04BZ4|KAD_LACDB|Lactobacillus...          28.85%    passed     78.83%
+ 211  C0R000|KAD_BRAHW|Brachyspira...            39.34%    passed     13.29%
+ 212  A5IMA4|KAD_THEP1|Thermotoga...             27.87%    passed     29.72%
+ 213  A7HM31|KAD_FERNB|Fervidobacterium...       28.52%    passed     70.16%
+ 214  A6LLN4|KAD_THEM4|Thermosipho...            29.84%    passed     12.60%
+ 215  B7IHW7|KAD_THEAB|Thermosipho...            29.84%    passed     29.99%
+ 216  A8F4T2|KAD_PSELT|Pseudothermotoga...       28.85%    passed     67.40%
+ 217  A9BFZ7|KAD_PETMO|Petrotoga...              29.51%    passed     71.41%
+ 218  C1CXE5|KAD_DEIDV|Deinococcus...            35.41%    passed     14.51%
+ 219  Q1IX93|KAD_DEIGD|Deinococcus...            35.41%    passed      8.05%
+ 220  Q5SHQ9|KAD_THET8|Thermus...                39.02%    failed      0.04%
+ 221  B2RIY8|KAD_PORG3|Porphyromonas...          36.39%    passed     59.91%
+ 222  A6LD69|KAD_PARD8|Parabacteroides...        37.70%    passed     89.13%
+ 223  A6L0Z9|KAD_PHOV8|Phocaeicola...            38.03%    passed     89.21%
+ 224  Q89ZJ0|KAD_BACTN|Bacteroides...            38.03%    passed     91.95%
+ 225  Q64XA6|KAD_BACFR|Bacteroides...            38.03%    passed     93.22%
+ 226  B6YRA7|KAD_AZOPC|Azobacteroides...         37.38%    failed      4.54%
+ 227  A5FMV7|KAD_FLAJ1|Flavobacterium...         37.70%    passed     86.30%
+ 228  A6GZB9|KAD_FLAPJ|Flavobacterium...         37.70%    passed     24.20%
+ 229  A9NEF4|KAD_ACHLI|Acholeplasma...           28.85%    passed     69.89%
+ 230  B1VAC7|KAD_PHYAS|Phytoplasma...            28.85%    failed      0.03%
+ 231  Q6YR01|KAD_ONYPE|Onion...                  28.85%    passed      6.06%
+ 232  B4UBC0|KAD_ANASK|Anaeromyxobacter...       29.84%    passed     48.66%
+ 233  B5RRM3|KAD_BORRA|Borrelia...               29.51%    failed      0.00%
+ 234  A1QZK3|KAD_BORT9|Borrelia...               31.15%    failed      0.03%
+ 235  O51378|KAD_BORBU|Borreliella...            30.82%    failed      0.00%
+ 236  Q04G65|KAD_OENOB|Oenococcus...             38.36%    passed     48.35%
+ 237  Q03ZM5|KAD_LEUMM|Leuconostoc...            38.69%    passed     34.19%
+ 238  A5FRW5|KAD_DEHMB|Dehalococcoides...        29.18%    passed     27.12%
+ 239  Q8DML4|KAD_THEVB|Thermosynechococcus...    36.07%    passed      9.61%
+ 240  Q6MSP5|KAD_MYCMS|Mycoplasma...             30.16%    failed      0.18%
+ 241  Q6F1X3|KAD_MESFL|Mesoplasma...             30.49%    passed     26.37%
+ 242  B2KEK1|KAD_ELUMP|Elusimicrobium...         29.84%    passed     17.92%
+ 243  B3CT26|KAD_ORITI|Orientia...               29.84%    failed      0.07%
+ 244  Q68W99|KAD_RICTY|Rickettsia...             30.16%    failed      0.01%
+ 245  A8EZJ5|KAD_RICCK|Rickettsia...             30.49%    failed      0.00%
+ 246  Q1RHP2|KAD_RICBR|Rickettsia...             30.49%    failed      0.00%
+ 247  B1GZA3|KAD_ENDTX|Endomicrobium...          30.49%    passed     11.35%
+ 248  A9FGE0|KAD_SORC5|Sorangium...              29.51%    passed     24.68%
+ 249  O83604|KAD_TREPA|Treponema...              30.82%    failed      0.21%
+ 250  Q6KI35|KAD_MYCM1|Mycoplasma...             28.85%    failed      0.05%
+ 251  Q98Q02|KAD_MYCPU|Mycoplasmopsis...         29.84%    failed      0.00%
+ 252  Q4AAG0|KAD_MESHJ|Mesomycoplasma...         30.49%    failed      0.04%
+ 253  Q8EUD3|KAD_MALP2|Malacoplasma...           29.51%    failed      0.91%
+ 254  Q9PQP0|KAD_UREPA|Ureaplasma...             30.16%    failed      1.66%
+ 255  P47417|KAD_MYCGE|Mycoplasmoides...         29.84%    failed      0.42%
+ 256  Q057D8|KAD_BUCCC|Buchnera...               29.18%    failed      0.00%
+ 257  Q8D227|KAD_WIGBR|Wigglesworthia...         31.15%    failed      0.00%
+ 258  P59429|KAD_BUCBP|Buchnera...               29.51%    failed      0.00%
+ 259  Q4FLN8|KAD_PELUB|Pelagibacter...           30.16%    failed      0.26%
+ 260  Q83I60|KAD_TROW8|Tropheryma...             39.02%    passed      9.31%
+ 261  Q7UN00|KAD_RHOBA|Rhodopirellula...         37.05%    failed      4.54%
+ 262  Q1MRK3|KAD_LAWIP|Lawsonia...               24.92%    failed      1.67%
+ 263  B8J2T3|KAD_DESDA|Desulfovibrio...          26.89%    passed      8.22%
+ 264  Q72AR0|KAD_NITV2|Nitratidesulfovibrio...   26.89%    passed     17.55%
+ 265  B8FMP4|KAD_DESAL|Desulfatibacillum...      26.23%    passed     60.22%
+ 266  A8ZTL5|KAD_DESOH|Desulfosudis...           26.56%    passed     78.49%
+ 267  C0QB12|KAD_DESAH|Desulforapulum...         26.56%    failed      2.99%
+ 268  Q6AMG3|KAD_DESPS|Desulfotalea...           25.90%    passed     72.05%
+ 269  Q5GSW4|KAD_WOLTR|Wolbachia...              29.18%    failed      0.10%
+ 270  B3CN46|KAD_WOLPP|Wolbachia...              30.16%    failed      0.03%
+ 271  C0R2Y9|KAD_WOLWR|Wolbachia...              30.16%    failed      0.09%
+ 272  A7I057|KAD_CAMHC|Campylobacter...          37.05%    passed     14.20%
+ 273  A0RQ72|KAD_CAMFF|Campylobacter...          37.38%    passed     17.67%
+ 274  A8FL60|KAD_CAMJ8|Campylobacter...          37.05%    passed     91.55%
+ 275  B9L9Y8|KAD_NAUPA|Nautilia...               37.05%    passed     46.08%
+ 276  Q7M8A5|KAD_WOLSU|Wolinella...              37.70%    passed     41.71%
+ 277  Q7VFA6|KAD_HELHP|Helicobacter...           37.70%    passed     43.30%
+ 278  B2UTK9|KAD_HELPS|Helicobacter...           37.38%    passed     15.60%
+****  TOTAL                                      31.69%  52 sequences failed composition chi2 test (p-value<5%; df=19)
+Checking for duplicate sequences: done in 0.000748873 secs using 55.42% CPU
+
+Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.102 seconds
+
+NOTE: 53 MB RAM (0 GB) is required!
+Estimate model parameters (epsilon = 0.100)
+Thoroughly optimizing +I+G parameters from 10 start values...
+Init pinv, alpha: 0.000, 1.000 / Estimate: 0.054, 1.139 / LogL: -66758.107
+Init pinv, alpha: 0.017, 1.000 / Estimate: 0.054, 1.141 / LogL: -66758.133
+Init pinv, alpha: 0.034, 1.000 / Estimate: 0.054, 1.141 / LogL: -66758.133
+Init pinv, alpha: 0.051, 1.000 / Estimate: 0.054, 1.141 / LogL: -66758.133
+Init pinv, alpha: 0.068, 1.000 / Estimate: 0.054, 1.141 / LogL: -66758.131
+Init pinv, alpha: 0.086, 1.000 / Estimate: 0.054, 1.141 / LogL: -66758.131
+Init pinv, alpha: 0.103, 1.000 / Estimate: 0.054, 1.141 / LogL: -66758.131
+Init pinv, alpha: 0.120, 1.000 / Estimate: 0.054, 1.141 / LogL: -66758.131
+Init pinv, alpha: 0.137, 1.000 / Estimate: 0.054, 1.141 / LogL: -66758.131
+Init pinv, alpha: 0.154, 1.000 / Estimate: 0.054, 1.141 / LogL: -66758.130
+Optimal pinv,alpha: 0.054, 1.139 / LogL: -66758.107
+
+Parameters optimization took 71.086 sec
+Wrote distance file to... 
+Computing ML distances based on estimated model parameters...
+Calculating distance matrix: done in 7.09371 secs using 182.6% CPU
+Computing ML distances took 7.094781 sec (of wall-clock time) 12.951693 sec (of CPU time)
+Setting up auxiliary I and S matrices: done in 0.00246596 secs using 191.2% CPU
+Constructing RapidNJ tree: done in 0.0619638 secs using 123.8% CPU
+Computing RapidNJ tree took 0.064607 sec (of wall-clock time) 0.081697 sec (of CPU time)
+Log-likelihood of RapidNJ tree: -66600.905
+--------------------------------------------------------------------
+|             INITIALIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Generating 98 parsimony trees... 14.322 second
+Computing log-likelihood of 98 initial trees ... 21.659 seconds
+Current best score: -66600.905
+
+Do NNI search on 20 best initial trees
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 1: -66294.116
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 3: -66290.995
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 6: -66233.492
+Iteration 10 / LogL: -66267.313 / Time: 0h:2m:45s
+Iteration 20 / LogL: -66336.716 / Time: 0h:3m:44s
+Finish initializing candidate tree set (20)
+Current best tree score: -66233.492 / CPU time: 143.433
+Number of iterations: 20
+--------------------------------------------------------------------
+|               OPTIMIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 24: -66223.512
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 25: -66203.276
+Iteration 30 / LogL: -66211.723 / Time: 0h:4m:42s (0h:15m:24s left)
+Iteration 40 / LogL: -66213.594 / Time: 0h:5m:36s (0h:12m:13s left)
+Iteration 50 / LogL: -66225.023 / Time: 0h:6m:33s (0h:10m:2s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 56: -66193.054
+Iteration 60 / LogL: -66221.965 / Time: 0h:7m:22s (0h:11m:59s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 70: -66191.015
+Iteration 70 / LogL: -66191.015 / Time: 0h:8m:1s (0h:11m:38s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 72: -66188.192
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 74: -66174.007
+Iteration 80 / LogL: -66359.155 / Time: 0h:8m:45s (0h:10m:24s left)
+Iteration 90 / LogL: -66230.056 / Time: 0h:9m:27s (0h:8m:55s left)
+Iteration 100 / LogL: -66174.614 / Time: 0h:10m:11s (0h:7m:37s left)
+Iteration 110 / LogL: -66221.873 / Time: 0h:10m:54s (0h:6m:23s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 114: -66173.802
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 116: -66161.157
+Iteration 120 / LogL: -66171.628 / Time: 0h:11m:36s (0h:9m:22s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 129: -66158.000
+Iteration 130 / LogL: -66203.399 / Time: 0h:12m:14s (0h:9m:23s left)
+Iteration 140 / LogL: -66160.718 / Time: 0h:12m:58s (0h:8m:18s left)
+Iteration 150 / LogL: -66168.124 / Time: 0h:13m:42s (0h:7m:16s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 159: -66154.886
+Iteration 160 / LogL: -66224.122 / Time: 0h:14m:28s (0h:9m:0s left)
+Iteration 170 / LogL: -66155.224 / Time: 0h:15m:13s (0h:8m:1s left)
+Iteration 180 / LogL: -66180.006 / Time: 0h:15m:53s (0h:7m:0s left)
+Iteration 190 / LogL: -66185.247 / Time: 0h:16m:36s (0h:6m:3s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 195: -66154.480
+Iteration 200 / LogL: -66160.257 / Time: 0h:17m:21s (0h:8m:17s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 208: -66152.320
+Iteration 210 / LogL: -66159.520 / Time: 0h:18m:6s (0h:8m:29s left)
+Iteration 220 / LogL: -66171.384 / Time: 0h:18m:43s (0h:7m:31s left)
+Iteration 230 / LogL: -66163.601 / Time: 0h:19m:17s (0h:6m:34s left)
+Iteration 240 / LogL: -66198.613 / Time: 0h:19m:53s (0h:5m:39s left)
+Iteration 250 / LogL: -66160.524 / Time: 0h:20m:40s (0h:4m:48s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 259: -66146.109
+Iteration 260 / LogL: -66256.653 / Time: 0h:21m:15s (0h:8m:7s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 264: -66144.595
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 268: -66138.252
+Iteration 270 / LogL: -66143.777 / Time: 0h:21m:51s (0h:7m:57s left)
+Iteration 280 / LogL: -66151.885 / Time: 0h:22m:20s (0h:7m:2s left)
+Iteration 290 / LogL: -66142.918 / Time: 0h:22m:51s (0h:6m:10s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 295: -66135.738
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 298: -66135.086
+Iteration 300 / LogL: -66158.088 / Time: 0h:23m:21s (0h:7m:39s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 305: -66133.392
+Iteration 310 / LogL: -66152.546 / Time: 0h:23m:50s (0h:7m:19s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 315: -66130.051
+Iteration 320 / LogL: -66136.365 / Time: 0h:24m:25s (0h:7m:16s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 324: -66127.129
+Iteration 330 / LogL: -66150.058 / Time: 0h:25m:1s (0h:7m:8s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 336: -66119.018
+Iteration 340 / LogL: -66130.099 / Time: 0h:25m:44s (0h:7m:17s left)
+Iteration 350 / LogL: -66143.863 / Time: 0h:26m:23s (0h:6m:30s left)
+Iteration 360 / LogL: -66161.731 / Time: 0h:27m:3s (0h:5m:43s left)
+Iteration 370 / LogL: -66135.683 / Time: 0h:27m:38s (0h:4m:56s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 373: -66116.232
+Iteration 380 / LogL: -66124.553 / Time: 0h:28m:19s (0h:6m:56s left)
+Iteration 390 / LogL: -66139.862 / Time: 0h:28m:53s (0h:6m:9s left)
+Iteration 400 / LogL: -66189.189 / Time: 0h:29m:26s (0h:5m:23s left)
+Iteration 410 / LogL: -66118.451 / Time: 0h:30m:2s (0h:4m:37s left)
+Iteration 420 / LogL: -66171.398 / Time: 0h:30m:37s (0h:3m:52s left)
+Iteration 430 / LogL: -66119.058 / Time: 0h:31m:14s (0h:3m:7s left)
+Iteration 440 / LogL: -66142.844 / Time: 0h:31m:54s (0h:2m:23s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 442: -66116.029
+Iteration 450 / LogL: -66172.717 / Time: 0h:32m:23s (0h:6m:38s left)
+Iteration 460 / LogL: -66118.462 / Time: 0h:32m:51s (0h:5m:52s left)
+Iteration 470 / LogL: -66139.567 / Time: 0h:33m:18s (0h:5m:6s left)
+Iteration 480 / LogL: -66137.043 / Time: 0h:33m:46s (0h:4m:22s left)
+Iteration 490 / LogL: -66120.207 / Time: 0h:34m:13s (0h:3m:38s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 499: -66115.703
+Iteration 500 / LogL: -66128.916 / Time: 0h:34m:41s (0h:6m:53s left)
+Iteration 510 / LogL: -66123.992 / Time: 0h:35m:8s (0h:6m:8s left)
+Iteration 520 / LogL: -66139.029 / Time: 0h:35m:36s (0h:5m:25s left)
+Iteration 530 / LogL: -66138.610 / Time: 0h:36m:5s (0h:4m:42s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 537: -66115.559
+Iteration 540 / LogL: -66139.065 / Time: 0h:36m:34s (0h:6m:34s left)
+Iteration 550 / LogL: -66159.498 / Time: 0h:37m:8s (0h:5m:53s left)
+Iteration 560 / LogL: -66116.324 / Time: 0h:37m:45s (0h:5m:11s left)
+Iteration 570 / LogL: -66118.908 / Time: 0h:38m:32s (0h:4m:32s left)
+Iteration 580 / LogL: -66126.633 / Time: 0h:39m:7s (0h:3m:51s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 584: -66115.340
+Iteration 590 / LogL: -66137.067 / Time: 0h:39m:43s (0h:6m:20s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 594: -66114.632
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 596: -66114.364
+Iteration 600 / LogL: -66130.453 / Time: 0h:40m:20s (0h:6m:27s left)
+Iteration 610 / LogL: -66122.525 / Time: 0h:40m:56s (0h:5m:46s left)
+Iteration 620 / LogL: -66114.737 / Time: 0h:41m:30s (0h:5m:5s left)
+Iteration 630 / LogL: -66178.230 / Time: 0h:42m:12s (0h:4m:25s left)
+Iteration 640 / LogL: -66132.069 / Time: 0h:42m:54s (0h:3m:45s left)
+Iteration 650 / LogL: -66130.863 / Time: 0h:43m:35s (0h:3m:5s left)
+Iteration 660 / LogL: -66159.040 / Time: 0h:44m:4s (0h:2m:24s left)
+Iteration 670 / LogL: -66144.280 / Time: 0h:44m:32s (0h:1m:43s left)
+Iteration 680 / LogL: -66124.446 / Time: 0h:44m:59s (0h:1m:3s left)
+Iteration 690 / LogL: -66139.210 / Time: 0h:45m:27s (0h:0m:23s left)
+TREE SEARCH COMPLETED AFTER 697 ITERATIONS / Time: 0h:45m:47s
+
+--------------------------------------------------------------------
+|                    FINALIZING TREE SEARCH                        |
+--------------------------------------------------------------------
+Performs final model parameters optimization
+Estimate model parameters (epsilon = 0.010)
+1. Initial log-likelihood: -66114.364
+Optimal log-likelihood: -66114.364
+Proportion of invariable sites: 0.054
+Gamma shape alpha: 1.084
+Parameters optimization took 1 rounds (0.390 sec)
+BEST SCORE FOUND : -66114.364
+Empirical proportions for each category: 0.049 0.223 0.213 0.207 0.308
+Site rates printed to data/processed/v2/iqtree/data_v1.rate
+Total tree length: 136.946
+
+Total number of iterations: 697
+CPU time used for tree search: 5256.116 sec (1h:27m:36s)
+Wall-clock time used for tree search: 2666.214 sec (0h:44m:26s)
+Total CPU time used: 5383.626 sec (1h:29m:43s)
+Total wall-clock time used: 2747.598 sec (0h:45m:47s)
+
+Analysis results written to: 
+  IQ-TREE report:                data/processed/v2/iqtree/data_v1.iqtree
+  Maximum-likelihood tree:       data/processed/v2/iqtree/data_v1.treefile
+  Likelihood distances:          data/processed/v2/iqtree/data_v1.mldist
+  Site-specific rates:           data/processed/v2/iqtree/data_v1.rate
+  Screen log file:               data/processed/v2/iqtree/data_v1.log
+
+Date and Time: Mon Nov 30 00:25:43 2026

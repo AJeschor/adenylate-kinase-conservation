@@ -1,0 +1,2 @@
+n=278 width=305 uniform_width=True gap_fraction=0.317 distinct_org=207
+objective1: CD-HIT-90% + reference-forced ~278; verified reports/taxonomic_diversity.md; n=278

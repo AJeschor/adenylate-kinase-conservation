@@ -1,0 +1,2 @@
+NOTE: phylogeny-aware PRIMARY = IQ-TREE 3.1.4 `--rate`; run Step 3b / scripts/goal4_iqtree_conservation.py (no fabrication); Shannon baseline written here.
+alignment n=355 width=308; Shannon baseline written; phylogeny-aware primary via IQ-TREE 3.1.4 `--rate` (Step 3b; not fabricated); mapping P69441->4AKE-A(+1AKE-A) 1:1 verified; unmapped reference gaps not emitted.

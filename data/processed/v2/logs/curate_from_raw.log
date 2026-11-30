@@ -1,0 +1,40 @@
+{
+  "command": "python3 scripts/curate_from_raw.py data/raw/uniprot_bacterial_adk_reviewed_20261130-040612.tsv data/processed/v2/curated/curated_adk_v2.fasta",
+  "counts": {
+    "ambiguous": 0,
+    "duplicate": 170,
+    "in": 695,
+    "len_fail": 4,
+    "noPF00406": 0,
+    "out": 521
+  },
+  "cwd": ".",
+  "date": "2026-11-29",
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "data/raw/uniprot_bacterial_adk_reviewed_20261130-040612.tsv",
+      "sha256": "5ad79a4b07a6e1f7b479985eb56e7039fa78c509b3dc1c9bac237c17e3a00c0d"
+    }
+  ],
+  "operator": "AI agent",
+  "outputs": [
+    {
+      "path": "data/processed/v2/curated/curated_adk_v2.fasta",
+      "sha256": "39c36cf35fdcd447af27f80a4b4db02ee4b0d6a97df46a81612bfb834a7b0951"
+    }
+  ],
+  "parameters": {
+    "drop_ambiguous": true,
+    "drop_exact_duplicates": true,
+    "family": "PF00406",
+    "length": [
+      150,
+      250
+    ]
+  },
+  "run_id": "RUN-curate_from_raw",
+  "stage": "B1-D2 curation",
+  "tool": "python3",
+  "tool_version": "3.15.2"
+}
