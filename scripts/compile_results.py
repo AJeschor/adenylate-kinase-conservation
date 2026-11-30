@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
-"""Compile all results obtained so far into results/ (Markdown + TSV) for the Results section.
+"""Compile the descriptive and QC results into results/01-06 (Markdown + TSV) for the Results section.
 
-Every number is computed from the data files at run time; nothing is transcribed by hand.
-Where a value was recorded earlier, it is re-derived and asserted. Scope:
-descriptive results and QC/reproducibility tests that have ALREADY been run.
-This script does NOT run any hypothesis test (H1-H3) or compute any
-conservation-RSA association (Goal 6 is not started).
+Primary data = v2 (complete 695-entry retrieval; data/processed/v2/), decisions in
+reports/reviews/analysis-decisions-2026-11-29.md. v1 (truncated 500-entry retrieval)
+is shown for comparison only. Every number is computed from the data files at run
+time; values recorded earlier are re-derived and asserted. Hypothesis tests are NOT
+computed here: they are in results/07-08, written by scripts/goal6_analysis.py.
 
-Status labels used in the outputs:
-  FINAL        result of a completed, recorded step that is not expected to change
-  PROVISIONAL  depends on an open decision or a defect; will be regenerated
-  QC           quality-control / reproducibility check (not a scientific result)
+Status labels: FINAL (completed, recorded step) | SUPERSEDED (v1, kept for comparison)
+| QC (quality-control / reproducibility check).
 
-Usage: python scripts/compile_results.py   (run from anywhere; writes <root>/results/)
+Usage: python scripts/compile_results.py
 """
 import csv
 import datetime
@@ -25,13 +23,25 @@ import subprocess
 from collections import Counter, OrderedDict
 from pathlib import Path
 
+from scipy.stats import spearmanr
+
 ROOT = Path(__file__).resolve().parent.parent
-D = ROOT / "data"; P = D / "processed"; SENS = P / "sensitivity"; QCD = P / "qc"
+D = ROOT / "data"; P = D / "processed"; V2 = P / "v2"; QCD = P / "qc"
 OUT = ROOT / "results"; TAB = OUT / "tables"
 STD = set("ACDEFGHIKLMNPQRSTVWY")
-RAW_TSV = D / "raw/uniprot_bacterial_adk_reviewed_20261129-075011.tsv"
+RAW_V2 = D / "raw/uniprot_bacterial_adk_reviewed_20261130-040612.tsv"
+RAW_V1 = D / "raw/uniprot_bacterial_adk_reviewed_20261129-075011.tsv"
 REF = "P69441"
 GAP_PRIMARY, GAP_SENS = 0.5, (0.3, 0.2)   # reports/reviews/gap-occupancy-rule.md
+VARIANTS = OrderedDict([  # name -> (alignment file stem, description)
+    ("primary", ("primary_linsi", "PRIMARY: CD-HIT-90% + P69441, MAFFT L-INS-i, ModelFinder model")),
+    ("model_LG", ("primary_linsi", "model LG+I+G4 on primary tree")),
+    ("model_BLOSUM62F", ("primary_linsi", "model BLOSUM62+F+I+G4 on primary tree")),
+    ("aln_fftnsi", ("primary_fftnsi", "alignment MAFFT FFT-NS-i")),
+    ("aln_muscle", ("primary_muscle", "alignment MUSCLE 5.3")),
+    ("red_nr70", ("nr70_linsi", "redundancy CD-HIT-70% + P69441")),
+    ("red_pool", ("pool_linsi", "full curated pool (pre-CD-HIT)")),
+    ("data_v1", ("v1set_linsi", "v1 truncated-retrieval CD-HIT-90% set"))])
 
 
 # ----------------------------------------------------------------- helpers
@@ -68,8 +78,7 @@ def tsv_rows(p):
 
 
 def write_tsv(name, rows, cols):
-    path = TAB / name
-    with open(path, "w", newline="") as fh:
+    with open(TAB / name, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=cols, delimiter="\t", extrasaction="ignore")
         w.writeheader(); w.writerows(rows)
     return f"`results/tables/{name}`"
@@ -77,8 +86,7 @@ def write_tsv(name, rows, cols):
 
 def md_table(header, rows):
     out = ["| " + " | ".join(header) + " |", "|" + "|".join("---" for _ in header) + "|"]
-    out += ["| " + " | ".join(str(x) for x in r) + " |" for r in rows]
-    return "\n".join(out)
+    return "\n".join(out + ["| " + " | ".join(str(x) for x in r) + " |" for r in rows])
 
 
 def q(xs, f):
@@ -87,13 +95,12 @@ def q(xs, f):
 
 
 def fmt(x, n=3):
+    x = 0.0 if abs(x) < 0.5 * 10 ** -n else x
     return f"{x:.{n}f}"
 
 
 def source_block(files):
-    lines = ["**Sources (SHA-256, first 12 hex):**", ""]
-    lines += [f"- `{rel(f)}` — `{sha(f)[:12]}`" for f in files]
-    return "\n".join(lines)
+    return "\n".join(["**Sources (SHA-256, first 12 hex):**", ""] + [f"- `{rel(f)}` — `{sha(f)[:12]}`" for f in files])
 
 
 def header(title, status_note):
@@ -101,233 +108,229 @@ def header(title, status_note):
             f"re-run the script to update. {status_note}\n")
 
 
-# ------------------------------------------------------- 01 sequence dataset
-def section_dataset():
-    raw = tsv_rows(RAW_TSV)
-    org = {r["Entry"]: r["Organism"] for r in raw}
-    taxid = {r["Entry"]: r["Organism (ID)"] for r in raw}
-    # re-derive D2 curation exactly as scripts/curate_from_raw.py
+def curate(raw):
+    """Re-derive D2 curation exactly as scripts/curate_from_raw.py (first occurrence in TSV order kept)."""
     seen, kept, excl = {}, [], []
     for r in raw:
         a, s, L = r["Entry"], r["Sequence"].strip().upper(), int(r["Length"])
-        if not (150 <= L <= 250) or len(s) != L:
-            excl.append(dict(accession=a, entry_name=r["Entry Name"], organism=r["Organism"], length=L,
-                             reason="length outside 150-250 aa")); continue
-        if "PF00406" not in r["Pfam"]:
-            excl.append(dict(accession=a, entry_name=r["Entry Name"], organism=r["Organism"], length=L,
-                             reason="no PF00406")); continue
-        if set(s) - STD:
-            excl.append(dict(accession=a, entry_name=r["Entry Name"], organism=r["Organism"], length=L,
-                             reason="non-standard residue")); continue
-        if s in seen:
-            excl.append(dict(accession=a, entry_name=r["Entry Name"], organism=r["Organism"], length=L,
-                             reason=f"exact duplicate of {seen[s]}")); continue
-        seen[s] = a; kept.append(a)
-    curated = [acc(h) for h, _ in read_fasta(P / "curated_adk_v1.fasta")]
-    # record-level check: the stored file is sorted by accession, the filter keeps TSV order
-    assert sorted(kept) == sorted(curated), "re-derived curation does not match curated_adk_v1.fasta"
-    curseq = {acc(h): s for h, s in read_fasta(P / "curated_adk_v1.fasta")}
-    rawseq = {r["Entry"]: r["Sequence"].strip().upper() for r in raw}
-    assert all(curseq[a] == rawseq[a] for a in kept)
-    order_note = "same order" if kept == curated else "the stored file is sorted by accession, whereas the filter keeps TSV order"
-    lens_raw = [int(r["Length"]) for r in raw]
-    lens_cur = [len(s) for _, s in read_fasta(P / "curated_adk_v1.fasta")]
-    reasons = Counter("exact duplicate" if e["reason"].startswith("exact") else e["reason"] for e in excl)
-    t_excl = write_tsv("dataset_excluded_sequences.tsv", excl, ["accession", "entry_name", "organism", "length", "reason"])
+        reason = ("length outside 150-250 aa" if not (150 <= L <= 250) or len(s) != L else
+                  "no PF00406" if "PF00406" not in r["Pfam"] else
+                  "non-standard residue" if set(s) - STD else
+                  f"exact duplicate of {seen[s]}" if s in seen else None)
+        if reason:
+            excl.append(dict(accession=a, entry_name=r["Entry Name"], organism=r["Organism"], length=L, reason=reason))
+        else:
+            seen[s] = a; kept.append(a)
+    return kept, excl
 
-    # CD-HIT clusters
-    def clusters(p):
-        cl, cur = [], None
-        for line in open(p):
-            if line.startswith(">Cluster"):
-                cur = dict(members=[], rep=None); cl.append(cur); continue
-            m = re.search(r">([^|.]+)\|.*?(\*|at ([0-9.]+)%)", line)
-            a = m.group(1); cur["members"].append((a, None if m.group(2) == "*" else float(m.group(3))))
-            if m.group(2) == "*":
-                cur["rep"] = a
-        return cl
-    cd_rows, cd_tab = [], []
-    for thr, f in ((90, P / "curated_adk_v1_cdhit90.clstr"), (80, SENS / "curated_adk_v1_cdhit80.clstr"),
-                   (70, SENS / "curated_adk_v1_cdhit70.clstr")):
+
+def clusters(p):
+    cl, cur = [], None
+    for line in open(p):
+        if line.startswith(">Cluster"):
+            cur = dict(members=[], rep=None); cl.append(cur); continue
+        m = re.search(r">([^|.]+)\|.*?(\*|at ([0-9.]+)%)", line)
+        a = m.group(1); cur["members"].append((a, None if m.group(2) == "*" else float(m.group(3))))
+        if m.group(2) == "*":
+            cur["rep"] = a
+    return cl
+
+
+# ------------------------------------------------------- 01 sequence dataset
+def section_dataset():
+    raw, raw1 = tsv_rows(RAW_V2), tsv_rows(RAW_V1)
+    org = {r["Entry"]: r["Organism"] for r in raw}; taxid = {r["Entry"]: r["Organism (ID)"] for r in raw}
+    v1acc = [r["Entry"] for r in raw1]
+    assert v1acc == [r["Entry"] for r in raw[:len(raw1)]], "v1 should be the first page of the v2 result"
+    assert all(r1["Sequence"] == r2["Sequence"] for r1, r2 in zip(raw1, raw))
+    run = next(json.loads(l) for l in open(ROOT / "manifests/datasets.tsv") if '"DS-009"' in l)
+    kept, excl = curate(raw)
+    cur_file = V2 / "curated/curated_adk_v2.fasta"
+    stored = [acc(h) for h, _ in read_fasta(cur_file)]
+    assert stored == sorted(kept), "v2 curated file must equal the re-derived set, sorted by accession"
+    kept1, excl1 = curate(raw1)
+    assert sorted(kept1) == [acc(h) for h, _ in read_fasta(P / "curated_adk_v1.fasta")]
+    reasons = lambda ex: Counter("exact duplicate" if e["reason"].startswith("exact") else e["reason"] for e in ex)
+    r2, r1 = reasons(excl), reasons(excl1)
+    t_excl = write_tsv("dataset_excluded_sequences.tsv", excl, ["accession", "entry_name", "organism", "length", "reason"])
+    lens = [len(s) for _, s in read_fasta(cur_file)]
+
+    cd_tab = []
+    for ver, thr, f in [("v2", c, V2 / f"curated/cdhit{c}.clstr") for c in (90, 80, 70)] + [("v1", 90, P / "curated_adk_v1_cdhit90.clstr")]:
         cl = clusters(f); sizes = [len(c["members"]) for c in cl]
-        refc = next(c for c in cl if any(a == REF for a, _ in c["members"]))
-        refid = dict(refc["members"])[REF]
-        cd_tab.append(dict(threshold=f"{thr}%", clusters=len(cl), singletons=sizes.count(1),
-                           largest_cluster=max(sizes), median_size=f"{st.median(sizes):g}",
-                           p69441_is_representative="yes" if refc["rep"] == REF else "no",
-                           p69441_cluster_rep=refc["rep"], p69441_identity_to_rep=refid or "",
-                           p69441_cluster_size=len(refc["members"]), analysis_set=len(cl) + (refc["rep"] != REF)))
+        refc = next(c for c in cl if any(a == REF for a, _ in c["members"])); refid = dict(refc["members"])[REF]
+        cd_tab.append(dict(dataset=ver, threshold=f"{thr}%", clusters=len(cl), singletons=sizes.count(1), largest_cluster=max(sizes),
+                           p69441_is_representative="yes" if refc["rep"] == REF else "no", p69441_cluster_rep=refc["rep"],
+                           p69441_identity_to_rep=refid or "", analysis_set=len(cl) + (refc["rep"] != REF)))
+    for row in cd_tab[:3]:
+        n = sum(1 for l in open(V2 / f"curated/nr{row['threshold'][:2]}_ref.fasta") if l.startswith(">"))
+        assert n == row["analysis_set"]
     t_cd = write_tsv("cdhit_thresholds.tsv", cd_tab, list(cd_tab[0]))
 
-    # taxonomic diversity of analysis sets
     def diversity(p, label):
-        accs = [acc(h) for h, _ in read_fasta(p)]
-        gen = Counter(org[a].split()[0] for a in accs)
-        top = gen.most_common(5)
-        return dict(set=label, n=len(accs), distinct_taxids=len({taxid[a] for a in accs}),
-                    distinct_organisms=len({org[a] for a in accs}), distinct_genera=len(gen),
-                    top_genus=f"{top[0][0]} ({top[0][1]}; {100*top[0][1]/len(accs):.1f}%)",
-                    top5_genera="; ".join(f"{g} {c}" for g, c in top)), gen
-    div = []
-    for p, lab in ((P / "curated_adk_v1.fasta", "full curated pool (389)"),
-                   (P / "curated_adk_v1_nr90_ref.fasta", "primary: CD-HIT-90% + P69441 (278)"),
-                   (SENS / "curated_adk_v1_nr80_ref.fasta", "CD-HIT-80% + P69441 (225)"),
-                   (SENS / "curated_adk_v1_nr70_ref.fasta", "CD-HIT-70% + P69441 (168)")):
-        d, _ = diversity(p, lab); div.append(d)
-    assert div[1]["distinct_genera"] == 207 and div[1]["n"] == 278
+        accs = [acc(h) for h, _ in read_fasta(p)]; gen = Counter(org[a].split()[0] for a in accs); top = gen.most_common(1)[0]
+        return dict(set=label, n=len(accs), distinct_taxids=len({taxid[a] for a in accs}), distinct_genera=len(gen),
+                    top_genus=f"{top[0]} ({top[1]}; {100 * top[1] / len(accs):.1f}%)",
+                    top5_genera="; ".join(f"{g} {c}" for g, c in gen.most_common(5)))
+    div = [diversity(cur_file, f"v2 full curated pool ({len(kept)})"),
+           diversity(V2 / "curated/nr90_ref.fasta", f"v2 PRIMARY: CD-HIT-90% + P69441 ({cd_tab[0]['analysis_set']})"),
+           diversity(V2 / "curated/nr80_ref.fasta", f"v2 CD-HIT-80% + P69441 ({cd_tab[1]['analysis_set']})"),
+           diversity(V2 / "curated/nr70_ref.fasta", f"v2 CD-HIT-70% + P69441 ({cd_tab[2]['analysis_set']})"),
+           diversity(P / "curated_adk_v1_nr90_ref.fasta", "v1 CD-HIT-90% + P69441 (278; superseded)")]
     t_div = write_tsv("taxonomic_diversity.tsv", div, list(div[0]))
+    added = Counter(org[r["Entry"]].split()[0] for r in raw[len(raw1):])
 
-    md = [header("01 — Sequence dataset", "Status: **FINAL** (see caveat on retrieval completeness)."),
+    md = [header("01 — Sequence dataset", "Status: v2 **FINAL**; v1 shown for comparison (**SUPERSEDED**)."),
           "## Retrieval", "",
-          f"- UniProtKB REST, query `(taxonomy_id:2) AND (reviewed:true) AND (protein_name:\"adenylate kinase\" OR gene:adk)`, retrieved 2026-11-29: **{len(raw)} entries** (length {min(lens_raw)}–{max(lens_raw)} aa, median {st.median(lens_raw):.0f}).",
-          "- **Caveat:** retrieved with a single request with `size=500` and no pagination; exactly 500 records may mean the result set was truncated (not yet checked; open decision e).", "",
+          f"- UniProtKB REST (release {run['uniprot_release']}), query `(taxonomy_id:2) AND (reviewed:true) AND (protein_name:\"adenylate kinase\" OR gene:adk)`; cursor pagination; "
+          f"**{len(raw)} entries = UniProt `x-total-results` {run['total_results']}** (DS-009; RUN-014).",
+          f"- **v1 was truncated:** it fetched one page of {len(raw1)} entries. These are exactly the first {len(raw1)} entries of the v2 result (asserted), with identical sequences. "
+          f"The {len(raw) - len(raw1)} added entries are a non-random tail of UniProt's ranking (most common genera: " + ", ".join(f"{g} {c}" for g, c in added.most_common(5)) + ").", "",
           "## Curation (D2 filters)", "",
-          md_table(["Step", "n"], [["Retrieved", len(raw)]] + [[f"Excluded: {k}", v] for k, v in reasons.items()] + [["**Curated pool**", len(kept)]]),
-          "", f"Curated lengths: {min(lens_cur)}–{max(lens_cur)} aa (median {st.median(lens_cur):.0f}). Re-derived from the raw TSV by this script: same 389 accessions and sequences as `data/processed/curated_adk_v1.fasta` ({order_note}). Full exclusion list: {t_excl}.", "",
-          "## Redundancy reduction (CD-HIT 4.8.1, `-n 5 -d 0`)", "",
-          md_table(["Threshold", "Clusters", "Singletons", "Largest", "Median size", "P69441 representative?", "P69441 cluster rep (identity)", "Analysis set"],
-                   [[c["threshold"], c["clusters"], c["singletons"], c["largest_cluster"], c["median_size"], c["p69441_is_representative"],
+          md_table(["Step", "v2", "v1 (superseded)"], [["Retrieved", len(raw), len(raw1)]] +
+                   [[f"Excluded: {k}", r2.get(k, 0), r1.get(k, 0)] for k in sorted(set(r2) | set(r1))] + [["**Curated pool**", len(kept), len(kept1)]]),
+          "", f"v2 curated lengths: {min(lens)}–{max(lens)} aa (median {st.median(lens):.0f}). The curated set is re-derived from the raw TSV by this script and asserted identical to `data/processed/v2/curated/curated_adk_v2.fasta` (sorted by accession; first occurrence kept for exact duplicates). Exclusions: {t_excl}.", "",
+          "## Redundancy reduction (CD-HIT 4.8.1, `-n 5 -d 0`, accession-sorted input)", "",
+          md_table(["Dataset", "Threshold", "Clusters", "Singletons", "Largest", "P69441 representative?", "P69441 cluster rep (identity)", "Analysis set"],
+                   [[c["dataset"], c["threshold"], c["clusters"], c["singletons"], c["largest_cluster"], c["p69441_is_representative"],
                      f"{c['p69441_cluster_rep']} ({c['p69441_identity_to_rep']}%)" if c["p69441_identity_to_rep"] else c["p69441_cluster_rep"], c["analysis_set"]] for c in cd_tab]),
-          "", f"90% is primary; 70% is the pre-specified sensitivity analysis; 80% is a pilot record. P69441 (the *E. coli* K-12 reference) is appended to each set when it is not the representative (`scripts/ensure_reference.py`). Table: {t_cd}.", "",
+          "", f"90% is primary; 70% is the sensitivity analysis; 80% is a pilot record. P69441 is appended when it is not the representative. "
+          "Input order matters: on v1 data, unsorted input gives 276 instead of 277 clusters at 90%, with 39 different representatives, so sorted input is part of the method (`reports/reviews/analysis-decisions-2026-11-29.md`). "
+          f"Table: {t_cd}.", "",
           "## Taxonomic diversity (organism / genus level; no lineage-level analysis)", "",
           md_table(["Set", "n", "Distinct taxIDs", "Distinct genera", "Most common genus"],
                    [[d["set"], d["n"], d["distinct_taxids"], d["distinct_genera"], d["top_genus"]] for d in div]),
           "", f"Genus = first word of the UniProt organism name. Table: {t_div}.", "",
-          source_block([RAW_TSV, P / "curated_adk_v1.fasta", P / "curated_adk_v1_cdhit90.clstr",
-                        SENS / "curated_adk_v1_cdhit70.clstr", SENS / "curated_adk_v1_cdhit80.clstr",
-                        P / "curated_adk_v1_nr90_ref.fasta"])]
+          source_block([RAW_V2, RAW_V1, cur_file, V2 / "curated/cdhit90.clstr", V2 / "curated/cdhit80.clstr",
+                        V2 / "curated/cdhit70.clstr", V2 / "curated/nr90_ref.fasta"])]
     return "\n".join(md)
 
 
 # ------------------------------------------------- 02 alignments & gap rule
 def msa_stats(p):
-    recs = read_fasta(p); n = len(recs); L = len(recs[0][1])
-    assert all(len(s) == L for _, s in recs)
+    recs = read_fasta(p); n = len(recs); L = len(recs[0][1]); assert all(len(s) == L for _, s in recs)
     seqs = [s.upper() for _, s in recs]
     colgap = [sum(1 for s in seqs if s[i] not in STD) / n for i in range(L)]
-    ref = next(s for h, s in recs if acc(h) == REF)
-    refcols, k = [], 0
+    ref = next(s for h, s in recs if acc(h) == REF); refcols, k = [], 0
     for i, c in enumerate(ref.upper()):
         if c in STD:
             k += 1; refcols.append((k, c, i + 1, colgap[i]))
-    return dict(n=n, width=L, gap_fraction=sum(s.count("-") for s in seqs) / (n * L),
-                cols_gap_gt_05=sum(g > 0.5 for g in colgap), refcols=refcols)
+    return dict(n=n, width=L, gap_fraction=sum(s.count("-") for s in seqs) / (n * L), cols_gap_gt_05=sum(g > 0.5 for g in colgap), refcols=refcols)
+
+
+def strategy(log):
+    t = Path(log).read_text(); m = re.search(r"Strategy:\s*\n\s*(\S+)", t)
+    return m.group(1) if m else "MUSCLE5 PPP"
 
 
 def section_alignments():
     alns = OrderedDict([
-        ("primary MAFFT (278; FFT-NS-i)", P / "adk_nr90_ref_mafft.fasta"),
-        ("MUSCLE 5.3 (278)", SENS / "adk_nr90_ref_muscle.fasta"),
-        ("MAFFT CD-HIT-70% (168; L-INS-i)", SENS / "adk_nr70_ref_mafft.fasta"),
-        ("MAFFT full pool (389; FFT-NS-i)", SENS / "adk_pool389_mafft.fasta")])
-    stats = {k: msa_stats(v) for k, v in alns.items()}
-    prim = stats["primary MAFFT (278; FFT-NS-i)"]
-    # consistency with the gap_occupancy column used by the pipeline
-    cm = {int(r["alignment_column"]): float(r["gap_occupancy"]) for r in tsv_rows(P / "conservation_mapped.tsv")}
-    assert all(abs(cm[col] - g) < 1e-3 for _, _, col, g in prim["refcols"])
-    assert len(prim["refcols"]) == 214
-
+        ("PRIMARY: CD-HIT-90% + P69441, L-INS-i", ("primary_linsi", "mafft_primary_linsi.log")),
+        ("same set, FFT-NS-i", ("primary_fftnsi", "mafft_primary_fftnsi.log")),
+        ("same set, MUSCLE 5.3", ("primary_muscle", "muscle_primary.log")),
+        ("CD-HIT-70% + P69441, L-INS-i", ("nr70_linsi", "mafft_nr70_linsi.log")),
+        ("full curated pool, L-INS-i", ("pool_linsi", "mafft_pool_linsi.log")),
+        ("v1 CD-HIT-90% set, L-INS-i", ("v1set_linsi", "mafft_v1set_linsi.log"))])
+    stats = {k: msa_stats(V2 / f"msa/{f}.fasta") for k, (f, _) in alns.items()}
+    prim = stats["PRIMARY: CD-HIT-90% + P69441, L-INS-i"]
+    cm = {int(r["alignment_column"]): float(r["gap_occupancy"]) for r in tsv_rows(V2 / "conservation/primary_shannon.tsv")}
+    assert len(prim["refcols"]) == 214 and all(abs(cm[col] - g) < 1e-3 for _, _, col, g in prim["refcols"])
     summary, excl_rows = [], []
     for k, s in stats.items():
-        row = dict(alignment=k, file=rel(alns[k]), sequences=s["n"], columns=s["width"],
-                   overall_gap_fraction=fmt(s["gap_fraction"]), columns_gap_gt_0_5=s["cols_gap_gt_05"],
-                   reference_residues=len(s["refcols"]))
+        row = dict(alignment=k, file=rel(V2 / f"msa/{alns[k][0]}.fasta"), strategy=strategy(V2 / f"logs/{alns[k][1]}"), sequences=s["n"],
+                   columns=s["width"], overall_gap_fraction=fmt(s["gap_fraction"]), columns_gap_gt_0_5=s["cols_gap_gt_05"])
         for t in (GAP_PRIMARY,) + GAP_SENS:
-            ex = [f"{aa}{num}" for num, aa, _, g in s["refcols"] if g > t]
-            row[f"ref_excluded_gap_gt_{t}"] = len(ex)
-            excl_rows.append(dict(alignment=k, threshold=t, role="primary" if t == GAP_PRIMARY else "sensitivity",
-                                  n_excluded=len(ex), residues=" ".join(ex)))
+            ex = [f"{aa}{num}" for num, aa, _, g in s["refcols"] if g > t]; row[f"ref_excluded_gap_gt_{t}"] = len(ex)
+            excl_rows.append(dict(alignment=k, threshold=t, role="primary" if t == GAP_PRIMARY else "sensitivity", n_excluded=len(ex), residues=" ".join(ex)))
         summary.append(row)
-    t_sum = write_tsv("alignment_summary.tsv", summary, list(summary[0]))
-    t_ex = write_tsv("gap_rule_exclusions.tsv", excl_rows, ["alignment", "threshold", "role", "n_excluded", "residues"])
-    per_res = [dict(reference_resnum=num, aa=aa, **{f"gap_{k.split(' (')[0].replace(' ', '_')}": fmt(dict((n_, g) for n_, _, _, g in stats[k]["refcols"])[num])
-                                                   for k in stats}) for num, aa, _, _ in prim["refcols"]]
-    t_res = write_tsv("gap_fraction_per_reference_residue.tsv", per_res, list(per_res[0]))
+    t_sum = write_tsv("alignment_summary.tsv", summary, list(summary[0])); t_ex = write_tsv("gap_rule_exclusions.tsv", excl_rows, list(excl_rows[0]))
+    per = [dict(reference_resnum=num, aa=aa, **{alns[k][0]: fmt(dict((n_, g) for n_, _, _, g in stats[k]["refcols"])[num]) for k in stats})
+           for num, aa, _, _ in prim["refcols"]]
+    t_res = write_tsv("gap_fraction_per_reference_residue.tsv", per, list(per[0]))
     rg = [g for _, _, _, g in prim["refcols"]]
-    md = [header("02 — Alignments and gap-occupancy rule",
-                 "Status: alignments **FINAL**; gap rule **FINAL** (pre-registered 2026-11-29)."),
+    md = [header("02 — Alignments and gap-occupancy rule", "Status: **FINAL** (v2; decisions h and gap rule)."),
           "## Alignment summary", "",
-          md_table(["Alignment", "Seqs", "Columns", "Gap fraction", "Cols >50% gap", "Ref residues", "Excl. >0.5", "Excl. >0.3", "Excl. >0.2"],
-                   [[r["alignment"], r["sequences"], r["columns"], r["overall_gap_fraction"], r["columns_gap_gt_0_5"],
-                     r["reference_residues"], r["ref_excluded_gap_gt_0.5"], r["ref_excluded_gap_gt_0.3"], r["ref_excluded_gap_gt_0.2"]] for r in summary]),
-          "", f"Table: {t_sum}. MAFFT strategies were chosen by `--auto` from input size (logged in RUN-008/011); because they differ, the redundancy-threshold comparison also changes the alignment algorithm (open decision h).", "",
-          "## Gap-occupancy rule applied to P69441 reference residues", "",
-          f"Rule (`reports/reviews/gap-occupancy-rule.md`): exclude a reference residue when its column's gap fraction is > {GAP_PRIMARY} (primary); sensitivity analyses at > {GAP_SENS[0]} and > {GAP_SENS[1]}. Gap fraction = (gap or non-standard characters) / all aligned sequences. In the primary alignment the reference gap fraction has median {fmt(st.median(rg))}, 90th percentile {fmt(q(rg, 0.9))} and maximum {fmt(max(rg))}.", "",
-          md_table(["Alignment", "Cut-off", "Role", "n", "Excluded residues"],
-                   [[r["alignment"], f"> {r['threshold']}", r["role"], r["n_excluded"], r["residues"] or "—"] for r in excl_rows]),
-          "", f"Tables: {t_ex}; per-residue gap fractions in every alignment: {t_res}. The primary-alignment values are asserted equal to `gap_occupancy` in `data/processed/conservation_mapped.tsv`.", "",
-          "**Interpretation note:** LID-insertion residues (about 125–155) are 10–50% gapped because short-LID variants lack the insertion. They are retained under the primary rule, but their conservation is estimated from long-LID sequences only.", "",
-          source_block(list(alns.values()) + [P / "conservation_mapped.tsv"])]
+          md_table(["Alignment", "Strategy", "Seqs", "Columns", "Gap fraction", "Cols >50% gap", "Ref excl. >0.5", ">0.3", ">0.2"],
+                   [[r["alignment"], r["strategy"], r["sequences"], r["columns"], r["overall_gap_fraction"], r["columns_gap_gt_0_5"],
+                     r["ref_excluded_gap_gt_0.5"], r["ref_excluded_gap_gt_0.3"], r["ref_excluded_gap_gt_0.2"]] for r in summary]),
+          "", f"MAFFT strategy fixed to L-INS-i (`--localpair --maxiterate 1000`, single-threaded) for every alignment (decision h); FFT-NS-i and MUSCLE are sensitivity alignments. Strategies are read from the tool logs. Table: {t_sum}.", "",
+          "## Gap-occupancy rule on P69441 reference residues", "",
+          f"Exclude a residue when its column's gap fraction is > {GAP_PRIMARY} (primary); sensitivity analyses at > {GAP_SENS[0]} and > {GAP_SENS[1]}. Gap fraction = (gap or non-standard characters) / all sequences, computed within each alignment. Primary alignment: median {fmt(st.median(rg))}, 90th percentile {fmt(q(rg, 0.9))}, max {fmt(max(rg))}.", "",
+          md_table(["Alignment", "Cut-off", "Role", "n", "Excluded residues"], [[r["alignment"], f"> {r['threshold']}", r["role"], r["n_excluded"], r["residues"] or "—"] for r in excl_rows]),
+          "", f"Tables: {t_ex}; per-residue gap fractions in every alignment: {t_res}. Primary values are asserted equal to `gap_occupancy` in `data/processed/v2/conservation/primary_shannon.tsv`.", "",
+          "**Interpretation note:** LID-insertion residues (about 125–155) are partly gapped because short-LID variants lack the insertion; their conservation is estimated from long-LID sequences.", "",
+          source_block([V2 / f"msa/{f}.fasta" for f, _ in alns.values()] + [V2 / "conservation/primary_shannon.tsv"])]
     return "\n".join(md)
 
 
 # ----------------------------------------------------------- 03 conservation
+def parse_iqtree(p):
+    t = Path(p).read_text()
+    g = lambda pat: (re.search(pat, t).group(1) if re.search(pat, t) else None)
+    return dict(sequences=g(r"Input data: (\d+) sequences"), sites=g(r"with (\d+) amino-acid sites"), constant=g(r"Number of constant sites: (\d+)"),
+                informative=g(r"Number of parsimony informative sites: (\d+)"), patterns=g(r"Number of distinct site patterns: (\d+)"),
+                best=g(r"Best-fit model according to BIC: (\S+)"), model=g(r"Model of substitution: (\S+)"),
+                pinv=g(r"Proportion of invariable sites: ([0-9.]+)"), alpha=g(r"Gamma shape alpha: ([0-9.]+)"), seed=g(r"Random seed number: (\d+)"),
+                lnl=g(r"Log-likelihood of the tree: (\S+)"), treelen=g(r"Total tree length \(sum of branch lengths\): (\S+)"), text=t)
+
+
 def section_conservation():
-    cm = [r for r in tsv_rows(P / "conservation_mapped.tsv") if r["reference_resnum"]]
-    H = {int(r["reference_resnum"]): (r["aa"], float(r["conservation_entropy"])) for r in cm}
-    ents = [h for _, h in H.values()]
-    inv = [f"{aa}{n}" for n, (aa, h) in sorted(H.items()) if h == 0]
-    shannon_rows = [dict(reference_resnum=n, aa=aa, shannon_entropy_bits=fmt(h, 4),
-                         shannon_conservation_norm=fmt((math.log2(20) - h) / math.log2(20), 4)) for n, (aa, h) in sorted(H.items())]
-    t_sh = write_tsv("shannon_baseline_per_residue.tsv", shannon_rows, list(shannon_rows[0]))
-
-    iq = (P / "goal4_iqtree.iqtree").read_text()
-    def grab(pat):
-        return re.search(pat, iq).group(1)
-    site = dict(sequences=grab(r"Input data: (\d+) sequences"), sites=grab(r"with (\d+) amino-acid sites"),
-                constant=grab(r"Number of constant sites: (\d+)"), informative=grab(r"Number of parsimony informative sites: (\d+)"),
-                patterns=grab(r"Number of distinct site patterns: (\d+)"), best=grab(r"Best-fit model according to BIC: (\S+)"),
-                pinv=grab(r"Proportion of invariable sites: ([0-9.]+)"), alpha=grab(r"Gamma shape alpha: ([0-9.]+)"),
-                seed=grab(r"Random seed number: (\d+)"), lnl=grab(r"Log-likelihood of the tree: (\S+)"),
-                treelen=grab(r"Total tree length \(sum of branch lengths\): (\S+)"))
-    block = iq.split("List of models sorted by BIC scores:")[1].split("AIC, w-AIC")[0]
-    models = []
-    # columns: Model LogL AIC +/- w-AIC AICc +/- w-AICc BIC +/- w-BIC
-    for line in block.splitlines():
-        f = line.split()
-        if len(f) == 11 and re.match(r"^-?\d", f[1]):
-            models.append(dict(model=f[0], logL=f[1], AIC=f[2], BIC=f[8], w_BIC=f[10]))
-    assert models and models[0]["model"] == site["best"], "BIC parsing: first row must be the reported best model"
-    models.sort(key=lambda m: float(m["BIC"]))
-    assert models[0]["model"] == site["best"]
-    best_bic = float(models[0]["BIC"])
+    sh = {int(r["reference_resnum"]): (r["aa"], float(r["conservation_entropy"])) for r in tsv_rows(V2 / "conservation/primary_shannon.tsv") if r["reference_resnum"]}
+    ents = [h for _, h in sh.values()]; inv = [f"{aa}{n}" for n, (aa, h) in sorted(sh.items()) if h == 0]
+    t_sh = write_tsv("shannon_baseline_per_residue.tsv", [dict(reference_resnum=n, aa=aa, shannon_entropy_bits=fmt(h, 4),
+                     shannon_conservation_norm=fmt((math.log2(20) - h) / math.log2(20), 4)) for n, (aa, h) in sorted(sh.items())],
+                     ["reference_resnum", "aa", "shannon_entropy_bits", "shannon_conservation_norm"])
+    iq = parse_iqtree(V2 / "iqtree/primary.iqtree")
+    block = iq["text"].split("List of models sorted by BIC scores:")[1].split("AIC, w-AIC")[0]
+    models = [dict(model=f[0], logL=f[1], AIC=f[2], BIC=f[8], w_BIC=f[10]) for f in (l.split() for l in block.splitlines())
+              if len(f) == 11 and re.match(r"^-?\d", f[1])]
+    models.sort(key=lambda m: float(m["BIC"])); assert models[0]["model"] == iq["best"] == iq["model"]
     for i, m in enumerate(models, 1):
-        m["rank"] = i; m["delta_BIC"] = fmt(float(m["BIC"]) - best_bic, 1)
+        m["rank"] = i; m["delta_BIC"] = fmt(float(m["BIC"]) - float(models[0]["BIC"]), 1)
     t_mf = write_tsv("modelfinder_bic_ranking.tsv", models, ["rank", "model", "logL", "AIC", "BIC", "delta_BIC", "w_BIC"])
-    blosum = [m for m in models if m["model"] in ("BLOSUM62+F+I+G4", "BLOSUM62+I+G4")]
-
-    log = (P / "goal4_iqtree_rates.log").read_text()
-    comp = re.search(r"(\d+) sequences failed composition chi2 test", log).group(1)
+    pick = [m for m in models if m["model"] in ("LG+I+G4", "BLOSUM62+F+I+G4")]
+    log = (V2 / "iqtree/primary.log").read_text()
+    comp = re.search(r"(\d+) sequences failed composition chi2 test", log)
     failed = re.findall(r"^\s+\d+\s+(\S+)\s+[0-9.]+%\s+failed", log, re.M)
-    assert len(failed) == int(comp), (len(failed), comp)
-    rates = [l.split() for l in open(P / "goal4_iqtree_rates.rate") if l[:1].isdigit()]
-    zero_cols = [int(r[0]) for r in rates if float(r[1]) == 0.0]
-    phy = tsv_rows(P / "conservation_mapped_phylo.tsv")
-    norate = [f"{r['aa']}{r['reference_resnum']}" for r in phy if r["qc_flag"] == "NO_RATE"]
-    assert set(norate) == set(inv), "NO_RATE residues should be exactly the Shannon-invariant residues"
-    md = [header("03 — Conservation",
-                 "Status: Shannon baseline **FINAL** (as specified; unweighted). IQ-TREE results **PROVISIONAL** (open decision b; defect T1)."),
-          "## Shannon-entropy baseline (primary alignment, 214 reference residues)", "",
-          f"- Entropy over the 20 standard amino acids, gaps excluded, no sequence weighting; normalised conservation = (log2 20 − H)/log2 20 (higher = more conserved).",
-          f"- H (bits): median {fmt(st.median(ents))}, IQR {fmt(q(ents,0.25))}–{fmt(q(ents,0.75))}, max {fmt(max(ents))}.",
-          f"- **Invariant reference residues (H = 0): {len(inv)}** — {', '.join(inv)}.",
-          f"- Per-residue values: {t_sh}.", "",
-          "## IQ-TREE 3.1.4 — alignment and model selection (PROVISIONAL)", "",
-          md_table(["Quantity", "Value"], [["Sequences × sites", f"{site['sequences']} × {site['sites']}"], ["Constant sites", site["constant"]],
-                                           ["Parsimony-informative sites", site["informative"]], ["Distinct site patterns", site["patterns"]],
-                                           ["**ModelFinder best (BIC)**", f"**{site['best']}**"], ["Proportion invariable (p_inv)", site["pinv"]],
-                                           ["Gamma shape α", site["alpha"]], ["Tree log-likelihood", site["lnl"]], ["Total tree length", site["treelen"]],
-                                           ["ModelFinder seed", site["seed"]],
-                                           [f"Sequences failing composition χ² (p<0.05)", f"{comp} / {site['sequences']}"]]),
-          "", "Top models by BIC:", "",
-          md_table(["Rank", "Model", "logL", "BIC", "ΔBIC"], [[m["rank"], m["model"], m["logL"], m["BIC"], m["delta_BIC"]] for m in models[:5]]
-                   + [["…", "", "", "", ""]] + [[m["rank"], m["model"], m["logL"], m["BIC"], m["delta_BIC"]] for m in blosum]),
+    if comp:
+        assert len(failed) == int(comp.group(1))
+
+    phylo = {v: {int(r["reference_resnum"]): r for r in tsv_rows(V2 / f"conservation/{v}_phylo.tsv")} for v in VARIANTS}
+    prim = phylo["primary"]
+    assert all(r["qc_flag"] == "PASS" and r["conservation_score"] not in ("", "nan") for r in prim.values()), "primary scores must be finite"
+    zero = [f"{r['aa']}{n}" for n, r in sorted(prim.items()) if float(r["site_rate_raw"]) == 0.0]
+    vrows = []
+    for v, (aln, desc) in VARIANTS.items():
+        info = parse_iqtree(V2 / f"iqtree/{v}.iqtree"); common = sorted(set(prim) & set(phylo[v]))
+        rho = spearmanr([float(prim[n]["conservation_score"]) for n in common], [float(phylo[v][n]["conservation_score"]) for n in common]).statistic
+        vrows.append(dict(variant=v, description=desc, sequences=info["sequences"], sites=info["sites"], model=info["model"],
+                          tree_logL=info["lnl"], alpha=info["alpha"], p_inv=info["pinv"],
+                          rate0_reference_residues=sum(float(phylo[v][n]["site_rate_raw"]) == 0.0 for n in phylo[v]),
+                          spearman_vs_primary=fmt(rho)))
+    t_var = write_tsv("conservation_variants.tsv", vrows, list(vrows[0]))
+    md = [header("03 — Conservation", "Status: **FINAL** (v2; decisions b, c)."),
+          "## Shannon-entropy baseline (primary alignment; 214 reference residues)", "",
+          "- Entropy over the 20 standard amino acids; gaps excluded; no sequence weighting.",
+          f"- H (bits): median {fmt(st.median(ents))}, IQR {fmt(q(ents, 0.25))}–{fmt(q(ents, 0.75))}, max {fmt(max(ents))}.",
+          f"- **Invariant reference residues (H = 0): {len(inv)}** — {', '.join(inv)}.", f"- Per-residue values: {t_sh}.", "",
+          "## IQ-TREE 3.1.4 — primary run (ModelFinder `-m TEST`, `--rate`, fixed seed)", "",
+          md_table(["Quantity", "Value"], [["Sequences × sites", f"{iq['sequences']} × {iq['sites']}"], ["Constant sites", iq["constant"]],
+                                           ["Parsimony-informative sites", iq["informative"]], ["Distinct site patterns", iq["patterns"]],
+                                           ["**ModelFinder best (BIC) = model used**", f"**{iq['best']}**"], ["Proportion invariable", iq["pinv"]],
+                                           ["Gamma shape α", iq["alpha"]], ["Tree log-likelihood", iq["lnl"]], ["Total tree length", iq["treelen"]],
+                                           ["Seed", iq["seed"]], ["Sequences failing composition χ² (p<0.05)", f"{comp.group(1) if comp else 0} / {iq['sequences']}"]]),
+          "", "Top models by BIC, plus the two sensitivity models:", "",
+          md_table(["Rank", "Model", "logL", "BIC", "ΔBIC"], [[m["rank"], m["model"], m["logL"], m["BIC"], m["delta_BIC"]] for m in models[:5]] + [["…", "", "", "", ""]] +
+                   [[m["rank"], m["model"], m["logL"], m["BIC"], m["delta_BIC"]] for m in pick if m["rank"] > 5]),
           "", f"Full ranking ({len(models)} models): {t_mf}.", "",
-          "**Why provisional:** the site rates on disk (`goal4_iqtree_rates.rate`) were computed with BLOSUM62+I+G4 on an unpreserved `/tmp` tree, not with the BIC-best model above. In addition, "
-          f"**{len(zero_cols)} alignment columns have posterior mean rate 0**. These map to {len(norate)} reference residues, for which `conservation_score = 1/rate` is undefined (`NO_RATE`). They are exactly the Shannon-invariant residues listed above and include catalytic residues. Do not report IQ-TREE conservation scores until the pipeline has been re-run under a recorded model.", "",
-          f"Composition-test failures (accessions): {', '.join(acc(x) for x in failed)}.", "",
-          source_block([P / "conservation_mapped.tsv", P / "goal4_iqtree.iqtree", P / "goal4_iqtree_rates.log",
-                        P / "goal4_iqtree_rates.rate", P / "conservation_mapped_phylo.tsv"])]
+          f"**Conservation score = −(empirical-Bayes posterior mean site rate)**, so higher means more conserved (decision c). All 214 reference residues have a finite score. "
+          f"{len(zero)} reference residues have rate 0 and take the maximum score, 0: {', '.join(zero)}.", "",
+          "## Conservation variants (sensitivity inputs)", "",
+          md_table(["Variant", "Description", "Seqs × sites", "Model", "Tree logL", "Rate-0 ref residues", "Spearman ρ vs primary score"],
+                   [[r["variant"], r["description"], f"{r['sequences']} × {r['sites']}", r["model"], r["tree_logL"], r["rate0_reference_residues"], r["spearman_vs_primary"]] for r in vrows]),
+          "", f"ρ is computed across the reference residues present in both tables; it measures how closely the variant scores track the primary scores (agreement, not a hypothesis test). Table: {t_var}.", "",
+          (f"Composition-test failures (accessions): {', '.join(acc(x) for x in failed)}." if failed else ""), "",
+          source_block([V2 / "conservation/primary_shannon.tsv", V2 / "iqtree/primary.iqtree", V2 / "iqtree/primary.rate", V2 / "conservation/primary_phylo.tsv"])]
     return "\n".join(md)
 
 
@@ -336,96 +339,88 @@ def classify(r):
     return "buried" if r < 0.10 else ("partially_exposed" if r <= 0.25 else "exposed")
 
 
-def section_rsa():
-    rsa = tsv_rows(P / "rsa_per_state.tsv")
-    dom = {int(r["reference_resnum"]): r["domain"] for r in tsv_rows(P / "annotation_mapped.tsv")}
-    C = ("buried", "partially_exposed", "exposed")
-    states = {}
-    for r in rsa:
-        n = int(r["residue_id"].split(":")[2]); states.setdefault(r["pdb_id"], {})[n] = (r["aa"], float(r["rsa"]))
-    assert all(classify(v) == r["buried_exposed"] for r in rsa for v in [float(r["rsa"])])
-    cls_rows = []
-    for pdb in ("4AKE", "1AKE"):
-        for d in ("all", "CORE", "NMP", "LID"):
-            vals = [v for n, (_, v) in states[pdb].items() if d == "all" or dom[n] == d]
-            cnt = Counter(classify(v) for v in vals)
-            cls_rows.append(dict(structure=pdb, domain=d, n=len(vals), **{c: cnt[c] for c in C},
-                                 median_rsa=fmt(st.median(vals)), rsa_gt_1=sum(v > 1 for v in vals)))
-    t_cls = write_tsv("rsa_class_counts.tsv", cls_rows, list(cls_rows[0]))
-    delta = {n: states["4AKE"][n][1] - states["1AKE"][n][1] for n in states["4AKE"]}
-    trans = Counter((classify(states["4AKE"][n][1]), classify(states["1AKE"][n][1])) for n in delta)
-    top = sorted(delta.items(), key=lambda kv: -abs(kv[1]))[:15]
-    per = [dict(reference_resnum=n, aa=states["4AKE"][n][0], domain=dom[n], rsa_4AKE_open=fmt(states["4AKE"][n][1], 4),
-                rsa_1AKE_closed=fmt(states["1AKE"][n][1], 4), delta_rsa_open_minus_closed=fmt(delta[n], 4),
-                class_4AKE=classify(states["4AKE"][n][1]), class_1AKE=classify(states["1AKE"][n][1])) for n in sorted(delta)]
-    t_per = write_tsv("rsa_per_residue.tsv", per, list(per[0]))
+def read_rsa(p):
+    out = {}
+    for r in tsv_rows(p):
+        out.setdefault(r["pdb_id"], {})[int(r["residue_id"].split(":")[2])] = (r["aa"], float(r["rsa"]))
+    return out
 
+
+def section_rsa():
+    A, AU, V1 = read_rsa(V2 / "rsa/rsa_per_state.tsv"), read_rsa(V2 / "rsa/rsa_per_state_au.tsv"), read_rsa(P / "rsa_per_state.tsv")
+    assert A == V1, "v2 isolated-chain RSA must reproduce the v1 values exactly (same structures and code path)"
+    dom = {int(r["reference_resnum"]): r["domain"] for r in tsv_rows(V2 / "annotation_mapped.tsv")}
+    comb = tsv_rows(V2 / "rsa/conservation_rsa_combined.tsv"); assert all(r["domain"] for r in comb)
+    C = ("buried", "partially_exposed", "exposed"); cls_rows = []
+    for asm, S in (("isolated chain A (PRIMARY)", A), ("asymmetric unit (sensitivity)", AU)):
+        for pdb in ("4AKE", "1AKE"):
+            for d in ("all", "CORE", "NMP", "LID"):
+                vals = [v for n, (_, v) in S[pdb].items() if d == "all" or dom[n] == d]; cnt = Counter(classify(v) for v in vals)
+                cls_rows.append(dict(assembly=asm, structure=pdb, domain=d, n=len(vals), **{c: cnt[c] for c in C}, median_rsa=fmt(st.median(vals)), rsa_gt_1=sum(v > 1 for v in vals)))
+    t_cls = write_tsv("rsa_class_counts.tsv", cls_rows, list(cls_rows[0]))
+    delta = {n: A["4AKE"][n][1] - A["1AKE"][n][1] for n in A["4AKE"]}
+    trans = Counter((classify(A["4AKE"][n][1]), classify(A["1AKE"][n][1])) for n in delta)
+    au_change = {pdb: [n for n in A[pdb] if classify(A[pdb][n][1]) != classify(AU[pdb][n][1])] for pdb in ("4AKE", "1AKE")}
+    per = [dict(reference_resnum=n, aa=A["4AKE"][n][0], domain=dom[n], rsa_4AKE=fmt(A["4AKE"][n][1], 4), rsa_1AKE=fmt(A["1AKE"][n][1], 4),
+                delta_rsa_open_minus_closed=fmt(delta[n], 4), rsa_4AKE_AU=fmt(AU["4AKE"][n][1], 4), rsa_1AKE_AU=fmt(AU["1AKE"][n][1], 4),
+                class_4AKE=classify(A["4AKE"][n][1]), class_1AKE=classify(A["1AKE"][n][1]), class_4AKE_AU=classify(AU["4AKE"][n][1])) for n in sorted(delta)]
+    t_per = write_tsv("rsa_per_residue.tsv", per, list(per[0]))
+    top = sorted(delta.items(), key=lambda kv: -abs(kv[1]))[:15]
     s = json.load(open(QCD / "sasa_crosscheck_summary.json"))["structures"]
-    xr = tsv_rows(QCD / "sasa_crosscheck_residues.tsv")
-    dis = [r for r in xr if r["class_agree"] == "no"]
-    au = [r for r in xr if "crystal_contact_in_AU" in r["flag"]]
+    dis = [r for r in tsv_rows(QCD / "sasa_crosscheck_residues.tsv") if r["class_agree"] == "no"]
     t_dis = write_tsv("sasa_crosscheck_disagreements.tsv", dis, ["residue_id", "aa", "rsa_freesasa", "rsa_dssp", "rsa_diff", "class_freesasa", "class_dssp"])
-    for r in au:
-        mx = float(r["sasa_freesasa"]) / float(r["rsa_freesasa"]) if float(r["rsa_freesasa"]) else float("nan")
-        r["class_dssp_au"] = classify(float(r["acc_dssp_au"]) / mx) if mx == mx else ""
-    t_au = write_tsv("assembly_contact_residues.tsv", au, ["residue_id", "aa", "acc_dssp", "acc_dssp_au", "au_minus_isolated", "class_dssp", "class_dssp_au"])
-    md = [header("04 — Solvent accessibility (RSA)",
-                 "Status: RSA values **PROVISIONAL**. They reproduce exactly, but the original run is unrecorded and the chain/assembly choice is open (decision g). Cross-check is **QC**."),
+    md = [header("04 — Solvent accessibility (RSA)", "Status: **FINAL** (decision g: isolated chain A primary; asymmetric unit as sensitivity). Cross-check: **QC**."),
           "## Method in brief", "",
-          "FreeSASA 2.2.1 (library defaults: Lee–Richards, probe 1.4 Å) on isolated chain A, with HETATM records (ligands, waters) removed and altloc A kept. RSA = SASA / Tien et al. 2013 theoretical MaxASA. Classes: buried < 0.10, partial 0.10–0.25, exposed > 0.25. 4AKE (open, apo) is the primary reference state; 1AKE (closed, Ap5A removed) gives context. ΔRSA = RSA_open − RSA_closed.", "",
-          "## RSA classes by structure and domain", "",
-          md_table(["Structure", "Domain", "n", "Buried", "Partial", "Exposed", "Median RSA", "RSA > 1"],
-                   [[r["structure"], r["domain"], r["n"], r["buried"], r["partially_exposed"], r["exposed"], r["median_rsa"], r["rsa_gt_1"]] for r in cls_rows]),
-          "", f"Domains: UniProt NMP 30–59, LID 122–159, CORE = remainder. Tables: {t_cls}; per-residue values {t_per}.", "",
+          "FreeSASA 2.2.1 (library defaults: Lee–Richards, probe 1.4 Å). HETATM records (ligands, waters) removed; altloc A kept. RSA = SASA / Tien et al. 2013 theoretical MaxASA. Classes: buried < 0.10, partial 0.10–0.25, exposed > 0.25. "
+          "4AKE (open, apo) is the reference state; 1AKE (closed; Ap5A removed) gives context. ΔRSA = RSA_open − RSA_closed. "
+          "Asymmetric-unit sensitivity: SASA of chain A computed with the crystallographic partner chain present.", "",
+          "## RSA classes", "",
+          md_table(["Assembly", "Structure", "Domain", "n", "Buried", "Partial", "Exposed", "Median RSA", "RSA > 1"],
+                   [[r["assembly"], r["structure"], r["domain"], r["n"], r["buried"], r["partially_exposed"], r["exposed"], r["median_rsa"], r["rsa_gt_1"]] for r in cls_rows]),
+          "", f"Domains: UniProt NMP 30–59, LID 122–159, CORE = remainder. The isolated-chain values are asserted identical to the v1 RSA run. Tables: {t_cls}; per-residue {t_per}.", "",
+          "**Effect of the partner chain (asymmetric unit vs isolated chain):** residues changing class — " +
+          "; ".join(f"{pdb}: {len(v)} ({', '.join(A[pdb][n][0] + str(n) for n in v)})" for pdb, v in au_change.items()) + ".", "",
           "## Open → closed change (contextual only; not a predictor)", "",
-          f"- ΔRSA: median {fmt(abs(st.median(delta.values())) if abs(st.median(delta.values())) < 5e-4 else st.median(delta.values()))}; {sum(v > 0.05 for v in delta.values())} residues with ΔRSA > 0.05 (more exposed when open); {sum(v < -0.05 for v in delta.values())} with ΔRSA < −0.05.",
+          f"- ΔRSA: median {fmt(st.median(delta.values()))}; {sum(v > 0.05 for v in delta.values())} residues > 0.05 (more exposed when open); {sum(v < -0.05 for v in delta.values())} < −0.05.",
           "- Class transitions (4AKE → 1AKE): " + "; ".join(f"{a}→{b}: {c}" for (a, b), c in sorted(trans.items()) if a != b) + f"; unchanged: {sum(c for (a, b), c in trans.items() if a == b)}.",
-          "- Largest |ΔRSA|: " + ", ".join(f"{states['4AKE'][n][0]}{n} ({dom[n]}, {v:+.2f})" for n, v in top) + ".", "",
-          "## QC — FreeSASA vs DSSP cross-check (RUN-013)", "",
+          "- Largest |ΔRSA|: " + ", ".join(f"{A['4AKE'][n][0]}{n} ({dom[n]}, {v:+.2f})" for n, v in top) + ".", "",
+          "## QC — FreeSASA vs DSSP cross-check (RUN-013; same chain-A inputs)", "",
           md_table(["Structure", "n", "Spearman ρ (SASA)", "Pearson r", "Median |ΔRSA|", "Max |ΔRSA|", "Class agreement", "Cohen's κ", "Disagreements"],
                    [[x["structure"], x["n"], x["spearman_rho_sasa"], x["pearson_r_sasa"], x["median_abs_rsa_diff"], x["max_abs_rsa_diff"],
-                     f"{100*x['class_agreement']:.1f}%", x["cohen_kappa"], len(x["class_disagreements"])] for x in s]),
-          "", f"DSSP (mkdssp 4.6.1) was run on the same prepared chain-A files. All class disagreements are borderline (both values within about 0.05 of a class boundary): {t_dis}. No acceptance criterion was pre-registered; agreement is reported descriptively.", "",
-          "## QC — sensitivity of RSA to chain/assembly choice", "",
-          f"DSSP on the full asymmetric unit (chains A+B) vs isolated chain A: residues whose ACC drops by ≥ 10 Å² because of the crystallographic partner chain — "
-          + "; ".join(f"**{x['structure']}: {x['au_context']['n']}** ({x['au_context']['buried_class_changes']} change class)" for x in s)
-          + f". 4AKE residues: {', '.join(r['aa'] + r['residue_id'].split(':')[2] for r in au if r['residue_id'].startswith('4AKE'))}. "
-          f"These include the NMP cleft and the catalytic arginines R88, R156 and R167, plus D158, so the isolated-chain choice affects H2-relevant residues. The 4AKE header lists an author-determined dimeric unit, while 1AKE's lists a monomer. Table: {t_au}.", "",
-          source_block([P / "rsa_per_state.tsv", P / "annotation_mapped.tsv", QCD / "sasa_crosscheck_summary.json", QCD / "sasa_crosscheck_residues.tsv"])]
+                     f"{100 * x['class_agreement']:.1f}%", x["cohen_kappa"], len(x["class_disagreements"])] for x in s]),
+          "", f"Applies unchanged to v2, because the isolated-chain RSA values are identical. All disagreements are borderline (both values within about 0.05 of a class boundary): {t_dis}. Descriptive; no acceptance criterion was pre-registered.", "",
+          source_block([V2 / "rsa/rsa_per_state.tsv", V2 / "rsa/rsa_per_state_au.tsv", V2 / "annotation_mapped.tsv", QCD / "sasa_crosscheck_summary.json"])]
     return "\n".join(md)
 
 
 # --------------------------------------------------------------- 05 annotation
 def section_annotation():
-    a = tsv_rows(P / "annotation_mapped.tsv")
+    a = tsv_rows(V2 / "annotation_mapped.tsv")
+    assert a == tsv_rows(P / "annotation_mapped.tsv"), "v2 annotation must equal v1 (reference-keyed)"
     func_cols = ["nucleotide_binding", "catalytic", "p_loop", "dgfpr_loop", "lys13", "conserved_arg_cluster", "d_orienting", "characterised_mutation"]
-    func = [r for r in a if any(r[c] == "yes" for c in func_cols)]
-    dyn = [r for r in a if r["conformational_transition"] == "yes"]
-    ov = [r for r in func if r["conformational_transition"] == "yes"]
-    assert (len(func), len(dyn), len(ov)) == (27, 68, 11)
+    func = [r for r in a if any(r[c] == "yes" for c in func_cols)]; dyn = [r for r in a if r["conformational_transition"] == "yes"]
+    ov = [r for r in func if r["conformational_transition"] == "yes"]; assert (len(func), len(dyn), len(ov)) == (27, 68, 11)
     cols = func_cols + ["interaction_surface", "conformational_transition", "hinge"]
-    cnt = [[c, sum(r[c] == "yes" for r in a), sum(r[c] not in ("yes", "no") for r in a) if c in ("nucleotide_binding", "catalytic", "characterised_mutation", "interaction_surface", "conformational_transition") else "—"] for c in cols]
-    cnt[-1][1] = f"{sum(r['hinge'] == 'hint;verify' for r in a)} (hint;verify only)"
-    rows = [dict(reference_resnum=r["reference_resnum"], aa=r["aa"], domain=r["domain"],
-                 functional="yes" if r in func else "no", dynamics_associated=r["conformational_transition"] == "yes" and "yes" or "no",
-                 flags=",".join(c for c in func_cols if r[c] == "yes"), evidence_tier=r["evidence_tier"],
-                 annotation_confidence=r["annotation_confidence"]) for r in a if r in func or r in dyn]
-    t = write_tsv("annotation_sets.tsv", rows, list(rows[0]))
-    lab = lambda rs: ", ".join(f"{r['aa']}{r['reference_resnum']}" for r in rs)
+    cnt = [[c, sum(r[c] == "yes" for r in a) if c != "hinge" else f"{sum(r['hinge'] == 'hint;verify' for r in a)} (hint;verify only)",
+            sum(r[c] == "not_assessed" for r in a)] for c in cols]
+    rows = [dict(reference_resnum=r["reference_resnum"], aa=r["aa"], domain=r["domain"], functional="yes" if r in func else "no",
+                 dynamics_associated="yes" if r in dyn else "no", flags=",".join(c for c in func_cols if r[c] == "yes"),
+                 evidence_tier=r["evidence_tier"], annotation_confidence=r["annotation_confidence"]) for r in a if r in func or r in dyn]
+    t = write_tsv("annotation_sets.tsv", rows, list(rows[0])); lab = lambda rs: ", ".join(f"{r['aa']}{r['reference_resnum']}" for r in rs)
     md = [header("05 — Functional and dynamics annotation", "Status: **FINAL** as built (rule-based; see limitations)."),
-          "## Annotation sets used for H2/H3 (definitions as in the Introduction)", "",
-          md_table(["Set", "n", "Residues"], [["Functionally annotated", len(func), lab(func)],
-                                              ["Dynamics-associated (= NMP + LID domain membership)", len(dyn), "NMP 30–59, LID 122–159"],
-                                              ["Overlap", len(ov), lab(ov)]]),
-          "", "## Per-flag counts (214 residues)", "",
-          md_table(["Flag", "yes", "not_assessed"], cnt),
-          "", "Evidence tiers: " + ", ".join(f"{k} {v}" for k, v in Counter(r["evidence_tier"] for r in a).items())
-          + ". Annotation confidence: " + ", ".join(f"{k} {v}" for k, v in Counter(r["annotation_confidence"] for r in a).items()) + ".", "",
+          "## Annotation sets used for H2/H3", "",
+          md_table(["Set", "n", "Residues"], [["Functionally annotated", len(func), lab(func)], ["Dynamics-associated (= NMP + LID domain membership)", len(dyn), "NMP 30–59, LID 122–159"],
+                                              ["Overlap", len(ov), lab(ov)]]), "",
+          "## Per-flag counts (214 residues)", "", md_table(["Flag", "yes", "not_assessed"], cnt), "",
+          "Evidence tiers: " + ", ".join(f"{k} {v}" for k, v in Counter(r["evidence_tier"] for r in a).items()) +
+          ". Confidence: " + ", ".join(f"{k} {v}" for k, v in Counter(r["annotation_confidence"] for r in a).items()) + ".", "",
           "**Limitations:**",
-          "- The dynamics set is domain membership, not residue-specific evidence: 57 of its 68 residues have evidence tier `none`.",
+          "- The dynamics set is domain membership (57 of its 68 residues have evidence tier `none`).",
           "- `interaction_surface` has no positive calls.",
-          "- Non-binding residues are coded `not_assessed` rather than `no`.", "",
-          f"Table: {t}.", "", source_block([P / "annotation_mapped.tsv", D / "reference/P69441_uniprot.json"])]
+          "- Non-binding residues are coded `not_assessed`.",
+          "- Some motifs (P-loop, DGFPR) were historically defined by conservation, which is partly circular for H2.", "",
+          f"Table: {t}. The v2 table is asserted identical to v1, because annotation is keyed to reference residues.", "",
+          source_block([V2 / "annotation_mapped.tsv", D / "reference/P69441_uniprot.json"])]
     return "\n".join(md)
 
 
@@ -435,38 +430,37 @@ def section_qc():
     chk = []
     for r in runs:
         for f in r.get("output_files", []):
-            p = ROOT / f["path"]
-            cur = sha(p) if p.exists() else "MISSING"
+            p = ROOT / f["path"]; cur = sha(p) if p.exists() else "MISSING"
             chk.append(dict(run_id=r["run_id"], path=f["path"], recorded=f["sha256"][:12], current=cur[:12],
                             match="yes" if cur == f["sha256"] else ("missing" if cur == "MISSING" else "NO")))
-    t = write_tsv("checksum_verification.tsv", chk, list(chk[0]))
-    bad = [c for c in chk if c["match"] != "yes"]
+    t = write_tsv("checksum_verification.tsv", chk, list(chk[0])); bad = [c for c in chk if c["match"] != "yes"]
     dsets = [json.loads(l) for l in open(ROOT / "manifests/datasets.tsv") if l.startswith("{")]
     dchk = [(d["dataset_id"], d["fasta_file"], "yes" if (ROOT / d["fasta_file"]).exists() and sha(ROOT / d["fasta_file"]) == d["fasta_sha256"] else "NO") for d in dsets]
-    notes = {r["run_id"]: r.get("notes", "") for r in runs}
-    repro = [["CD-HIT 90% re-run (`-c 0.9 -n 5 -d 0`) reproduces RUN-004 representatives and `.clstr` byte-identically", "pass", "RUN-010"],
-             ["MAFFT re-run of the primary alignment in the conda env reproduces `adk_nr90_ref_mafft.fasta` (made with `tools/mafft-7.526`)", "pass", "RUN-011"],
-             ["`curate_from_raw.py` re-run (scratch) vs stored `curated_adk_v1.fasta`", "records identical (same 389 headers + sequences); **not byte-identical** — stored file is sorted by accession (unrecorded step)", "2026-11-29 check; RUN-003 claimed set-level match"],
-             ["`goal5_rsa.py` re-run (scratch) reproduces `rsa_per_state.tsv` exactly", "pass", "RUN-013 notes"],
-             ["Regenerated full-AU DSSP files equal the legacy `goal5_work/{4AKE,1AKE}.dssp` (excluding header line)", "pass", "RUN-013"],
-             ["P69441 sequence identical to 4AKE and 1AKE chain A (1–214)", "pass", "inspection 2026-11-29"],
-             ["Explicit lock and pinned spec dry-run create (181 packages; spec re-solves to installed set)", "pass", "`manifests/software-versions.md`"],
-             ["Previous lock (pre-2026-11-29) dry-run create", "fail (no `@EXPLICIT`)", "`manifests/software-versions.md`"],
-             ["MUSCLE determinism (second run)", "not tested", "RUN-012"]]
+    repro = [["UniProt retrieval complete: records = `x-total-results` (695)", "pass", "RUN-014 (asserted in `curate_sequences.py`)"],
+             ["v1 raw = first page of v2 raw, identical sequences", "pass", "this script"],
+             ["`curate_from_raw.py` (with accession sort) reproduces the stored v1 `curated_adk_v1.fasta` byte-identically", "pass", "2026-11-29 check; corrects RUN-003"],
+             ["CD-HIT input-order sensitivity (v1 data, 90%): unsorted vs sorted input", "differs: 276 vs 277 clusters; 39 representatives differ → sorted order is part of the method", "`reports/reviews/analysis-decisions-2026-11-29.md`"],
+             ["CD-HIT 90% re-run reproduces RUN-004 outputs byte-identically (`-d 0`)", "pass", "RUN-010"],
+             ["MAFFT re-run reproduces the v1 primary alignment", "pass", "RUN-011"],
+             ["v2 isolated-chain RSA identical to v1 RSA", "pass", "this script"],
+             ["v2 annotation table identical to v1", "pass", "this script"],
+             ["All 214 v2 primary conservation scores finite", "pass", "this script"],
+             ["Regenerated full-AU DSSP files equal the legacy DSSP files", "pass", "RUN-013"],
+             ["Explicit lock and pinned spec dry-run create (181 packages)", "pass", "`manifests/software-versions.md`"],
+             ["MUSCLE / IQ-TREE determinism (second run)", "not tested", "—"]]
+    v1_bad = [c for c in bad if c["run_id"] == "RUN-009"]
     md = [header("06 — QC and reproducibility tests", "Status: **QC**."),
           "## Reproduction tests", "", md_table(["Test", "Result", "Record"], repro), "",
           "## Checksum verification of recorded run outputs", "",
-          f"{len(chk)} output files recorded in `manifests/runs.tsv`; **{len(chk)-len(bad)} match**, {len(bad)} do not:", "",
+          f"{len(chk)} output files recorded in `manifests/runs.tsv`: **{len(chk) - len(bad)} match**, {len(bad)} do not.", "",
           md_table(["Run", "File", "Recorded", "Current", "Match"], [[c["run_id"], c["path"], c["recorded"], c["current"], c["match"]] for c in bad]) if bad else "All match.",
-          "", f"The RUN-009 mismatches arise because the IQ-TREE outputs were regenerated after RUN-009 was recorded (provisional; see 03). Full table: {t}.", "",
-          "## Dataset manifest verification", "",
-          md_table(["Dataset", "File", "SHA-256 matches"], dchk), "",
-          "## Gaps in the record (known)", "",
-          "- The Goal 5 RSA run (`rsa_per_state.tsv`, `conservation_rsa_combined.tsv`) has no run record.",
-          "- The IQ-TREE site-rate run that produced `goal4_iqtree_rates.rate` was interactive, in `/tmp`.",
-          "- The derivation of `curated_adk_v1_nr90.fasta` from the CD-HIT output is unrecorded; it truncated organism names in the headers but left accessions and sequences identical.",
-          "- `curated_adk_v1.fasta` was sorted by accession after `curate_from_raw.py` produced it (unrecorded). Records are unchanged; CD-HIT sorts by length and breaks ties by input order, so cluster representatives can depend on it; the stored order is the one that reproduces the 90% clusters.",
-          "- UniProt retrieval completeness (single request with `size=500`) has not been checked."]
+          "", ("The RUN-009 mismatches are superseded v1 IQ-TREE outputs, regenerated in `/tmp` after RUN-009 was recorded. They are not used for any result." if v1_bad else ""),
+          f"Full table: {t}.", "", "## Dataset manifest verification", "", md_table(["Dataset", "File", "SHA-256 matches"], dchk), "",
+          "## Known gaps in the record (v1, superseded)", "",
+          "- v1 Goal 5 RSA run unrecorded (values since reproduced exactly).",
+          "- v1 IQ-TREE site rates came from an interactive `/tmp` run (superseded by v2 RUN records).",
+          "- `curated_adk_v1_nr90.fasta` header truncation (v1 only; v2 uses CD-HIT output directly).",
+          "- The v1 curated-file sort was manual (now scripted)."]
     return "\n".join(md)
 
 
@@ -475,55 +469,42 @@ def main():
     OUT.mkdir(exist_ok=True); TAB.mkdir(exist_ok=True)
     try:
         commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-        dirty = bool(subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain", "--", "scripts", "manifests", "configs"],
-                                    capture_output=True, text=True).stdout.strip())
+        dirty = bool(subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain", "--", "scripts", "configs"], capture_output=True, text=True).stdout.strip())
     except OSError:
         commit, dirty = "unknown", True
-    sections = [("01_sequence_dataset.md", section_dataset), ("02_alignments_and_gap_rule.md", section_alignments),
-                ("03_conservation.md", section_conservation), ("04_solvent_accessibility.md", section_rsa),
-                ("05_annotation.md", section_annotation), ("06_qc_and_reproducibility.md", section_qc)]
-    for name, fn in sections:
+    for name, fn in [("01_sequence_dataset.md", section_dataset), ("02_alignments_and_gap_rule.md", section_alignments),
+                     ("03_conservation.md", section_conservation), ("04_solvent_accessibility.md", section_rsa),
+                     ("05_annotation.md", section_annotation), ("06_qc_and_reproducibility.md", section_qc)]:
         (OUT / name).write_text(fn() + "\n")
     stamp = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
-    readme = f"""# Results compendium
+    have7 = (OUT / "07_hypothesis_tests.md").exists()
+    (OUT / "README.md").write_text(f"""# Results compendium
 
-Generated by `scripts/compile_results.py` on {stamp} at commit `{commit}`{' (with uncommitted changes in scripts/manifests/configs)' if dirty else ''}. **Do not edit by hand**; re-run the script after any pipeline change.
+Sections 01–06 were generated by `scripts/compile_results.py` and sections 07–08 by `scripts/goal6_analysis.py` (pre-registered; committed before its first run). Generated {stamp} at commit `{commit}`{' (uncommitted changes in scripts/configs)' if dirty else ''}. **Do not edit by hand.**
 
-All numbers are computed from the files in `data/` at generation time. Each section lists its source files with SHA-256 checksums.
-
-> **No hypothesis test (H1–H3) has been run, and no conservation–RSA association is reported here.** Goal 6 has not started. Do not compute such associations from these files until the provisional items below are resolved.
-
-## Status legend
+**Primary data are v2:** the complete 695-entry UniProt retrieval. The decisions are recorded in `reports/reviews/analysis-decisions-2026-11-29.md`. v1, the truncated 500-entry retrieval, appears only for comparison and as one sensitivity analysis.
 
 | Label | Meaning |
 |---|---|
-| FINAL | Completed, recorded step; not expected to change |
-| PROVISIONAL | Depends on an open decision or a known defect; will be regenerated |
-| QC | Quality-control or reproducibility check, not a scientific result |
-
-## Contents
+| FINAL | Completed, recorded step |
+| SUPERSEDED | v1 values shown for comparison only |
+| QC | Quality-control or reproducibility check |
 
 | File | Content | Status |
 |---|---|---|
-| `01_sequence_dataset.md` | Retrieval, curation, CD-HIT thresholds, taxonomic diversity | FINAL (retrieval-completeness caveat) |
+| `01_sequence_dataset.md` | Retrieval (v2 complete; v1 truncation), curation, CD-HIT, taxonomic diversity | FINAL |
 | `02_alignments_and_gap_rule.md` | Primary and sensitivity alignments; gap-rule exclusions | FINAL |
-| `03_conservation.md` | Shannon baseline; IQ-TREE model selection and site-rate defect | Shannon FINAL; IQ-TREE PROVISIONAL |
-| `04_solvent_accessibility.md` | RSA classes, open→closed change, FreeSASA–DSSP cross-check, assembly sensitivity | PROVISIONAL + QC |
+| `03_conservation.md` | Shannon baseline; IQ-TREE ModelFinder; conservation variants | FINAL |
+| `04_solvent_accessibility.md` | RSA classes (chain A and assembly), open→closed change, FreeSASA–DSSP QC | FINAL + QC |
 | `05_annotation.md` | Functional and dynamics annotation sets | FINAL as built |
-| `06_qc_and_reproducibility.md` | Reproduction tests, checksum and manifest verification | QC |
-| `tables/*.tsv` | Machine-readable tables referenced from the sections | as per section |
+| `06_qc_and_reproducibility.md` | Reproduction tests; checksum and manifest verification | QC |
+| `07_hypothesis_tests.md` | **H1–H3 pre-registered tests** | {'FINAL pending D9 review' if have7 else 'not yet run'} |
+| `08_sensitivity_analyses.md` | Goal 7 sensitivity analyses | {'FINAL pending D9 review' if have7 else 'not yet run'} |
+| `tables/*.tsv` | Machine-readable tables referenced from the sections | — |
 
-## Open items that block final results
-
-1. IQ-TREE model, tree and seed (open decision b) and invariant-site scoring (c); the 14 invariant residues have no phylogeny-aware score.
-2. Isolated chain A vs assembly for RSA (g).
-3. UniProt retrieval completeness (e).
-4. MAFFT strategy for the sensitivity alignments (h).
-
-See `docs/execution_steps.md` §6.
-"""
-    (OUT / "README.md").write_text(readme)
-    print(f"wrote {len(sections)+1} markdown files and {len(list(TAB.glob('*.tsv')))} tables to {rel(OUT)}/")
+Associations only; no causal claims. No external claim before the final D9 independent review (Gate F).
+""")
+    print(f"wrote sections 01-06 + README to {rel(OUT)}/")
 
 
 if __name__ == "__main__":

@@ -60,10 +60,21 @@ Gap rule (pre-registered 2026-11-29): `goal4_iqtree_conservation.py` defines `GA
 |---|---|
 | `run_sensitivity_inputs.sh` | CD-HIT-70%/80% + reference forcing; MAFFT (locked parameters) on the nr70 set and the 389 pool; MUSCLE 5.3 on the primary 278 set → `data/processed/sensitivity/` (RUN-010–012). **No conservation scoring and no statistics.** |
 
+## v2 pipeline and pre-registered analysis (2026-11-29; primary)
+Decisions: `reports/reviews/analysis-decisions-2026-11-29.md`.
+
+| Script | Purpose |
+|---|---|
+| `curate_sequences.py` | UniProt retrieval with **cursor pagination**; asserts records = `x-total-results` (v1 had silently fetched 1 of 2 pages). |
+| `curate_from_raw.py` | D2 curation; output **sorted by accession**. This was the unrecorded manual step behind v1; CD-HIT representatives depend on input order. |
+| `run_pipeline_v2.sh RAW_TSV` | Full v2 pipeline into `data/processed/v2/`: curation → CD-HIT 90/80/70 + P69441 → MAFFT L-INS-i (primary, nr70, pool, v1 set) + FFT-NS-i + MUSCLE → Shannon + mapping → annotation → IQ-TREE (ModelFinder BIC, seed 20261129; LG and BLOSUM62F on the fixed primary tree; own trees for alignment, redundancy and dataset variants) → −rate conservation tables → RSA (isolated chain A + asymmetric unit). Each step is auto-recorded. |
+| `record_run.py` | Appends run records (`manifests/runs.tsv`, `logs/RUN-NNN.log`) and dataset rows, with checksums computed at run time. |
+| `goal6_analysis.py` | **Pre-registered** H1–H3 tests + 20 sensitivity analyses (committed in `0a81615` before its first run) → `results/07`, `results/08`, `results/tables/goal6_*`, `data/processed/v2/goal6/goal6_results.json`. |
+
 ## Results compendium
 | Script | Purpose |
 |---|---|
-| `compile_results.py` | Recomputes every descriptive and QC result from `data/` and writes `results/*.md` + `results/tables/*.tsv`, with status labels and source checksums, for the written Results section. It asserts consistency with earlier records and runs **no hypothesis tests**. Re-run after any pipeline change. |
+| `compile_results.py` | Recomputes every descriptive and QC result (v2 primary, v1 comparison) from `data/` and writes `results/*.md` + `results/tables/*.tsv`, with status labels and source checksums, for the written Results section. It asserts consistency with earlier records and runs **no hypothesis tests**. Re-run after any pipeline change. |
 
 ## External tools (cited; see methods + references.bib)
 CD-HIT 4.8.1 `[@Fu2012CDHIT;@Li2006CDHIT]`; MAFFT 7.526 `[@Katoh2013MAFFT]`; **IQ-TREE 3.1.4 `[@Wong2026IQTREE3]` (+ ModelFinder, Kalyaanamoorthy et al. 2017 — not yet in references.bib)**; FreeSASA 2.2.1 `[@Mitternacht2016FreeSASA]`; mkdssp/DSSP 4.6.1 `[@Kabsch1983DSSP;@Touw2015DSSP]`; MUSCLE 5.3 `[@Edgar2022MUSCLE5]` (installed 2026-11-29; sensitivity); Rate4Site not used `[@Pupko2002Rate4Site]`.
