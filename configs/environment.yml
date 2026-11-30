@@ -1,0 +1,23 @@
+name: adenylate-kinase-conservation
+
+channels:
+  - conda-forge
+  - bioconda
+
+dependencies:
+  - python=3.11
+  - pip
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - seaborn
+  - scikit-learn
+  - statsmodels
+  - biopython
+  - pyyaml
+  - pytest
+  - mafft
+  - cd-hit
+  - freesasa
+  - dssp

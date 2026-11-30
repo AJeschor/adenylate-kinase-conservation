@@ -1,0 +1,27 @@
+{
+  "command": "python3 scripts/regenerate_raw_fasta.py data/raw/uniprot_bacterial_adk_reviewed_20261129-075011.tsv data/raw/uniprot_bacterial_adk_reviewed_20261129-075011.fasta",
+  "exit_code": 0,
+  "finished_at": "2026-11-29",
+  "input_files": [
+    {
+      "path": "data/raw/uniprot_bacterial_adk_reviewed_20261129-075011.tsv",
+      "sha256": "2a76efe79451aade7c8e686af540c5a96302c4203bcd8a1a4bbe2b2d95747c50"
+    }
+  ],
+  "log_file": "logs/RUN-002.log",
+  "notes": "Finding 1 fix; corrects write_fasta duplication; TSV authoritative.",
+  "operator": "AI agent",
+  "output_files": [
+    {
+      "path": "data/raw/uniprot_bacterial_adk_reviewed_20261129-075011.fasta",
+      "sha256": "93dbe840baa4039f48c201d8c44c5156448fe569dc7580f22cd4d08b9a9e7f23"
+    }
+  ],
+  "parameters": "wrap60; once-per-record; no duplication (fix)",
+  "run_id": "RUN-002",
+  "stage": "B",
+  "started_at": "2026-11-29",
+  "step": "raw-fasta-regen",
+  "tool": "python3 scripts/regenerate_raw_fasta.py",
+  "tool_version": "3.15.2"
+}

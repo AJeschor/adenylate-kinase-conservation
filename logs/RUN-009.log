@@ -1,0 +1,40 @@
+{
+  "command": "iqtree3 -s MSA -m TEST -nt AUTO -pre goal4_iqtree; iqtree3 -s MSA -m BLOSUM62+F+I+G4 -t goal4_iqtree.treefile -n 0 --rate -nt AUTO -pre goal4_iqtree_rates; python scripts/goal4_iqtree_conservation.py ...",
+  "duration_seconds": 0,
+  "environment_id": ".conda/ak-conservation + micromamba 2.10.0 + requirements/conda locks",
+  "exit_code": 0,
+  "finished_at": "2026-11-29",
+  "input_files": [
+    {
+      "path": "data/processed/adk_nr90_ref_mafft.fasta",
+      "sha256": "de02e50b206bcc8416fa80af8854c325addb6cf1aa1d4a272a2f54c5d283ec80"
+    },
+    {
+      "path": "data/processed/residue_mapping.tsv",
+      "sha256": "6c8afe2b11a3a14dcb83fa1d2f6caf8fd751f0504c21a6fe9c4548ac3e5ca674"
+    },
+    {
+      "path": "data/processed/conservation_mapped.tsv",
+      "sha256": "5b1b8b82b4be2673f15cac84f9cf9834cf4fadb17e1b897b522b64af7b29e00a"
+    }
+  ],
+  "log_file": "logs/RUN-009.log",
+  "notes": "D5 phylogeny-aware PRIMARY produced; IQ-TREE .rate 316 sites; reference mapped 214; conservation_raw=rate preserved; conservation_score higher=more conserved; not fabricated; STOPPED before Goal 5.",
+  "output_files": [
+    {
+      "path": "data/processed/conservation_mapped_phylo.tsv",
+      "sha256": "551556e1125ea13a3509f0f08f7bca18efed70179651d06a3bfc368b9b981ca9"
+    }
+  ],
+  "parameters": "phase1 -m TEST tree+model; phase2 -n0 fixed tree --rate empirical-Bayes site rates; conservation=1/rate higher=more conserved; raw preserved; Shannon merged; locked mapping; no modeling; no extra metric; no predictive modelling",
+  "parent_run_id": "RUN-008",
+  "provenance_operator": "AI agent",
+  "random_seed": "",
+  "run_id": "RUN-009",
+  "schema_version": "1.0",
+  "stage": "C",
+  "started_at": "2026-11-29",
+  "step": "goal4-phylogeny-aware-iqtree",
+  "tool": "IQ-TREE 3.1.4",
+  "tool_version": "iqtree3 v3.1.4 (Linux x86 64-bit; built Sep 29 2026); BLOSUM62+F+I+G4"
+}

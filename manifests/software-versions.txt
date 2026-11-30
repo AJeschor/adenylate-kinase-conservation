@@ -1,0 +1,22 @@
+Python: 3.11.16 | packaged by conda-forge | (main, Aug 21 2026, 22:44:51) [GCC 14.4.0]
+numpy: 2.4.6
+scipy: 1.17.1
+pandas: 3.1.1
+matplotlib: 3.11.2
+seaborn: 0.13.2
+scikit-learn: 1.9.1
+statsmodels: 0.15.0
+biopython: 1.88
+PyYAML: 6.0.3
+pytest: 9.2.0
+freesasa: 2.2.1
+FreeSASA Python module: /home/alx/Projects/adenylate-kinase-conservation/.conda/ak-conservation/lib/python3.11/site-packages/freesasa.cpython-311-x86_64-linux-gnu.so
+MAFFT:
+v7.526 (2024/Apr/26)
+
+CD-HIT:
+		====== CD-HIT version 4.8.1 (built on Apr 24 2025) ======
+
+
+DSSP:
+mkdssp version 4.6.1

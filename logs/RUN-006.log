@@ -1,0 +1,34 @@
+{
+  "command": "curl -o data/reference/structures/ID.pdb https://files.rcsb.org/download/ID.pdb ; curl -o ...ID.cif https://files.rcsb.org/download/ID.cif  # ID in {4AKE,1AKE}",
+  "exit_code": 0,
+  "finished_at": "2026-11-29",
+  "input_files": [],
+  "log_file": "logs/RUN-006.log",
+  "notes": "D4; reference 4AKE chainA; no modeling; ligands removed for SASA; altloc R167->A; no missing; manifests/structures.tsv STR-001/002.",
+  "operator": "AI agent",
+  "output_files": [
+    {
+      "path": "data/reference/structures/4AKE.pdb",
+      "sha256": "ff798ee8791878eb58bac1c6bed32042f51b455512ac93b50bda8fa0ff0e7f78"
+    },
+    {
+      "path": "data/reference/structures/4AKE.cif",
+      "sha256": "fcb2ff49a3e255797fee277ce28e0acace67f6e6ddf432841f8451f00cbde9e9"
+    },
+    {
+      "path": "data/reference/structures/1AKE.pdb",
+      "sha256": "651e952f55f1317f50f4e82b7f0e99053397032cd8da5b2896f79d0af9f619a9"
+    },
+    {
+      "path": "data/reference/structures/1AKE.cif",
+      "sha256": "01f41b1b42318a1a5df7f650dbab881677aa0e8d825f7c42dd26ae16a94c0948"
+    }
+  ],
+  "parameters": "4AKE;1AKE;pdb+cif;raw-copy data/raw/structures;sha256;provenance",
+  "run_id": "RUN-006",
+  "stage": "A",
+  "started_at": "2026-11-29",
+  "step": "structure-download-Goal3",
+  "tool": "curl+RCSB",
+  "tool_version": "RCSB files.rcsb.org"
+}

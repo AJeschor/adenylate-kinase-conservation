@@ -1,0 +1,31 @@
+{
+  "command": "python3 scripts/ensure_reference.py data/processed/curated_adk_v1_nr90.fasta data/processed/curated_adk_v1.fasta data/processed/curated_adk_v1_nr90_ref.fasta P69441",
+  "exit_code": 0,
+  "finished_at": "2026-11-29",
+  "input_files": [
+    {
+      "path": "data/processed/curated_adk_v1_nr90.fasta",
+      "sha256": "0a052ebd93c92754f96683867828802cfdd2979dfbf933a7adc06d564460f635"
+    },
+    {
+      "path": "data/processed/curated_adk_v1.fasta",
+      "sha256": "0063476e66d5a46398b3a214e66f3e7630428572814ee646e7e9a712cab7299e"
+    }
+  ],
+  "log_file": "logs/RUN-005.log",
+  "notes": "Finding 3; P69441 not CD-HIT-90% rep (cluster138/A4W7F8); 277->278.",
+  "operator": "AI agent",
+  "output_files": [
+    {
+      "path": "data/processed/curated_adk_v1_nr90_ref.fasta",
+      "sha256": "4e61dea181392b536bbc16cb05d203fdb3390d1ea4cd98f2de590fc18ae01264"
+    }
+  ],
+  "parameters": "ref=P69441;append-if-absent;no-reclustering",
+  "run_id": "RUN-005",
+  "stage": "B",
+  "started_at": "2026-11-29",
+  "step": "reference-forcing",
+  "tool": "python3 scripts/ensure_reference.py",
+  "tool_version": "3.15.2"
+}

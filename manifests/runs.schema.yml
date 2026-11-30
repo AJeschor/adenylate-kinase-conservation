@@ -1,0 +1,29 @@
+# Analysis run manifest schema (template)
+# Records every computational run for provenance and reproducibility.
+
+schema_version: "1.0"
+run_id: ""                     # unique local ID, e.g. RUN-001
+stage: ""                      # A | B | C | D | E | F
+step: ""                       # e.g. alignment | conservation | sasa | statistics
+tool: ""                       # tool name
+tool_version: ""               # resolved tool version
+command: ""                    # exact command line
+parameters: ""                 # key parameters used, semicolon-separated
+random_seed: ""                # seed, if applicable
+input_files: ""                # input file paths + SHA-256 hashes
+output_files: ""               # output file paths + SHA-256 hashes
+log_file: ""                   # path to execution log
+exit_code: 0                   # process exit code
+started_at: ""                 # ISO 8601 timestamp
+finished_at: ""                # ISO 8601 timestamp
+duration_seconds: 0
+environment_id: ""             # link to environment.yml / resolved manifest
+parent_run_id: ""              # if part of a pipeline, link to parent
+notes: ""
+provenance_operator: ""
+
+# Example (commented):
+# - run_id: RUN-001
+#   stage: C
+#   step: alignment
+#   ...

@@ -1,0 +1,22 @@
+{
+  "command": "curl -o data/reference/P69441_uniprot.json https://rest.uniprot.org/uniprotkb/P69441.json",
+  "exit_code": 0,
+  "finished_at": "2026-11-29",
+  "input_files": [],
+  "log_file": "logs/RUN-007.log",
+  "notes": "annotation source snapshot; sha256 recorded.",
+  "operator": "AI agent",
+  "output_files": [
+    {
+      "path": "data/reference/P69441_uniprot.json",
+      "sha256": "43e7e0ba2bf6b254752c11889687ac9a01f15e7207ad0925f595908b3f74ee82"
+    }
+  ],
+  "parameters": "P69441;json",
+  "run_id": "RUN-007",
+  "stage": "A",
+  "started_at": "2026-11-29",
+  "step": "uniprot-P69441-snapshot",
+  "tool": "curl+UniProt REST",
+  "tool_version": "UniProt API"
+}

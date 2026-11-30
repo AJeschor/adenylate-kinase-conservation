@@ -1,0 +1,27 @@
+{
+  "command": "python3 scripts/curate_from_raw.py data/raw/uniprot_bacterial_adk_reviewed_20261129-075011.tsv data/processed/curated_adk_v1.fasta",
+  "exit_code": 0,
+  "finished_at": "2026-11-29",
+  "input_files": [
+    {
+      "path": "data/raw/uniprot_bacterial_adk_reviewed_20261129-075011.tsv",
+      "sha256": "2a76efe79451aade7c8e686af540c5a96302c4203bcd8a1a4bbe2b2d95747c50"
+    }
+  ],
+  "log_file": "logs/RUN-003.log",
+  "notes": "Reproducible; verified output==existing 389 set; counts in=500 len_fail=4 noPF00406=0 amb=0 dup=107 out=389. (Finding 7.)",
+  "operator": "AI agent",
+  "output_files": [
+    {
+      "path": "data/processed/curated_adk_v1.fasta",
+      "sha256": "0063476e66d5a46398b3a214e66f3e7630428572814ee646e7e9a712cab7299e"
+    }
+  ],
+  "parameters": "length150-250;PF00406;no-ambiguous;no-exact-dup;keep-first;pre-CD-HIT",
+  "run_id": "RUN-003",
+  "stage": "B",
+  "started_at": "2026-11-29",
+  "step": "curation-D2",
+  "tool": "python3 scripts/curate_from_raw.py",
+  "tool_version": "3.15.2"
+}

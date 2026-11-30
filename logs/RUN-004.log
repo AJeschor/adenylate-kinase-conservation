@@ -1,0 +1,35 @@
+{
+  "command": "cd-hit -i data/processed/curated_adk_v1.fasta -o data/processed/curated_adk_v1_nr90 -c 0.9 -n 5  # reconstructed; original not preserved",
+  "exit_code": 0,
+  "finished_at": "2026-11-29",
+  "input_files": [
+    {
+      "path": "data/processed/curated_adk_v1.fasta",
+      "sha256": "0063476e66d5a46398b3a214e66f3e7630428572814ee646e7e9a712cab7299e"
+    }
+  ],
+  "log_file": "logs/RUN-004.log",
+  "notes": "277 reps from 389; pilot 90->277/80->224/70->167; cd-hit not re-run here (not installed); exact original command/version not preserved; reproducible command provided.",
+  "operator": "original run; reconstructed record",
+  "output_files": [
+    {
+      "path": "data/processed/curated_adk_v1_nr90.fasta",
+      "sha256": "0a052ebd93c92754f96683867828802cfdd2979dfbf933a7adc06d564460f635"
+    },
+    {
+      "path": "data/processed/curated_adk_v1_cdhit90.clstr",
+      "sha256": "76a81de0c46ba18b33d327c5f6568f4d46c49411ec0afc8a37d0255177dd6d97"
+    },
+    {
+      "path": "data/processed/curated_adk_v1_cdhit90",
+      "sha256": "b794d202b839c15d9ce029b491ceaba44c34b74843577229c46d1ce86dc33ede"
+    }
+  ],
+  "parameters": "c=0.9;n=5;one-rep-per-cluster;(reconstructed)",
+  "run_id": "RUN-004",
+  "stage": "B",
+  "started_at": "2026-11-29",
+  "step": "redundancy-CD-HIT-90",
+  "tool": "CD-HIT v4.8.1",
+  "tool_version": "4.8.1 (repo-stated; NOT installed in this sandbox; original invocation not preserved)"
+}

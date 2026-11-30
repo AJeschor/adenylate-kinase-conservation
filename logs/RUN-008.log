@@ -1,0 +1,56 @@
+{
+  "command": "bash scripts/run_goal4.sh  # mafft --auto --thread 1 --reorder IN > MSA; goal4_qc; goal4_conservation; goal4_annotate; stop before Goal5",
+  "duration_seconds": 0,
+  "environment_id": ".venv + requirements.lock + tools/mafft-7.526",
+  "exit_code": 0,
+  "finished_at": "2026-11-29",
+  "input_files": [
+    {
+      "path": "data/processed/curated_adk_v1_nr90_ref.fasta",
+      "sha256": "4e61dea181392b536bbc16cb05d203fdb3390d1ea4cd98f2de590fc18ae01264"
+    },
+    {
+      "path": "data/reference/P69441_uniprot.json",
+      "sha256": "43e7e0ba2bf6b254752c11889687ac9a01f15e7207ad0925f595908b3f74ee82"
+    },
+    {
+      "path": "data/reference/structures/4AKE.pdb",
+      "sha256": "ff798ee8791878eb58bac1c6bed32042f51b455512ac93b50bda8fa0ff0e7f78"
+    },
+    {
+      "path": "data/reference/structures/1AKE.pdb",
+      "sha256": "651e952f55f1317f50f4e82b7f0e99053397032cd8da5b2896f79d0af9f619a9"
+    }
+  ],
+  "log_file": "logs/RUN-008.log",
+  "notes": "Goal 4 partial: n=278 width=316 gap0.341 distinct_org=207; conservation_raw empty (phylogeny-aware pending external estimator); Shannon baseline; mapping 214; annotation 214; stopped before Goal 5; no outputs claimed beyond produced files; finding-6 mafft verified.",
+  "output_files": [
+    {
+      "path": "data/processed/adk_nr90_ref_mafft.fasta",
+      "sha256": "de02e50b206bcc8416fa80af8854c325addb6cf1aa1d4a272a2f54c5d283ec80"
+    },
+    {
+      "path": "data/processed/conservation_mapped.tsv",
+      "sha256": "5b1b8b82b4be2673f15cac84f9cf9834cf4fadb17e1b897b522b64af7b29e00a"
+    },
+    {
+      "path": "data/processed/residue_mapping.tsv",
+      "sha256": "6c8afe2b11a3a14dcb83fa1d2f6caf8fd751f0504c21a6fe9c4548ac3e5ca674"
+    },
+    {
+      "path": "data/processed/annotation_mapped.tsv",
+      "sha256": "df9be80ac3f1cd8e0ab97ff2e310ef2bd3ae2a31ee3f01a71a07062da0625ad2"
+    }
+  ],
+  "parameters": "mafft --auto thread1 reorder; Shannon baseline; phylogeny-aware PRIMARY NOT fabricated (external estimator); locked mapping P69441==4AKE-A==1AKE-A 1:1; no modeling; no extra metric; no predictive modelling",
+  "parent_run_id": "RUN-005",
+  "provenance_operator": "AI agent",
+  "random_seed": "",
+  "run_id": "RUN-008",
+  "schema_version": "1.0",
+  "stage": "C",
+  "started_at": "2026-11-29",
+  "step": "goal4-msa-conservation-annotation",
+  "tool": "MAFFT v7.526 + python3",
+  "tool_version": "mafft v7.526 (2024/Apr/26); biopython 1.88; numpy 2.5.5; scipy 1.18.1"
+}

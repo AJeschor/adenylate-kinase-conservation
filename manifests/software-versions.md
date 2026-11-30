@@ -1,0 +1,36 @@
+# Software and Environment Versions
+
+**Finding 6 CLOSED (verified 2026-11-29).** Project-local reproducible env.
+Do **not** copy spec→resolved; values below were version-checked.
+
+## Environment (current, verified)
+- **Environment manager:** **micromamba 2.10.0** (`.tools/bin/micromamba`, project-local); conda-forge + bioconda; **no system conda/mamba needed**; no sudo.
+- **Conda environment:** **`.conda/ak-conservation`**; **Python 3.11.16**; name `adenylate-kinase-conservation`.
+- **Spec:** `configs/environment.yml`.
+- **Pinned/locked:** `manifests/conda-linux-64.explicit.txt`, `manifests/conda-linux-64-packages.txt`, `manifests/software-versions.txt`, this record.
+- **Separate `.venv` (Python 3.15.2; numpy/scipy/pandas/biopython; `requirements.lock`): left untouched; NOT the project env.**
+- **System Python 3.15.2 (`/usr/bin/python3`) + pip 26.1.2: present; not used for project env.**
+
+## Scientific / bioinformatics tools (verified installed + version-checked + smoke)
+- **MAFFT 7.526** (`mafft`; smoke tested). Cite `[@Katoh2013MAFFT]`. (Also `tools/mafft-7.526` fallback + `MAFFT_BINARIES`; conda env preferred.)
+- **CD-HIT 4.8.1** (`cd-hit`; **corrected smoke test PASSED**: clustering + `.clstr`, n=5→1). Cite `[@Fu2012CDHIT; @Li2006CDHIT]`.
+- **FreeSASA 2.2.1 + freesasa-python 2.2.1** (`freesasa`; Python module OK; **not a CLI**; no `__version__` attr). Cite `[@Mitternacht2016FreeSASA]`. (Goal 5.)
+- **DSSP / mkdssp 4.6.1** (`mkdssp`). Cite `[@Kabsch1983DSSP; @Touw2015DSSP]`. (SASA cross-check; not used as an added metric.)
+- **IQ-TREE 3.1.4** (`iqtree3` + `iqtree`; **D5 PRIMARY phylogeny-aware conservation**; `--rate` empirical-Bayes site rates → `.rate`; `--mlrate`; **replaces Rate4Site**; installed + version verified). Cite **`[@Wong2026IQTREE3]`** + `[@Nguyen2015IQTREE]`. **Caveat:** site rates conditional on selected rate-heterogeneity model; model-selection + tree inference documented + justified; **not model-independent.**
+- **Rate4Site:** **replaced by IQ-TREE 3** (historical `[@Pupko2002Rate4Site]`).
+- **ConSurf:** literature comparator; not used as primary `[@Ashkenazy2010; @Ashkenazy2016]`.
+- **MUSCLE:** sensitivity alignment `[@Edgar2004MUSCLE]`.
+
+## Python packages (in `.conda/ak-conservation`, verified)
+- **Python 3.11.16**; NumPy `[@Harris2020NumPy]`; SciPy `[@Virtanen2020SciPy]`; pandas `[@McKinney2010pandas]`; Matplotlib `[@Hunter2007Matplotlib]`; seaborn `[@Waskom2021Seaborn]`; scikit-learn `[@Pedregosa2011ScikitLearn]`; statsmodels `[@Seabold2010Statsmodels]`; Biopython `[@Cock2009Biopython]`; PyYAML; pytest.
+- Exact resolved versions: `manifests/conda-linux-64-packages.txt` + `conda-linux-64.explicit.txt` + `software-versions.txt`.
+
+## Software citations
+See `manuscript/methods.md` "Software citations" + `literature/review/references.bib`. **Canonical; verify DOI/version in production.** PyYAML/pytest/micromamba/conda/Python-PSF mentioned; not scientific-citation-required.
+
+## Machine
+- **OS:** Fedora Linux 45; kernel 7.3.6-300.fc45.x86_64; x86_64. (unchanged)
+
+## Record
+- **Date recorded:** 2026-11-29. **Recorded by:** AI agent (read-only verification + version checks + smoke tests; no destructive edits).
+- **No scientific *result* claimed;** Goal 4 executed; **stopped before Goal 5.**

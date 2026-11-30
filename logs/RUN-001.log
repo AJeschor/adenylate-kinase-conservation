@@ -1,0 +1,22 @@
+{
+  "command": "python3 scripts/curate_sequences.py --size 500 --out data/raw --manifest manifests/datasets.tsv",
+  "exit_code": 0,
+  "finished_at": "2026-11-29",
+  "input_files": [],
+  "log_file": "logs/RUN-001.log",
+  "notes": "Raw retrieval; original command reconstructed; FASTA regenerated separately (RUN-002). Append-only DS-001.",
+  "operator": "AI agent",
+  "output_files": [
+    {
+      "path": "data/raw/uniprot_bacterial_adk_reviewed_20261129-075011.tsv",
+      "sha256": "2a76efe79451aade7c8e686af540c5a96302c4203bcd8a1a4bbe2b2d95747c50"
+    }
+  ],
+  "parameters": "query=(taxonomy_id:2) AND (reviewed:true) AND (protein_name:\"adenylate kinase\" OR gene:adk); size=500; fields=...",
+  "run_id": "RUN-001",
+  "stage": "B",
+  "started_at": "2026-11-29",
+  "step": "retrieval",
+  "tool": "python3+UniProt REST",
+  "tool_version": "3.15.2; UniProt API"
+}

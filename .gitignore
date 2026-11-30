@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Environments
+.env
+.env.*
+!.env.example
+
+# Editor
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+
+# Local tool indexes
+.codegraph/
+
+# Generated data
+data/raw/*
+data/reference/*
+data/processed/*
+logs/*
+
+# Preserve directory placeholders and documentation
+!data/raw/.gitkeep
+!data/reference/.gitkeep
+!data/processed/.gitkeep
+!logs/.gitkeep
+!logs/README.md
+
+# Generated analysis outputs
+*.aln
+*.fasta.alg
+*.sasa
+
+# Large model files
+*.gguf
+*.safetensors
+*.onnx
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local environments and vendored binaries (rebuild from configs/ + manifests/)
+.conda/
+.tools/
+tools/
+
+# Persistent run logs are provenance records (see logs/README.md): track them
+!logs/RUN-*.log

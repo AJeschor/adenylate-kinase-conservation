@@ -1,0 +1,30 @@
+# Structure manifest schema (template)
+# Records PDB/mmCIF structures selected for open/closed ADK conformations.
+
+schema_version: "1.0"
+structure_id: ""               # unique local ID, e.g. STR-001
+pdb_id: ""                     # PDB identifier
+entity_id: ""                  # mmCIF entity ID, if applicable
+chain_ids: ""                  # chain(s) used, comma-separated
+biological_assembly: ""        # assembly used for SASA, if applicable
+experimental_method: ""        # X-RAY DIFFRACTION | NMR | ELECTRON MICROSCOPY | other
+resolution: ""                 # resolution in Angstrom, if X-ray
+structure_state: ""            # open | closed | other
+ligand_state: ""               # apo | holo | ligand-xxx (original)
+ligand_handling_for_sasa: ""   # removed | kept | state-dependent
+missing_residues: ""           # residue ranges missing, if any
+alternate_locations: ""        # how altlocs handled
+domain_coverage: ""            # CORE/LID/NMP regions present, semicolon-separated
+state_assignment_rationale: "" # why open/closed assigned; literature support
+source_url: ""                 # PDB/mmCIF retrieval URL
+retrieved_date: ""             # ISO 8601 date
+file_hash_sha256: ""           # checksum of structure file
+file_name: ""                  # local file name
+provenance_operator: ""
+provenance_date: ""
+notes: ""
+
+# Example (commented):
+# - structure_id: STR-001
+#   pdb_id: 1AKY
+#   ...
