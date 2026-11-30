@@ -37,6 +37,21 @@
 >   alignment was shown to be reproducible in the conda environment.
 > - **Still open:** T1, T2, T3, T5, T8 (the gap and score parts of T8 are
 >   fixed in code but not yet re-run) and T9.
+>
+> **Update 3 (2026-11-30).** T1, T2, T3, T5 and T8 are resolved in v2, following
+> the owner's decisions (`reports/reviews/analysis-decisions-2026-11-29.md`):
+> - complete 695-entry retrieval (v1 was truncated at 500);
+> - ModelFinder BIC model (Q.YEAST+I+G4) with a fixed seed and the tree kept in the project;
+> - score = −rate, which is finite at invariant sites;
+> - L-INS-i for all alignments;
+> - isolated chain A for RSA (asymmetric unit as sensitivity);
+> - every step auto-recorded (RUN-014–025).
+>
+> The pre-registered Goal 6/7 analysis was committed before its first run
+> (`0a81615`) and run once; results are in `results/07`–`08`. T9 remains:
+> `run_goal4.sh` is superseded by `run_pipeline_v2.sh` but is still in the
+> repository. The D9 final review (Gate F) is outstanding. (This file was moved
+> from `docs/` to the project root on 2026-11-29.)
 
 ### Evidence labels used in this document
 

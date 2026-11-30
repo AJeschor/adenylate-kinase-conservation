@@ -21,15 +21,19 @@ reference as requested.
 > - Shannon baseline, residue mapping and annotation table produced (214 positions).
 > - **Outstanding:** write the phylogeny-aware conservation table from
 >   `primary.rate`; run Goal 5 (RSA) on this dataset; then Goal 6.
+>   **Done 2026-11-30:** conservation tables (RUN-023), RSA (RUN-024), and the
+>   Goal 6/7 analysis run once with the pre-registered code (RUN-025); results in
+>   `results/07`–`08` (summary in item 12 of the box below).
 > - Still open: D9 independent review (Gate F).
 >
-> The v1 dataset (500-entry first page; 389 curated; analysis set 278) produced
-> no reported result and is retained only as a provenance record. Its files,
+> The v1 dataset (500-entry first page; 389 curated; analysis set 278) is retained
+> as a provenance record and enters the results only as the pre-registered
+> `data_v1` sensitivity analysis (`results/08`; owner decision e). Its files,
 > manifest rows (DS-001–DS-008) and run logs (RUN-001–RUN-013) are left
 > untouched, as stated in `scripts/run_pipeline_v2.sh`.
 >
 > **SUPERSEDED — STATUS CORRECTION (2026-11-29, documentation reconciliation; see
-> `docs/PROJECT_OVERVIEW_AND_RESEARCH_STATE.md` §13–14).** This box described the
+> `PROJECT_OVERVIEW_AND_RESEARCH_STATE.md`, now in the project root, §13–14).** This box described the
 > v1 state and is retained for provenance.
 > 1. **Goal 5 outputs exist but are provisional and unvalidated.**
 >    `data/processed/rsa_per_state.tsv`, `data/processed/conservation_rsa_combined.tsv`

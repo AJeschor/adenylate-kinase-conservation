@@ -26,7 +26,7 @@
 
 ## Consequence for the project
 
-IQ-TREE 3.1.4 `--rate` (empirical-Bayes site rates) is the de facto D5 primary estimator. The IQ-TREE outputs currently on disk are **provisional** (model and provenance mismatch, undefined scores at invariant sites; see `docs/PROJECT_OVERVIEW_AND_RESEARCH_STATE.md` §7.5 and the status corrections in `docs/execution_steps.md`). If Rate4Site or ConSurf is later wanted as a sensitivity comparator, use a packaged or containerised build with its version and flags recorded, rather than a locally patched 2009 source.
+IQ-TREE 3.1.4 `--rate` (empirical-Bayes site rates) is the de facto D5 primary estimator. The IQ-TREE outputs currently on disk are **provisional** (model and provenance mismatch, undefined scores at invariant sites; see `PROJECT_OVERVIEW_AND_RESEARCH_STATE.md` §7.5 and the status corrections in `docs/execution_steps.md`). If Rate4Site or ConSurf is later wanted as a sensitivity comparator, use a packaged or containerised build with its version and flags recorded, rather than a locally patched 2009 source.
 
 ## Sign-off
 
