@@ -1,0 +1,33 @@
+{
+  "command": "bash scripts/run_sensitivity_inputs.sh  # muscle -align PRIMARY -output OUT -threads 1",
+  "duration_seconds": "",
+  "environment_id": ".conda/ak-conservation + micromamba 2.10.0; lock manifests/conda-linux-64.explicit.txt (181 pkgs)",
+  "exit_code": 0,
+  "finished_at": "2026-11-29T19:38:39-05:00",
+  "input_files": [
+    {
+      "path": "data/processed/curated_adk_v1_nr90_ref.fasta",
+      "sha256": "4e61dea181392b536bbc16cb05d203fdb3390d1ea4cd98f2de590fc18ae01264"
+    }
+  ],
+  "log_file": "logs/RUN-012.log",
+  "notes": "278 x 343 (MAFFT primary: 278 x 316). MUSCLE 5 (Edgar 2022), not v3 (Edgar 2004). Determinism not re-verified by a second run.",
+  "operator": "AI agent",
+  "output_files": [
+    {
+      "path": "data/processed/sensitivity/adk_nr90_ref_muscle.fasta",
+      "sha256": "fa0b86b562fe66ea79364d522c15bdda9b79e874623b9690ea7242a95e4cd830"
+    }
+  ],
+  "parameters": "-align (MUSCLE5 default PPP algorithm); -threads 1; default perturbation seed",
+  "parent_run_id": "RUN-005",
+  "provenance_operator": "AI agent",
+  "random_seed": "0 (MUSCLE5 default; not set explicitly)",
+  "run_id": "RUN-012",
+  "schema_version": "1.0",
+  "stage": "F1",
+  "started_at": "2026-11-29T19:33:14-05:00",
+  "step": "sensitivity-MSA-MUSCLE-primary",
+  "tool": "MUSCLE",
+  "tool_version": "5.3.linux64 (bioconda h9948957_3; built Jul 30 2025)"
+}

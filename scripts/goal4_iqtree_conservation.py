@@ -25,6 +25,21 @@ import argparse
 import math
 import sys
 
+# Pre-registered gap/occupancy exclusion rule (approved 2026-11-29;
+# reports/reviews/gap-occupancy-rule.md): a reference residue is excluded from
+# the primary statistical analysis when its alignment column's gap fraction
+# (non-standard/gap characters / all sequences) exceeds this value.
+# Sensitivity analyses: 0.3 and 0.2. Excluded residues are retained in tables.
+GAP_EXCLUSION_THRESHOLD = 0.5
+GAP_SENSITIVITY_THRESHOLDS = (0.3, 0.2)
+
+
+def gap_excluded(gap, threshold=GAP_EXCLUSION_THRESHOLD):
+    """True if gap fraction exceeds the threshold; None if gap fraction unknown."""
+    if gap is None or gap != gap:
+        return None
+    return gap > threshold
+
 def parse_rate(path):
     """Parse IQ-TREE .rate -> {site_1based: rate}."""
     rates = {}
@@ -56,6 +71,7 @@ def main():
     ap.add_argument("--mapping", required=True, help="residue_mapping.tsv (locked)")
     ap.add_argument("--conservation-in", default=None, help="existing conservation_mapped.tsv for Shannon merge")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--gap-threshold", type=float, default=GAP_EXCLUSION_THRESHOLD)
     args = ap.parse_args()
 
     rates = parse_rate(args.rate_file)
@@ -65,6 +81,7 @@ def main():
 
     # Shannon baseline keyed by alignment_column
     shannon = {}
+    gapocc = {}
     if args.conservation_in:
         with open(args.conservation_in) as fh:
             h = fh.readline().rstrip("\n").split("\t")
@@ -72,6 +89,7 @@ def main():
                 d = dict(zip(h, line.rstrip("\n").split("\t")))
                 try:
                     shannon[int(d["alignment_column"])] = float(d.get("conservation_entropy") or "nan")
+                    gapocc[int(d["alignment_column"])] = float(d.get("gap_occupancy") or "nan")
                 except (ValueError, KeyError):
                     pass
 
@@ -83,20 +101,24 @@ def main():
         rows.append(dict(residue_id=m.get("column_id", f"ref{resnum}"), alignment_column=col,
                          aa=aa, reference_resnum=resnum, site_rate_raw=rate,
                          conservation_raw=rate, conservation_score=score,
-                         conservation_entropy=shannon.get(col, float("nan"))))
+                         conservation_entropy=shannon.get(col, float("nan")),
+                         gap_occupancy=gapocc.get(col, float("nan"))))
     scores = [r["conservation_score"] for r in rows if r["conservation_score"] == r["conservation_score"]]
     lo, hi = (min(scores), max(scores)) if scores else (0.0, 1.0)
     span = (hi - lo) or 1.0
 
     with open(args.out, "w") as o:
         cols = ["residue_id","alignment_column","aa","reference_resnum","site_rate_raw",
-                "conservation_raw","conservation_score","conservation_norm","conservation_entropy","qc_flag"]
+                "conservation_raw","conservation_score","conservation_norm","conservation_entropy",
+                "gap_occupancy","gap_excluded","qc_flag"]
         o.write("\t".join(cols) + "\n")
         for r in rows:
             sc = r["conservation_score"]
             norm = ((sc - lo) / span) if sc == sc else float("nan")
+            gx = gap_excluded(r["gap_occupancy"], args.gap_threshold)
             vals = [r["residue_id"], r["alignment_column"], r["aa"], r["reference_resnum"],
                     r["site_rate_raw"], r["conservation_raw"], sc, norm, r["conservation_entropy"],
+                    r["gap_occupancy"], ("" if gx is None else ("yes" if gx else "no")),
                     "PASS" if sc == sc else "NO_RATE"]
             o.write("\t".join("" if (v != v) else str(v) for v in vals) + "\n")
 

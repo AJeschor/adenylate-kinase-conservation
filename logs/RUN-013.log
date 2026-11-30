@@ -1,0 +1,69 @@
+{
+  "command": "bash scripts/run_sasa_crosscheck.sh",
+  "duration_seconds": "",
+  "environment_id": ".conda/ak-conservation + micromamba 2.10.0; lock manifests/conda-linux-64.explicit.txt (181 pkgs)",
+  "exit_code": 0,
+  "finished_at": "2026-11-29T19:40:29-05:00",
+  "input_files": [
+    {
+      "path": "data/processed/rsa_per_state.tsv",
+      "sha256": "6c90f154a3624db828b33de5883c41258694a2ee59ee64a0e64165f912ca809a"
+    },
+    {
+      "path": "data/processed/goal5_work/open_4AKE_chainA_nolig_altloc.pdb",
+      "sha256": "9b3ba4bb95fdb20d624064e7f573477087f7c1fa3304378f28ddd61a54e50412"
+    },
+    {
+      "path": "data/processed/goal5_work/closed_1AKE_chainA_nolig_altloc.pdb",
+      "sha256": "8233f74cdec6b7f932a1b05d19cd900a456c9a346b8ea005e007f9fe6c9f26ef"
+    },
+    {
+      "path": "data/reference/structures/4AKE.cif",
+      "sha256": "fcb2ff49a3e255797fee277ce28e0acace67f6e6ddf432841f8451f00cbde9e9"
+    },
+    {
+      "path": "data/reference/structures/1AKE.cif",
+      "sha256": "01f41b1b42318a1a5df7f650dbab881677aa0e8d825f7c42dd26ae16a94c0948"
+    }
+  ],
+  "log_file": "logs/RUN-013.log",
+  "notes": "4AKE: rho 0.995, class agreement 98.1%, kappa 0.968; 1AKE: rho 0.997, 96.7%, kappa 0.948; all 11 class disagreements borderline (within ~0.05 of a threshold); no systematic offset. Legacy goal5_work/{4AKE,1AKE}.dssp were full-AU (chains A+B), hence not comparable with FreeSASA; regenerated AU files equal them (excl. header). AU context: in 4AKE, chain B contact lowers ACC >=10 A^2 at 21 chain-A residues (NMP 30-58, R88, R156, D158, R167), 14 change class -> the isolated-chain vs assembly choice affects H2-relevant residues (open decision). Input rsa_per_state.tsv is from the unrecorded Goal 5 run; its RSA values were reproduced exactly by goal5_rsa.py in a scratch test.",
+  "operator": "AI agent",
+  "output_files": [
+    {
+      "path": "data/processed/goal5_work/dssp/4AKE_chainA.dssp",
+      "sha256": "4e46b694c8a1fa60e87bd5b73c388d5e78b38df8f0842c93c9f205451183e1e4"
+    },
+    {
+      "path": "data/processed/goal5_work/dssp/1AKE_chainA.dssp",
+      "sha256": "a6961da271318bfd42f211039100255843008d22b221bf4f93958206ac60ea16"
+    },
+    {
+      "path": "data/processed/goal5_work/dssp/4AKE_AU.dssp",
+      "sha256": "dc0207df6e2f33862bc46769cb65d0a39c89936a0747f3296b2f6460c51f1619"
+    },
+    {
+      "path": "data/processed/goal5_work/dssp/1AKE_AU.dssp",
+      "sha256": "6c5600ebaa0df5aecb879f42e44f07372ba88f22b7986dfc3dfe0026344be56d"
+    },
+    {
+      "path": "data/processed/qc/sasa_crosscheck_residues.tsv",
+      "sha256": "52c386997a6c9455199d802df0f69a24a3930662e5e137c86b3b121299a341c5"
+    },
+    {
+      "path": "data/processed/qc/sasa_crosscheck_summary.json",
+      "sha256": "ec4f4a0608ddf84fd27570fceb319b100f700f8a58114f9f92de709479848cc0"
+    }
+  ],
+  "parameters": "DSSP on the same prepared chain-A ligand-free PDBs as FreeSASA (+ full-AU mmCIF for context); Tien2013 MaxASA; classes <0.10/0.10-0.25/>0.25; flags |dRSA|>0.10, AU ACC drop>=10 A^2; descriptive (no acceptance criterion)",
+  "parent_run_id": "",
+  "provenance_operator": "AI agent",
+  "random_seed": "n/a",
+  "run_id": "RUN-013",
+  "schema_version": "1.0",
+  "stage": "F1",
+  "started_at": "2026-11-29T19:40:25-05:00",
+  "step": "QC-SASA-crosscheck-FreeSASA-vs-DSSP",
+  "tool": "mkdssp + scripts/qc_sasa_crosscheck.py",
+  "tool_version": "mkdssp 4.6.1; python 3.11.16; scipy 1.17.1"
+}

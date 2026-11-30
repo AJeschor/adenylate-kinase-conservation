@@ -24,6 +24,19 @@
 > **not** fix data or code defects: T1–T3 and T5–T11 remain open, and the
 > provisional outputs have not been regenerated. Unless noted, the rest of this
 > report describes the state *before* these steps.
+>
+> **Update 2 (2026-11-29, evening).**
+> - **T11 resolved:** sensitivity inputs produced (RUN-010–012; MUSCLE 5.3 installed).
+> - **T7 resolved:** gap rule pre-registered and implemented
+>   (`reports/reviews/gap-occupancy-rule.md`).
+> - **T10 resolved:** FreeSASA vs DSSP cross-check implemented (RUN-013). It
+>   showed that the legacy DSSP files covered the full asymmetric unit. It also
+>   found that 4AKE chain B buries chain A's NMP cleft and catalytic residues,
+>   making the chain/assembly choice consequential.
+> - RUN-004's CD-HIT command was verified (with `-d 0`), and the primary MAFFT
+>   alignment was shown to be reproducible in the conda environment.
+> - **Still open:** T1, T2, T3, T5, T8 (the gap and score parts of T8 are
+>   fixed in code but not yet re-run) and T9.
 
 ### Evidence labels used in this document
 

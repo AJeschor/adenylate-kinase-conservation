@@ -31,4 +31,6 @@ dependencies:
   # Phylogeny-aware site rates (D5 primary). Installed 2026-11-29 ~16:30,
   # after the original lock was captured; added here retroactively.
   - bioconda::iqtree=3.1.4
-  # Not yet installed (planned sensitivity tools): muscle (MSA sensitivity).
+  # MSA sensitivity (MAFFT vs MUSCLE; Goal 7). Installed 2026-11-29 with
+  # --freeze-installed (no other package changed). MUSCLE 5, not v3.
+  - bioconda::muscle=5.3

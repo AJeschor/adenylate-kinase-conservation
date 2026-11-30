@@ -52,13 +52,13 @@ def main():
             return 1
         reps_out = reps + [src]
         added = True
-        print(f"{ref} not a CD-HIT-90% representative; appended from curated pool")
+        print(f"{ref} not a cluster representative in {nr90}; appended from curated pool")
     with open(out, "w") as o:
         for h, s in reps_out:
             o.write(f">{h}\n")
             for i in range(0, len(s), 60):
                 o.write(s[i : i + 60] + "\n")
-    print(f"nr90={len(reps)} out={len(reps_out)} added={added}")
+    print(f"nr_in={len(reps)} out={len(reps_out)} added={added}")
     print(f"out sha256={sha256_file(out)}")
     return 0
 

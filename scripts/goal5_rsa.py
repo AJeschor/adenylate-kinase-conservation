@@ -27,6 +27,8 @@ import csv
 import os
 import sys
 
+from goal4_iqtree_conservation import GAP_EXCLUSION_THRESHOLD, gap_excluded  # pre-registered rule
+
 # Tien et al. 2013 'Theoretical' MaxASA (Angstrom^2), one-letter; verified
 # (mapmuts MaxASA('Tien2013'); Tien MZ et al. PLoS ONE 8(11):e80635, Table 1).
 TIEN2013_MAXASA = {
@@ -76,7 +78,8 @@ def main():
     ap.add_argument("--conservation", default=None)   # conservation_mapped_phylo.tsv
     ap.add_argument("--out-rsa", required=True)       # rsa_per_state.tsv
     ap.add_argument("--out-combined", required=True)  # conservation_rsa_combined.tsv
-    ap.add_argument("--work", default="/tmp/opencode/goal5")
+    ap.add_argument("--work", default="data/processed/goal5_work")
+    ap.add_argument("--gap-threshold", type=float, default=GAP_EXCLUSION_THRESHOLD)
     args = ap.parse_args()
 
     import freesasa  # FreeSASA python module (2.2.1); not CLI
@@ -159,7 +162,8 @@ def main():
 
     with open(args.out_combined, "w") as o:
         cols = ["residue_id","reference_resnum","aa","conservation_raw","conservation_score","conservation_norm",
-                "conservation_entropy","rsa_open","rsa_closed","delta_rsa","buried_exposed_open","domain",
+                "conservation_entropy","gap_occupancy","gap_excluded",
+                "rsa_open","rsa_closed","delta_rsa","buried_exposed_open","domain",
                 "maxasa_source","qc_flag","included","exclude_reason"]
         o.write("\t".join(cols) + "\n")
         keys = sorted(set(open_map) | set(closed_map) | set(conservation))
@@ -169,11 +173,30 @@ def main():
             rsa_closed = cl["rsa"] if cl else None
             delta = (rsa_open - rsa_closed) if (rsa_open is not None and rsa_closed is not None) else None
             aa = (op or cl or {}).get("aa", con.get("aa", ""))
-            included = bool(op and rsa_open is not None and (num in conservation or not conservation))
-            exclude_reason = "" if included else ("unmapped/missing or no RSA")
+            try:
+                gap = float(con.get("gap_occupancy", "nan") or "nan")
+            except ValueError:
+                gap = float("nan")
+            gx = gap_excluded(gap, args.gap_threshold)
+            score = con.get("conservation_score", "")
+            reasons = []
+            if not (op and rsa_open is not None):
+                reasons.append("no_RSA")
+            if conservation and num not in conservation:
+                reasons.append("unmapped")
+            elif conservation and score in ("", "nan"):
+                # Do NOT silently drop: invariant sites currently lack a score (open D5 decision)
+                reasons.append("conservation_score_undefined")
+            if gx:
+                reasons.append(f"gap_occupancy>{args.gap_threshold}")
+            elif conservation and gx is None:
+                reasons.append("gap_occupancy_unknown")
+            included = not reasons
+            exclude_reason = ";".join(reasons)
             row = [f"ref{num}", num, aa,
                    con.get("conservation_raw", ""), con.get("conservation_score", ""), con.get("conservation_norm", ""),
                    con.get("conservation_entropy", ""),
+                   ("" if gap != gap else gap), ("" if gx is None else ("yes" if gx else "no")),
                    ("" if rsa_open is None else round(rsa_open, 4)),
                    ("" if rsa_closed is None else round(rsa_closed, 4)),
                    ("" if delta is None else round(delta, 4)),

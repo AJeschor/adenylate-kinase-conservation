@@ -1,0 +1,41 @@
+{
+  "command": "bash scripts/run_sensitivity_inputs.sh  # mafft --auto --thread 1 --reorder IN > OUT",
+  "duration_seconds": "",
+  "environment_id": ".conda/ak-conservation + micromamba 2.10.0; lock manifests/conda-linux-64.explicit.txt (181 pkgs)",
+  "exit_code": 0,
+  "finished_at": "2026-11-29T19:33:14-05:00",
+  "input_files": [
+    {
+      "path": "data/processed/sensitivity/curated_adk_v1_nr70_ref.fasta",
+      "sha256": "6841d709be108c1cc8c2f95ab92b6d0821b66f5aa8881b468b1f2ee5497f34d7"
+    },
+    {
+      "path": "data/processed/curated_adk_v1.fasta",
+      "sha256": "0063476e66d5a46398b3a214e66f3e7630428572814ee646e7e9a712cab7299e"
+    }
+  ],
+  "log_file": "logs/RUN-011.log",
+  "notes": "nr70_ref: 168 x 312, --auto chose L-INS-i; pool389: 389 x 308, --auto chose FFT-NS-i. The primary 278-seq MSA uses FFT-NS-i (re-run in this env reproduces data/processed/adk_nr90_ref_mafft.fasta byte-identically, de02e50b...). CAVEAT: --auto picks the strategy by input size, so the CD-HIT-70% sensitivity also changes alignment algorithm; decide whether to fix the strategy explicitly.",
+  "operator": "AI agent",
+  "output_files": [
+    {
+      "path": "data/processed/sensitivity/adk_nr70_ref_mafft.fasta",
+      "sha256": "bb40bec3be311259c97c659cf1c7376992d26240bb08f7d5dde96d4da422c1b9"
+    },
+    {
+      "path": "data/processed/sensitivity/adk_pool389_mafft.fasta",
+      "sha256": "6757a9c4f659d2a2de4e46fcb32f0e77fd0d832cc4c6b24f53a7b5abf9a493d4"
+    }
+  ],
+  "parameters": "--auto --thread 1 --reorder (D5 locked)",
+  "parent_run_id": "RUN-010",
+  "provenance_operator": "AI agent",
+  "random_seed": "n/a (deterministic)",
+  "run_id": "RUN-011",
+  "schema_version": "1.0",
+  "stage": "F1",
+  "started_at": "2026-11-29T19:33:01-05:00",
+  "step": "sensitivity-MSA-MAFFT-nr70-pool389",
+  "tool": "MAFFT",
+  "tool_version": "v7.526 (2024/Apr/26), conda-forge h4bc722e_0"
+}

@@ -1,0 +1,53 @@
+{
+  "command": "bash scripts/run_sensitivity_inputs.sh  # cd-hit -i POOL -o OUT -c 0.{70,80} -n 5 -d 0; ensure_reference.py OUT POOL OUT_ref P69441",
+  "duration_seconds": "",
+  "environment_id": ".conda/ak-conservation + micromamba 2.10.0; lock manifests/conda-linux-64.explicit.txt (181 pkgs)",
+  "exit_code": 0,
+  "finished_at": "2026-11-29T19:33:01-05:00",
+  "input_files": [
+    {
+      "path": "data/processed/curated_adk_v1.fasta",
+      "sha256": "0063476e66d5a46398b3a214e66f3e7630428572814ee646e7e9a712cab7299e"
+    }
+  ],
+  "log_file": "logs/RUN-010.log",
+  "notes": "CD-HIT-70%: 167 clusters (+P69441 -> 168); CD-HIT-80%: 224 (+P69441 -> 225); match pilot counts. Verification: the same command at -c 0.9 (-n 5 -d 0) reproduces the RUN-004 outputs byte-identically (representatives b794d202..., .clstr 76a81de0...); RUN-004's reconstructed command omitted -d 0. ensure_reference logs print a mislabelled 'CD-HIT-90%' message (cosmetic; fixed afterwards).",
+  "operator": "AI agent",
+  "output_files": [
+    {
+      "path": "data/processed/sensitivity/curated_adk_v1_cdhit70",
+      "sha256": "39eb1654403f9230ee9973c9cf86689108e710ab4a0770b4965e94e27e4c0019"
+    },
+    {
+      "path": "data/processed/sensitivity/curated_adk_v1_cdhit70.clstr",
+      "sha256": "225448dbeee85728ea29de3266983b94f2b5279b4316d24e2ef5fc4c02559138"
+    },
+    {
+      "path": "data/processed/sensitivity/curated_adk_v1_nr70_ref.fasta",
+      "sha256": "6841d709be108c1cc8c2f95ab92b6d0821b66f5aa8881b468b1f2ee5497f34d7"
+    },
+    {
+      "path": "data/processed/sensitivity/curated_adk_v1_cdhit80",
+      "sha256": "02d7baacd65e7cce590d2d4da20fbf3358393c56c46033c1511d24292ae2f3cd"
+    },
+    {
+      "path": "data/processed/sensitivity/curated_adk_v1_cdhit80.clstr",
+      "sha256": "0a964d2cc5f68f26ae2835504882b30da69deeb3b6e03c35ae4c3f909796141d"
+    },
+    {
+      "path": "data/processed/sensitivity/curated_adk_v1_nr80_ref.fasta",
+      "sha256": "4135173f652350cd20655f1779ebdc883bf4eb4872726c22d058faaced36bb76"
+    }
+  ],
+  "parameters": "c=0.70 and 0.80; n=5; d=0; one representative per cluster; reference-forcing P69441",
+  "parent_run_id": "RUN-003",
+  "provenance_operator": "AI agent",
+  "random_seed": "n/a (deterministic)",
+  "run_id": "RUN-010",
+  "schema_version": "1.0",
+  "stage": "F1",
+  "started_at": "2026-11-29T19:33:00-05:00",
+  "step": "sensitivity-redundancy-CD-HIT-70-80",
+  "tool": "CD-HIT 4.8.1 + scripts/ensure_reference.py",
+  "tool_version": "CD-HIT 4.8.1 (bioconda h5ca1c30_13); python 3.11.16"
+}

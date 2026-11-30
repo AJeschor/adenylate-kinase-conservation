@@ -13,7 +13,9 @@ reference as requested.
 >    `scripts/run_goal5.sh` → `scripts/goal5_rsa.py`, but **no run log or
 >    manifest entry exists**. Known defects: the `domain` column is empty;
 >    `qc_flag` is hard-coded `PASS`; rows with undefined conservation are
->    `included=yes`; the DSSP cross-check files were not compared with FreeSASA.
+>    `included=yes`; the DSSP cross-check files were not compared with FreeSASA
+>    (comparison since implemented, see item 10; the gap and score bookkeeping is
+>    fixed in code, see item 9; both take effect on re-run).
 > 2. **The documented IQ-TREE model selection is incorrect.** ModelFinder
 >    (`-m TEST`; `data/processed/goal4_iqtree.iqtree`, seed 354753) selected
 >    **Q.YEAST+I+G4** by BIC, not BLOSUM62+F+I+G4. The site rates in
@@ -38,9 +40,30 @@ reference as requested.
 >    approval pending).
 > 7. Environment record completed: `configs/environment.yml` pinned, with IQ-TREE
 >    added; valid `@EXPLICIT` lock regenerated (`manifests/software-versions.md`).
-> 8. Not yet generated: the CD-HIT-70% / 80% sensitivity datasets and the MUSCLE
->    alignment. No gap/occupancy exclusion threshold has been set yet (Goal 4
->    step 5).
+>    MUSCLE 5.3 added later the same day (181 packages).
+> 8. **Sensitivity inputs produced** by `scripts/run_sensitivity_inputs.sh`
+>    (RUN-010–012; DS-005–008; `data/processed/sensitivity/`):
+>    - CD-HIT-70% (167 → 168 with P69441) and 80% (224 → 225) sets;
+>    - MAFFT alignments of the 70% set and the full 389 pool;
+>    - a MUSCLE 5.3 alignment of the primary 278 set.
+>
+>    The same CD-HIT command at 90% reproduces RUN-004 byte-identically (with
+>    `-d 0`). Caveat: MAFFT `--auto` picks L-INS-i for the 168-sequence set but
+>    FFT-NS-i for the 278- and 389-sequence sets. Conservation has **not** been
+>    scored on any of them, pending item 2.
+> 9. **Gap/occupancy rule pre-registered and implemented:** gap fraction > 0.5
+>    excluded (primary), with 0.3 and 0.2 as sensitivity analyses
+>    (`reports/reviews/gap-occupancy-rule.md`).
+> 10. **FreeSASA vs DSSP cross-check implemented** (`scripts/run_sasa_crosscheck.sh`,
+>     RUN-013; `data/processed/qc/`):
+>     - 4AKE: ρ = 0.995, class agreement 98.1%;
+>     - 1AKE: ρ = 0.997, class agreement 96.7%;
+>     - all class disagreements are borderline.
+>
+>     The legacy DSSP files covered the full asymmetric unit, so they were not
+>     comparable with FreeSASA. **Finding:** in 4AKE, chain B contacts chain A's
+>     NMP cleft and R88, R156, D158 and R167 (21 residues; 14 would change
+>     class), so the isolated-chain choice matters for H2 (open decision g).
 
 ## 0. Alignment to research questions, objectives, and hypotheses
 
@@ -193,7 +216,10 @@ truncated; not yet checked.
 4. **Sensitivity (prespecified):** **CD-HIT-70%** output **and** the **full
    curated pre-CD-HIT pool (389; step 3b)** retained for Goal 7; **CD-HIT-80%**
    pilot recorded. Primary analysis uses **CD-HIT-90%** (~277 representatives
-   in pilot).
+   in pilot). **Generated 2026-11-29** with `cd-hit -c 0.70|0.80 -n 5 -d 0`
+   (`scripts/run_sensitivity_inputs.sh`; RUN-010; DS-005–008): 70% → 167 (+P69441
+   → 168), 80% → 224 (+P69441 → 225). The same command at 0.90 reproduces
+   the primary output byte-identically.
 5. Write cluster representatives/members to the redundancy report and record
    the chosen threshold in the manifest.
 6. **Taxonomic diversity (objective 1).** CD-HIT-90% reduces sequence
@@ -253,9 +279,12 @@ full pre-CD-HIT pool); **human sign-off obtained (approval given)**; record
    1; ~277 cluster representatives in pilot; one per cluster; taxonomically
    diverse; exact count per run) with **MAFFT v7.526, `--auto`, deterministic,
    single-threaded; raw MSA preserved; version + params recorded; sensitivity
-   MAFFT vs MUSCLE** (**D5 conservation metric resolved + params locked**). Retain the **full
+   MAFFT vs MUSCLE** (**produced 2026-11-29:** MUSCLE 5.3 of the primary set,
+   278 × 343, RUN-012; `--auto` selects FFT-NS-i for the primary 278 set) (**D5 conservation metric resolved + params locked**). Retain the **full
    curated pre-CD-HIT pool (389; Goal 2 step 3b)** + **CD-HIT-70%** output for
-   sensitivity (Goal 7). Reference sequence for structure mapping: bacterial
+   sensitivity (Goal 7); **both aligned 2026-11-29** with the locked MAFFT
+   parameters (RUN-011; `--auto` selected L-INS-i for 168 sequences and FFT-NS-i
+   for 389, see open decision h). Reference sequence for structure mapping: bacterial
    Adk P69441 (E. coli K12).
 2. Assess alignment quality: length, gap fraction, column occupancy, pairwise
    identity, problematic regions; **verify CD-HIT-90% count + taxonomic
@@ -278,7 +307,7 @@ full pre-CD-HIT pool); **human sign-off obtained (approval given)**; record
    state); structure numbering verified 1–214; **unmapped/missing excluded +
    QC; mapping confidence; gap/occupancy pre-registered; no modeling**; output
    `data/processed/residue_mapping.tsv`; unmapped reported.
-5. Pre-register gap/occupancy exclusion rule; report excluded positions.
+5. Pre-register gap/occupancy exclusion rule; report excluded positions. **Done 2026-11-29:** exclude when column gap fraction > 0.5 (primary); 0.3 and 0.2 as sensitivity analyses; excluded residues retained and flagged (`reports/reviews/gap-occupancy-rule.md`).
 6. Preserve raw scores; provide normalized (z-score/min-max) scores for
    plotting only with clear labels; **define score directionality once
    ("higher = more conserved")**.
@@ -376,12 +405,19 @@ are computed. Serves objective 2; inputs to H1 (conservation↔RSA on reference
 structure) and contextual interpretation for H2/H3.
 
 1. Download 4AKE and 1AKE mmCIF/PDB; record ID, date, SHA-256, source URL.
-2. Prepare structures per D4: chain/assembly selection, remove ligands for
+2. Prepare structures per D4: chain/assembly selection (**currently isolated
+   chain A; open decision g** — the 4AKE crystal contact with chain B buries
+   NMP-cleft and catalytic residues, RUN-013), remove ligands for
    SASA (report original state), handle alternate locations, exclude missing
    residues/atoms (no modeling).
 3. Compute per-residue SASA with the approved tool (**D6 APPROVED; FreeSASA
    2.2.1 [@Mitternacht2016FreeSASA] verified + mkdssp/DSSP 4.6.1 [@Kabsch1983DSSP; @Touw2015DSSP] cross-check**), fixed probe radius/algorithm.
    (**Goal 5 outputs exist but are provisional/unvalidated and have no run record — see status correction at top.**)
+   **Cross-check implemented 2026-11-29** (`scripts/run_sasa_crosscheck.sh`;
+   RUN-013; `data/processed/qc/`). DSSP runs on the same prepared chain-A
+   files. Results: 4AKE ρ = 0.995, class agreement 98.1%; 1AKE ρ = 0.997, 96.7%;
+   disagreements borderline. Agreement is reported descriptively; no acceptance
+   criterion was pre-registered.
    (DSSP used only as SASA cross-check; secondary structure is **not** used as
    an added metric, per scope.)
 4. Normalize to RSA: `RSA = SASA_residue / MaxASA_residue` using an explicit
@@ -429,7 +465,7 @@ before inspecting results; sensitivity in Goal 7.
 directionality "higher = more conserved" (once). Reference-state RSA [0,1]:
 buried <0.10; partial 0.10–0.25; exposed >0.25. Highly conserved = top quartile
 (sensitivity invariant-only / top-tertile). Gap/occupancy exclusion rule
-(Goal 4 step 5); excluded positions reported; missingness documented. n per
+(Goal 4 step 5: gap fraction > 0.5 excluded; sensitivity 0.3 / 0.2); excluded positions reported; missingness documented. n per
 test reported.
 
 **Steps.**
@@ -534,7 +570,8 @@ QC checks:
 - Sequence QC: length/ambiguity/taxonomy/redundancy distributions.
 - Alignment QC: gap/occupancy, reference-mapping coverage, flagged columns.
 - Structure QC: missing residues/atoms, alternate locations, ligands, chain
-  consistency, RSA range checks.
+  consistency, RSA range checks; **FreeSASA vs DSSP agreement (done 2026-11-29,
+  RUN-013)**; chain/assembly sensitivity of RSA (AU-contact residues listed).
 - Mapping QC: one-to-one mapping where expected; unmapped reported.
 - Annotation QC: annotation coverage per category; evidence-tier breakdown;
   cross-species mapping confidence; unannotated reported; no inferred-from-
@@ -545,9 +582,10 @@ QC checks:
 Pre-registered sensitivity analyses:
 - Redundancy threshold (**CD-HIT-90% primary** vs **CD-HIT-70%** vs **full
   curated pre-CD-HIT pool (389; Goal 2 step 3b)**; CD-HIT-80% pilot recorded).
+  *Inputs and alignments produced (RUN-010–011); not yet scored.*
 - Conservation metric sensitivity (**D5-resolved phylogeny-aware primary** vs
   **Shannon-entropy baseline**; Shannon-only sensitivity).
-- Alignment tool (MAFFT vs MUSCLE/equivalent).
+- Alignment tool (MAFFT vs MUSCLE 5.3). *MUSCLE alignment produced (RUN-012); not yet scored.*
 - Reference structure / RSA state (4AKE open vs 1AKE closed RSA; ΔRSA
   contextual; alternate pair if approved); MaxASA scale.
 - **Buried/exposed threshold** sensitivity (e.g., <0.10/>0.25 vs other
@@ -558,7 +596,8 @@ Pre-registered sensitivity analyses:
   exclusion if defensibly annotated).
 - Annotation inclusion/exclusion; hinge/transition definition; evidence-tier
   restriction; exclusion of inferred annotations.
-- Gap-occupancy threshold.
+- Gap-occupancy threshold: > 0.3 and > 0.2 vs primary > 0.5 (`reports/reviews/gap-occupancy-rule.md`).
+- Chain/assembly for RSA (isolated chain A vs deposited AU), if open decision (g) adds it.
 
 ## Goal 8 — Provenance, reproducibility, independent review, sign-off (Stage F3–F4)
 
@@ -609,9 +648,14 @@ closure + **final D9 sign-off before Gate F** (first independent review recorded
   (b) IQ-TREE substitution model (ModelFinder best Q.YEAST+I+G4 vs the
   BLOSUM62 variants used or scripted), tree and seed;
   (c) scoring of invariant (rate 0) sites;
-  (d) numeric gap/occupancy exclusion threshold;
+  (d) ~~numeric gap/occupancy exclusion threshold~~ — **resolved 2026-11-29**: > 0.5 primary; 0.3 and 0.2 sensitivity (`reports/reviews/gap-occupancy-rule.md`);
   (e) UniProt retrieval completeness (single request, `size=500`);
-  (f) whether an AI reviewer satisfies D9 independence.
+  (f) whether an AI reviewer satisfies D9 independence;
+  (g) RSA on isolated chain A vs the deposited assembly. 4AKE chain B buries
+  NMP-cleft and catalytic residues of chain A (RUN-013), and the 4AKE header
+  states an author-determined dimer;
+  (h) whether to fix the MAFFT strategy explicitly rather than use `--auto`,
+  which changes with input size (RUN-011).
 
 Completed decisions (2026-11-29): A1 plan approval, A2 conda/micromamba
 reproducibility standard, A3 local-only-primary web policy, A4 Python primary

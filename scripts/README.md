@@ -45,14 +45,23 @@ env existed). No extra metric; no docking; no predictive modelling; no fabricate
 
 Rate4Site: investigated and abandoned; see `reports/reviews/rate4site-decision-record.md`.
 
+Gap rule (pre-registered 2026-11-29): `goal4_iqtree_conservation.py` defines `GAP_EXCLUSION_THRESHOLD = 0.5` (sensitivity analyses at 0.3 and 0.2) and writes `gap_occupancy`/`gap_excluded`. `goal5_rsa.py` applies the same rule in `included`/`exclude_reason`, and flags rows without a conservation score instead of including them. See `reports/reviews/gap-occupancy-rule.md`.
+
 ## Goal 5 (Stage D) — outputs provisional; no run record
 | Script | Purpose |
 |---|---|
 | `run_goal5.sh` | FreeSASA RSA (4AKE reference + 1AKE, ΔRSA) → mkdssp files for cross-check; stop before Goal 6. |
+| `run_sasa_crosscheck.sh` | FreeSASA vs DSSP QC (RUN-013). mkdssp runs on the same prepared chain-A files (like-for-like) plus the full asymmetric unit (context). Called at the end of `run_goal5.sh`. |
+| `qc_sasa_crosscheck.py` | Per-residue comparison + summary (ρ, class agreement, κ, flagged residues, AU-contact residues) → `data/processed/qc/`. QC only; not an analysis variable. |
 | `goal5_rsa.py` | Chain A, HETATM removed, altloc blank/A; FreeSASA default parameters; Tien 2013 theoretical MaxASA; writes `rsa_per_state.tsv` + `conservation_rsa_combined.tsv`. **Known defects:** `domain` empty, `qc_flag` hard-coded `PASS`, rows with undefined conservation marked `included=yes`. |
 
+## Goal 7 (Stage F1) — sensitivity inputs
+| Script | Purpose |
+|---|---|
+| `run_sensitivity_inputs.sh` | CD-HIT-70%/80% + reference forcing; MAFFT (locked parameters) on the nr70 set and the 389 pool; MUSCLE 5.3 on the primary 278 set → `data/processed/sensitivity/` (RUN-010–012). **No conservation scoring and no statistics.** |
+
 ## External tools (cited; see methods + references.bib)
-CD-HIT 4.8.1 `[@Fu2012CDHIT;@Li2006CDHIT]`; MAFFT 7.526 `[@Katoh2013MAFFT]`; **IQ-TREE 3.1.4 `[@Wong2026IQTREE3]` (+ ModelFinder, Kalyaanamoorthy et al. 2017 — not yet in references.bib)**; FreeSASA 2.2.1 `[@Mitternacht2016FreeSASA]`; mkdssp/DSSP 4.6.1 `[@Kabsch1983DSSP;@Touw2015DSSP]`; MUSCLE `[@Edgar2004MUSCLE]` (planned; not installed); Rate4Site not used `[@Pupko2002Rate4Site]`.
+CD-HIT 4.8.1 `[@Fu2012CDHIT;@Li2006CDHIT]`; MAFFT 7.526 `[@Katoh2013MAFFT]`; **IQ-TREE 3.1.4 `[@Wong2026IQTREE3]` (+ ModelFinder, Kalyaanamoorthy et al. 2017 — not yet in references.bib)**; FreeSASA 2.2.1 `[@Mitternacht2016FreeSASA]`; mkdssp/DSSP 4.6.1 `[@Kabsch1983DSSP;@Touw2015DSSP]`; MUSCLE 5.3 `[@Edgar2022MUSCLE5]` (installed 2026-11-29; sensitivity); Rate4Site not used `[@Pupko2002Rate4Site]`.
 
 ## Provenance
 Runs RUN-001–009 recorded in `manifests/runs.tsv` + `logs/RUN-*.log` (**gaps:** the Goal 5 run and the interactive `/tmp` IQ-TREE runs have no records; RUN-009 output checksums are stale) (command, version, params, seeds, in/out SHA-256, dates, exit, env). Datasets `manifests/datasets.tsv`; structures `manifests/structures.tsv`. Goal 4 outputs saved `data/processed/` + `data/reference/`.

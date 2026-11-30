@@ -112,6 +112,7 @@ List of packages in environment: "/home/alx/Projects/adenylate-kinase-conservati
   matplotlib-base            3.11.2        py311hfea5af0_1       conda-forge
   mpfr                       4.2.2         ha2cb11d_1            conda-forge
   munkres                    1.1.4         pyhd8ed1ab_1          conda-forge
+  muscle                     5.3           h9948957_3            bioconda   
   narwhals                   2.29.0        pyh5ded981_0          conda-forge
   ncurses                    6.6           hdb14827_1            conda-forge
   numpy                      2.4.6         py311h2e04523_0       conda-forge

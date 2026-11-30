@@ -22,7 +22,7 @@ Do **not** copy spec→resolved; values below were version-checked.
 - **Rate4Site:** 3.2 source investigated (patched build + CLI smoke tests), then deleted; **not used**. See `reports/reviews/rate4site-decision-record.md` (historical `[@Pupko2002Rate4Site]`).
 - **Tools actually used for the existing MSA/Shannon outputs (RUN-008):** standalone `tools/mafft-7.526` + `.venv` (Python 3.15.2; numpy 2.5.5, scipy 1.18.1). These ran before the conda env existed.
 - **ConSurf:** literature comparator; not used as primary `[@Ashkenazy2010; @Ashkenazy2016]`.
-- **MUSCLE:** planned sensitivity alignment `[@Edgar2004MUSCLE]` — **not installed** (not in the environment or lock).
+- **MUSCLE 5.3** (`muscle`; bioconda `h9948957_3`; installed 2026-11-29 with `--freeze-installed`, no other package changed; MAFFT-vs-MUSCLE sensitivity, RUN-012). Cite `[@Edgar2022MUSCLE5]`, not the v3 paper `[@Edgar2004MUSCLE]`. Environment now has 181 packages; lock, spec and SHA256SUMS regenerated, and both lock and pinned spec pass a dry-run create.
 ## Python packages (in `.conda/ak-conservation`, verified)
 - **Python 3.11.16**; NumPy `[@Harris2020NumPy]`; SciPy `[@Virtanen2020SciPy]`; pandas `[@McKinney2010pandas]`; Matplotlib `[@Hunter2007Matplotlib]`; seaborn `[@Waskom2021Seaborn]`; scikit-learn `[@Pedregosa2011ScikitLearn]`; statsmodels `[@Seabold2010Statsmodels]`; Biopython `[@Cock2009Biopython]`; PyYAML; pytest.
 - Exact resolved versions: `manifests/conda-linux-64-packages.txt` + `conda-linux-64.explicit.txt` + `software-versions.txt`.

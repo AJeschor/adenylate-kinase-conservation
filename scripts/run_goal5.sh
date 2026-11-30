@@ -20,11 +20,10 @@ $PY scripts/goal5_rsa.py \
   --out-combined data/processed/conservation_rsa_combined.tsv \
   --work "$WORK"
 
-echo "== mkdssp/DSSP cross-check (mmCIF; cross-check only; NOT added metric) =="
-if command -v mkdssp >/dev/null; then
-  mkdssp "$OPENCIF" "$WORK/4AKE.dssp" 2>/dev/null || mkdssp "$OPEN" "$WORK/4AKE.dssp" 2>/dev/null || true
-  mkdssp "$CLOSEDCIF" "$WORK/1AKE.dssp" 2>/dev/null || mkdssp "$CLOSED" "$WORK/1AKE.dssp" 2>/dev/null || true
-  echo "mkdssp outputs in $WORK (cross-check; verify; no modeling)."
-fi
+echo "== FreeSASA vs mkdssp/DSSP cross-check (QC only; NOT an added metric) =="
+# Replaces the earlier block, which ran mkdssp on the full asymmetric unit (chains A+B)
+# with errors suppressed and no comparison, so it was not like-for-like with FreeSASA.
+# Legacy outputs goal5_work/{4AKE,1AKE}.dssp are kept as-is.
+bash scripts/run_sasa_crosscheck.sh
 
 echo "== Goal 5 complete. STOP before Goal 6 (no statistics). =="
