@@ -191,7 +191,7 @@ def analyse(tab, label, rsa_mode="three", hc="quartile", full=True, func_key="fu
         t["rsa_class"] = c; t["highly_conserved"] = bool(h); t["conserved_exposed"] = bool(h) and c == "exposed"
     res = OrderedDict(label=label, n_included=len(tab), hc_threshold=float(thr), n_highly_conserved=int(hcflag.sum()),
                       n_conserved_exposed=sum(t["conserved_exposed"] for t in tab),
-                      ties_fraction=1 - len(set(cons.tolist())) / len(cons))
+                      ties_fraction=sum(v for v in Counter(cons.tolist()).values() if v > 1) / len(cons))
     # H1
     res["H1_spearman"] = OrderedDict()
     for dom in (["all", "CORE", "NMP", "LID"] if full else ["all"]):

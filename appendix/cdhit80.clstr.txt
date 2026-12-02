@@ -1,0 +1,801 @@
+>Cluster 0
+0	245aa, >B0B9N6|KAD_CHLT2|Chlamydia... *
+1	245aa, >O84130|KAD_CHLTR|Chlamydia... at 99.59%
+>Cluster 1
+0	231aa, >A9NBU5|KAD_COXBR|Coxiella... *
+>Cluster 2
+0	229aa, >Q1MRK3|KAD_LAWIP|Lawsonia... *
+>Cluster 3
+0	226aa, >Q6AMG3|KAD_DESPS|Desulfotalea... *
+>Cluster 4
+0	226aa, >Q7VRB6|KAD_BLOFL|Blochmanniella... *
+>Cluster 5
+0	225aa, >B8FMP4|KAD_DESAL|Desulfatibacillum... *
+>Cluster 6
+0	224aa, >A5FZU4|KAD_ACICJ|Acidiphilium... *
+>Cluster 7
+0	224aa, >A8ZTL5|KAD_DESOH|Desulfosudis... *
+>Cluster 8
+0	224aa, >C0QB12|KAD_DESAH|Desulforapulum... *
+>Cluster 9
+0	223aa, >B8DPG3|KAD_NITV9|Nitratidesulfovibrio... *
+1	223aa, >B8J2T3|KAD_DESDA|Desulfovibrio... at 83.41%
+2	223aa, >C4XPE9|KAD_SOLM1|Solidesulfovibrio... at 80.72%
+3	223aa, >Q72AR0|KAD_NITV2|Nitratidesulfovibrio... at 91.48%
+>Cluster 10
+0	223aa, >C6BV58|KAD_MARSD|Maridesulfovibrio... *
+>Cluster 11
+0	223aa, >Q5NQ43|KAD_ZYMMO|Zymomonas... *
+>Cluster 12
+0	217aa, >A1K5I5|KAD_AZOOL|Azoarcus... at 82.03%
+1	222aa, >B2UB85|KAD_RALPJ|Ralstonia... *
+2	221aa, >B3R0X7|KAD_CUPTR|Cupriavidus... at 92.31%
+3	221aa, >Q0KE20|KAD_CUPNH|Cupriavidus... at 90.50%
+4	221aa, >Q1LR08|KAD_CUPMC|Cupriavidus... at 88.24%
+5	221aa, >Q475G1|KAD_CUPPJ|Cupriavidus... at 90.50%
+6	222aa, >Q8XWE1|KAD_RALN1|Ralstonia... at 91.44%
+>Cluster 13
+0	221aa, >A4SVI8|KAD_POLAQ|Polynucleobacter... *
+1	221aa, >B1XTC5|KAD_POLNS|Polynucleobacter... at 94.57%
+>Cluster 14
+0	220aa, >A0K9X1|KAD_BURCH|Burkholderia... at 85.91%
+1	220aa, >A4JH80|KAD_BURVG|Burkholderia... at 84.09%
+2	220aa, >A9AGK1|KAD_BURM1|Burkholderia... at 84.55%
+3	220aa, >B1YVE0|KAD_BURA4|Burkholderia... at 84.55%
+4	221aa, >B2JDV1|KAD_PARP8|Paraburkholderia... *
+5	221aa, >B2T6M4|KAD_PARPJ|Paraburkholderia... at 90.50%
+6	220aa, >Q0BCH1|KAD_BURCM|Burkholderia... at 85.00%
+7	221aa, >Q13UR8|KAD_PARXL|Paraburkholderia... at 90.05%
+8	220aa, >Q2T0K4|KAD_BURTA|Burkholderia... at 85.45%
+9	220aa, >Q39DJ3|KAD_BURL3|Burkholderia... at 85.45%
+10	220aa, >Q63WL6|KAD_BURPS|Burkholderia... at 84.55%
+>Cluster 15
+0	217aa, >B0KCM0|KAD_THEP3|Thermoanaerobacter... at 84.79%
+1	221aa, >Q8R7X4|KAD_CALS4|Caldanaerobacter... *
+>Cluster 16
+0	220aa, >A1ALW2|KAD_PELPD|Pelobacter... *
+>Cluster 17
+0	220aa, >A5IMA4|KAD_THEP1|Thermotoga... *
+1	220aa, >Q8GGL2|KAD_THENE|Thermotoga... at 92.73%
+2	220aa, >Q9X1I8|KAD_THEMA|Thermotoga... at 98.64%
+>Cluster 18
+0	220aa, >Q3B4C0|KAD_CHLL3|Chlorobium... *
+>Cluster 19
+0	220aa, >Q7NKT5|KAD_GLOVI|Gloeobacter... *
+>Cluster 20
+0	219aa, >B1W3Y6|KAD_STRGG|Streptomyces... at 83.11%
+1	217aa, >P43414|KAD_STRCO|Streptomyces... at 84.79%
+2	200aa, >P49974|KAD_STRLI|Streptomyces... at 83.50%
+3	220aa, >Q82DM5|KAD_STRAW|Streptomyces... *
+>Cluster 21
+0	219aa, >A1WXY6|KAD_HALHL|Halorhodospira... *
+>Cluster 22
+0	219aa, >A5CXT4|KAD_VESOH|Vesicomyosocius... *
+>Cluster 23
+0	219aa, >A9H3J9|KAD_GLUDA|Gluconacetobacter... *
+>Cluster 24
+0	219aa, >B3ED51|KAD_CHLL2|Chlorobium... *
+>Cluster 25
+0	219aa, >Q0A982|KAD_ALKEH|Alkalilimnicola... *
+>Cluster 26
+0	219aa, >Q1GPC0|KAD_SPHAL|Sphingopyxis... *
+>Cluster 27
+0	217aa, >B0V9Q9|KAD_ACIBY|Acinetobacter... at 91.71%
+1	219aa, >Q6FD71|KAD_ACIAD|Acinetobacter... *
+>Cluster 28
+0	219aa, >Q88XW5|KAD_LACPL|Lactiplantibacillus... *
+>Cluster 29
+0	218aa, >A1BGN6|KAD_CHLPD|Chlorobium... *
+>Cluster 30
+0	218aa, >A1TQ96|KAD_PARC0|Paracidovorax... *
+1	218aa, >A1VNK2|KAD_POLNA|Polaromonas... at 86.70%
+2	218aa, >A1W895|KAD_ACISJ|Acidovorax... at 90.83%
+3	218aa, >A1WSH6|KAD_VEREI|Verminephrobacter... at 83.94%
+4	217aa, >A2SIQ4|KAD_METPP|Methylibium... at 81.57%
+5	218aa, >A9BWI1|KAD_DELAS|Delftia... at 88.99%
+6	217aa, >B1Y6I7|KAD_LEPCP|Leptothrix... at 82.03%
+7	218aa, >C5CKV9|KAD_VARPS|Variovorax... at 88.99%
+8	218aa, >Q129C6|KAD_POLSJ|Polaromonas... at 87.61%
+9	218aa, >Q21TN6|KAD_ALBFT|Albidiferax... at 88.99%
+>Cluster 31
+0	218aa, >A4G7X8|KAD_HERAR|Herminiimonas... *
+1	218aa, >A6T169|KAD_JANMA|Janthinobacterium... at 94.04%
+>Cluster 32
+0	218aa, >A4SEQ7|KAD_CHLPM|Chlorobium... *
+>Cluster 33
+0	218aa, >A5IBQ3|KAD_LEGPC|Legionella... *
+1	218aa, >Q5WWT7|KAD_LEGPL|Legionella... at 99.54%
+2	218aa, >Q5X5F4|KAD_LEGPA|Legionella... at 99.54%
+>Cluster 34
+0	218aa, >A6VUQ6|KAD_MARMS|Marinomonas... *
+>Cluster 35
+0	218aa, >A7HM31|KAD_FERNB|Fervidobacterium... *
+>Cluster 36
+0	218aa, >A7NBG3|KAD_FRATF|Francisella... *
+1	216aa, >B0TXR2|KAD_FRAP2|Francisella... at 87.96%
+2	218aa, >Q0BMG1|KAD_FRATO|Francisella... at 99.08%
+3	218aa, >Q14H66|KAD_FRAT1|Francisella... at 98.62%
+>Cluster 37
+0	218aa, >A8YXM6|KAD_LACH4|Lactobacillus... *
+1	217aa, >Q046A5|KAD_LACGA|Lactobacillus... at 84.79%
+2	217aa, >Q04BZ4|KAD_LACDB|Lactobacillus... at 84.33%
+3	217aa, >Q1GBJ7|KAD_LACDA|Lactobacillus... at 84.79%
+4	218aa, >Q5FM70|KAD_LACAC|Lactobacillus... at 97.71%
+5	217aa, >Q74L69|KAD_LACJO|Lactobacillus... at 84.33%
+>Cluster 38
+0	218aa, >A9IQ39|KAD_BORPD|Bordetella... *
+1	218aa, >P0DKX8|KAD_BORPE|Bordetella... at 86.70%
+2	218aa, >Q7W7G0|KAD_BORPA|Bordetella... at 86.70%
+3	218aa, >Q7WKU8|KAD_BORBR|Bordetella... at 87.16%
+>Cluster 39
+0	218aa, >B3EJF7|KAD_CHLPB|Chlorobium... *
+>Cluster 40
+0	218aa, >B3QNN0|KAD_CHLP8|Chlorobaculum... *
+1	218aa, >Q8KD69|KAD_CHLTE|Chlorobaculum... at 80.28%
+>Cluster 41
+0	218aa, >B3QS41|KAD_CHLT3|Chloroherpeton... *
+>Cluster 42
+0	218aa, >B3WAJ7|KAD_LACCB|Lacticaseibacillus... *
+>Cluster 43
+0	218aa, >B4S810|KAD_PROA2|Prosthecochloris... *
+>Cluster 44
+0	218aa, >B4SA64|KAD_PELPB|Pelodictyon... *
+>Cluster 45
+0	218aa, >C1D6J0|KAD_LARHH|Laribacter... *
+>Cluster 46
+0	218aa, >P10772|KAD_PARDE|Paracoccus... *
+>Cluster 47
+0	212aa, >A2RC35|KAD_STRPG|Streptococcus... at 80.19%
+1	212aa, >P0DB93|KAD_STRPQ|Streptococcus... at 80.66%
+2	212aa, >P65203|KAD_STRA3|Streptococcus... at 80.19%
+3	212aa, >P69882|KAD_STRP1|Streptococcus... at 80.19%
+4	218aa, >Q03IH2|KAD_STRTD|Streptococcus... *
+5	212aa, >Q1JE38|KAD_STRPB|Streptococcus... at 80.19%
+6	218aa, >Q5LXT2|KAD_STRT1|Streptococcus... at 99.54%
+>Cluster 48
+0	218aa, >Q0VRB0|KAD_ALCBS|Alcanivorax... *
+>Cluster 49
+0	218aa, >Q1GZB7|KAD_METFK|Methylobacillus... *
+>Cluster 50
+0	218aa, >Q1QZ94|KAD_CHRI1|Chromohalobacter... *
+>Cluster 51
+0	218aa, >Q21II4|KAD_SACD2|Saccharophagus... *
+>Cluster 52
+0	218aa, >Q2KZE4|KAD_BORA1|Bordetella... *
+>Cluster 53
+0	218aa, >Q2SL21|KAD_HAHCH|Hahella... *
+>Cluster 54
+0	218aa, >Q38UT2|KAD_LATSS|Latilactobacillus... *
+>Cluster 55
+0	218aa, >Q3ASD2|KAD_CHLCH|Chlorobium... *
+>Cluster 56
+0	214aa, >A3N1U8|KAD_ACTP2|Actinobacillus... at 90.19%
+1	214aa, >A5UAD6|KAD_HAEIE|Haemophilus... at 94.39%
+2	214aa, >A6VQC3|KAD_ACTSZ|Actinobacillus... at 85.51%
+3	214aa, >B3H271|KAD_ACTP7|Actinobacillus... at 90.65%
+4	214aa, >P24323|KAD_HAEIN|Haemophilus... at 94.39%
+5	214aa, >P57837|KAD_PASMU|Pasteurella... at 86.45%
+6	214aa, >Q0I2Y5|KAD_HISS1|Histophilus... at 81.78%
+7	218aa, >Q65UF7|KAD_MANSM|Mannheimia... *
+8	215aa, >Q7VMY0|KAD_HAEDU|Haemophilus... at 83.26%
+>Cluster 57
+0	218aa, >Q7NSS7|KAD_CHRVO|Chromobacterium... *
+>Cluster 58
+0	216aa, >A6LPT2|KAD_CLOB8|Clostridium... at 83.33%
+1	215aa, >B2TIJ6|KAD_CLOBB|Clostridium... at 80.00%
+2	215aa, >B2UYD1|KAD_CLOBA|Clostridium... at 80.47%
+3	216aa, >Q0SQG5|KAD_CLOPS|Clostridium... at 99.54%
+4	218aa, >Q8XHU4|KAD_CLOPE|Clostridium... *
+>Cluster 59
+0	217aa, >A0LRP1|KAD_ACIC1|Acidothermus... *
+>Cluster 60
+0	217aa, >A1U2U2|KAD_MARN8|Marinobacter... *
+>Cluster 61
+0	217aa, >A3DJJ3|KAD_ACET2|Acetivibrio... *
+>Cluster 62
+0	217aa, >A4IJK9|KAD_GEOTN|Geobacillus... *
+1	216aa, >C5D3T8|KAD_GEOSW|Geobacillus... at 86.57%
+2	217aa, >P27142|KAD_GEOSE|Geobacillus... at 93.09%
+3	217aa, >Q5L3R8|KAD_GEOKA|Geobacillus... at 91.71%
+>Cluster 63
+0	217aa, >A4XBM5|KAD_SALTO|Salinispora... *
+1	217aa, >A8M508|KAD_SALAI|Salinispora... at 98.62%
+>Cluster 64
+0	217aa, >A5GAW3|KAD_GEOUR|Geotalea... *
+>Cluster 65
+0	217aa, >A5N4R8|KAD_CLOK5|Clostridium... *
+>Cluster 66
+0	217aa, >A7Z0Q9|KAD_BACVZ|Bacillus... *
+1	217aa, >A8F9A6|KAD_BACP2|Bacillus... at 82.49%
+2	217aa, >P16304|KAD_BACSU|Bacillus... at 95.39%
+3	217aa, >P35140|KAD_BACLD|Bacillus... at 82.49%
+>Cluster 67
+0	217aa, >A8F4T2|KAD_PSELT|Pseudothermotoga... *
+>Cluster 68
+0	217aa, >A9KJH3|KAD_LACP7|Lachnoclostridium... *
+>Cluster 69
+0	217aa, >A9NEF4|KAD_ACHLI|Acholeplasma... *
+>Cluster 70
+0	217aa, >B0TC77|KAD_HELMI|Heliobacterium... *
+>Cluster 71
+0	217aa, >B1HMV9|KAD_LYSSC|Lysinibacillus... *
+>Cluster 72
+0	217aa, >B1VAC7|KAD_PHYAS|Phytoplasma... *
+>Cluster 73
+0	217aa, >B2G8V7|KAD_LIMRJ|Limosilactobacillus... *
+1	216aa, >B2GDU8|KAD_LIMF3|Limosilactobacillus... at 83.33%
+>Cluster 74
+0	217aa, >B3PIE4|KAD_CELJU|Cellvibrio... *
+>Cluster 75
+0	217aa, >C5BRP4|KAD_TERTT|Teredinibacter... *
+>Cluster 76
+0	217aa, >P38372|KAD_HALH5|Halalkalibacterium... *
+>Cluster 77
+0	217aa, >P84139|KAD_SPOGL|Sporosarcina... *
+>Cluster 78
+0	217aa, >Q250L1|KAD_DESHY|Desulfitobacterium... *
+>Cluster 79
+0	217aa, >Q2NIX5|KAD_AYWBP|Aster... *
+1	217aa, >Q6YR01|KAD_ONYPE|Onion... at 94.01%
+>Cluster 80
+0	217aa, >Q2RFR8|KAD_MOOTA|Moorella... *
+>Cluster 81
+0	217aa, >Q2W2L1|KAD_PARM1|Paramagnetospirillum... *
+>Cluster 82
+0	217aa, >Q3J7A3|KAD_NITOC|Nitrosococcus... *
+>Cluster 83
+0	217aa, >Q3SIR8|KAD_THIDA|Thiobacillus... *
+>Cluster 84
+0	217aa, >Q47B46|KAD_DECAR|Dechloromonas... *
+>Cluster 85
+0	217aa, >Q493A3|KAD_BLOPB|Blochmanniella... *
+>Cluster 86
+0	217aa, >Q5P106|KAD_AROAE|Aromatoleum... *
+>Cluster 87
+0	217aa, >Q5WLP1|KAD_SHOC1|Shouchella... *
+>Cluster 88
+0	217aa, >Q6KI35|KAD_MYCM1|Mycoplasma... *
+>Cluster 89
+0	217aa, >Q749A8|KAD_GEOSL|Geobacter... *
+>Cluster 90
+0	216aa, >A0PXW7|KAD_CLONN|Clostridium... *
+>Cluster 91
+0	216aa, >A1AVD5|KAD_RUTMC|Ruthia... *
+>Cluster 92
+0	216aa, >A5FRW5|KAD_DEHMB|Dehalococcoides... *
+1	216aa, >Q3Z960|KAD_DEHM1|Dehalococcoides... at 95.37%
+2	216aa, >Q3ZZQ3|KAD_DEHMC|Dehalococcoides... at 98.61%
+>Cluster 93
+0	216aa, >A7GJ53|KAD_CLOBL|Clostridium... *
+1	216aa, >B1IGD3|KAD_CLOBK|Clostridium... at 99.54%
+2	216aa, >B1KSK4|KAD_CLOBM|Clostridium... at 98.61%
+3	216aa, >C1FMT0|KAD_CLOBJ|Clostridium... at 99.54%
+4	216aa, >C3KVN0|KAD_CLOB6|Clostridium... at 99.07%
+>Cluster 94
+0	216aa, >A7GK41|KAD_BACCN|Bacillus... *
+1	216aa, >A9VP98|KAD_BACMK|Bacillus... at 98.61%
+2	216aa, >B7HJ69|KAD_BACC4|Bacillus... at 97.69%
+3	216aa, >B7HQW5|KAD_BACC7|Bacillus... at 98.15%
+4	216aa, >B7IT40|KAD_BACC2|Bacillus... at 97.22%
+5	216aa, >Q63H69|KAD_BACCZ|Bacillus... at 97.69%
+>Cluster 95
+0	216aa, >A8MLG1|KAD_ALKOO|Alkaliphilus... *
+>Cluster 96
+0	215aa, >A4XXP5|KAD_ECTM1|Ectopseudomonas... at 82.79%
+1	215aa, >A6V1A1|KAD_PSEP7|Pseudomonas... at 81.40%
+2	216aa, >B0KS64|KAD_PSEPG|Pseudomonas... *
+3	215aa, >C3KEC6|KAD_PSEFS|Pseudomonas... at 85.12%
+4	216aa, >P0A137|KAD_PSEPU|Pseudomonas... at 98.15%
+5	216aa, >Q1IDV1|KAD_PSEE4|Pseudomonas... at 97.22%
+6	216aa, >Q3KHE3|KAD_PSEPF|Pseudomonas... at 82.41%
+7	215aa, >Q4KHK4|KAD_PSEF5|Pseudomonas... at 81.86%
+8	215aa, >Q9HXV4|KAD_PSEAE|Pseudomonas... at 80.93%
+>Cluster 97
+0	216aa, >B3PWU2|KAD_RHIE6|Rhizobium... *
+1	216aa, >B9JDU9|KAD_RHIR8|Rhizobium... at 81.94%
+2	216aa, >Q2K9J5|KAD_RHIEC|Rhizobium... at 96.76%
+>Cluster 98
+0	216aa, >B9JVQ8|KAD_GILA4|Gillisella... *
+>Cluster 99
+0	216aa, >C4K7W8|KAD_HAMD5|Hamiltonella... *
+>Cluster 100
+0	215aa, >B1YGX1|KAD_EXIA2|Exiguobacterium... at 80.93%
+1	216aa, >C4KZM5|KAD_EXISA|Exiguobacterium... *
+>Cluster 101
+0	216aa, >Q057D8|KAD_BUCCC|Buchnera... *
+>Cluster 102
+0	216aa, >Q18CH9|KAD_CLOD6|Clostridioides... *
+>Cluster 103
+0	216aa, >Q2G8V9|KAD_NOVAD|Novosphingobium... *
+>Cluster 104
+0	216aa, >Q3A6M6|KAD_SYNC1|Syntrophotalea... *
+>Cluster 105
+0	216aa, >Q5GSW4|KAD_WOLTR|Wolbachia... *
+>Cluster 106
+0	216aa, >Q67JW4|KAD_SYMTH|Symbiobacterium... *
+>Cluster 107
+0	216aa, >Q839E3|KAD_ENTFA|Enterococcus... *
+>Cluster 108
+0	216aa, >Q890Q5|KAD_CLOTE|Clostridium... *
+>Cluster 109
+0	215aa, >A0ALU7|KAD_LISW6|Listeria... *
+1	215aa, >B8DB29|KAD_LISMH|Listeria... at 94.88%
+2	215aa, >Q71WG7|KAD_LISMF|Listeria... at 96.74%
+3	215aa, >Q8Y449|KAD_LISMO|Listeria... at 94.42%
+4	215aa, >Q927M8|KAD_LISIN|Listeria... at 99.07%
+>Cluster 110
+0	215aa, >A4XLR0|KAD_CALS8|Caldicellulosiruptor... *
+1	215aa, >B9MKG1|KAD_CALBD|Caldicellulosiruptor... at 89.77%
+>Cluster 111
+0	215aa, >A5V5Y1|KAD_RHIWR|Rhizorhabdus... *
+>Cluster 112
+0	215aa, >A9BFZ7|KAD_PETMO|Petrotoga... *
+>Cluster 113
+0	215aa, >A9FGE0|KAD_SORC5|Sorangium... *
+>Cluster 114
+0	215aa, >B0RZT0|KAD_FINM2|Finegoldia... *
+>Cluster 115
+0	210aa, >A1QZK3|KAD_BORT9|Borrelia... at 80.95%
+1	213aa, >B5RLX5|KAD_BORDL|Borrelia... at 99.06%
+2	215aa, >B5RRM3|KAD_BORRA|Borrelia... *
+>Cluster 116
+0	215aa, >B5YHP1|KAD_THEYD|Thermodesulfovibrio... *
+>Cluster 117
+0	214aa, >A7MT47|KAD_VIBC1|Vibrio... at 85.98%
+1	214aa, >B5FBZ5|KAD_ALIFM|Aliivibrio... at 93.46%
+2	215aa, >B6EHK0|KAD_ALISL|Aliivibrio... *
+3	214aa, >B7VII5|KAD_VIBA3|Vibrio... at 84.11%
+4	214aa, >C3LTN4|KAD_VIBCM|Vibrio... at 84.58%
+5	214aa, >Q6LTE1|KAD_PHOPR|Photobacterium... at 87.85%
+6	214aa, >Q7MMR5|KAD_VIBVY|Vibrio... at 84.58%
+7	214aa, >Q87RH4|KAD_VIBPA|Vibrio... at 85.98%
+8	214aa, >Q8DFM1|KAD_VIBVU|Vibrio... at 85.05%
+>Cluster 118
+0	215aa, >B6IRS7|KAD_RHOCS|Rhodospirillum... *
+>Cluster 119
+0	215aa, >C1DSX5|KAD_AZOVD|Azotobacter... *
+>Cluster 120
+0	215aa, >C5CGI1|KAD_KOSOT|Kosmotoga... *
+>Cluster 121
+0	215aa, >P0A0U7|KAD_NEIMB|Neisseria... *
+1	215aa, >P0DH56|KAD_NEIME|Neisseria... at 99.53%
+2	215aa, >P49979|KAD_NEIGO|Neisseria... at 98.60%
+3	215aa, >P49981|KAD_NEIMU|Neisseria... at 97.67%
+4	174aa, >Q59591|KAD_NEIAN|Neisseria... at 96.55%
+5	174aa, >Q59594|KAD_NEICI|Neisseria... at 99.43%
+6	174aa, >Q59596|KAD_NEIFL|Neisseria... at 99.43%
+7	174aa, >Q59615|KAD_NEILA|Neisseria... at 100.00%
+8	174aa, >Q59627|KAD_NEIPO|Neisseria... at 99.43%
+>Cluster 122
+0	215aa, >P27143|KAD_LACLC|Lactococcus... *
+1	215aa, >P58117|KAD_LACLA|Lactococcus... at 98.60%
+>Cluster 123
+0	215aa, >P57556|KAD_BUCAI|Buchnera... *
+>Cluster 124
+0	215aa, >P59429|KAD_BUCBP|Buchnera... *
+>Cluster 125
+0	215aa, >Q0AUK1|KAD_SYNWW|Syntrophomonas... *
+>Cluster 126
+0	215aa, >Q31DX5|KAD_HYDCU|Hydrogenovibrio... *
+>Cluster 127
+0	215aa, >Q48F36|KAD_PSE14|Pseudomonas... *
+1	215aa, >Q4ZWV2|KAD_PSEU2|Pseudomonas... at 96.74%
+2	215aa, >Q886R8|KAD_PSESM|Pseudomonas... at 92.56%
+>Cluster 128
+0	215aa, >Q50299|KAD_MYCPN|Mycoplasmoides... *
+>Cluster 129
+0	215aa, >Q5HM20|KAD_STAEQ|Staphylococcus... *
+1	215aa, >Q6GEK4|KAD_STAAR|Staphylococcus... at 91.63%
+>Cluster 130
+0	215aa, >Q5QWR3|KAD_IDILO|Idiomarina... *
+>Cluster 131
+0	215aa, >Q8ETW3|KAD_OCEIH|Oceanobacillus... *
+>Cluster 132
+0	215aa, >Q8EUD3|KAD_MALP2|Malacoplasma... *
+>Cluster 133
+0	215aa, >Q97EJ9|KAD_CLOAB|Clostridium... *
+>Cluster 134
+0	214aa, >A0KL52|KAD_AERHH|Aeromonas... *
+1	214aa, >A4SLY1|KAD_AERS4|Aeromonas... at 98.13%
+2	214aa, >C4L8U2|KAD_TOLAT|Tolumonas... at 83.64%
+>Cluster 135
+0	214aa, >A0KY01|KAD_SHESA|Shewanella... *
+1	214aa, >A1S566|KAD_SHEAM|Shewanella... at 91.12%
+2	214aa, >A3QF48|KAD_SHELP|Shewanella... at 88.32%
+3	214aa, >A4Y7T5|KAD_SHEPC|Shewanella... at 97.20%
+4	214aa, >B0TP07|KAD_SHEHH|Shewanella... at 86.92%
+5	214aa, >B1KNK5|KAD_SHEWM|Shewanella... at 87.38%
+6	214aa, >B8CN03|KAD_SHEPW|Shewanella... at 87.85%
+7	214aa, >B8E732|KAD_SHEB2|Shewanella... at 97.20%
+8	214aa, >Q084C4|KAD_SHEFN|Shewanella... at 93.93%
+9	214aa, >Q12PB0|KAD_SHEDO|Shewanella... at 92.99%
+10	214aa, >Q8EFF5|KAD_SHEON|Shewanella... at 99.07%
+>Cluster 136
+0	214aa, >A1JNB1|KAD_YERE8|Yersinia... *
+1	214aa, >A4W7F8|KAD_ENT38|Enterobacter... at 87.38%
+2	214aa, >A8AJW9|KAD_CITK8|Citrobacter... at 85.98%
+3	214aa, >A8GAV3|KAD_SERP5|Serratia... at 91.12%
+4	214aa, >B2VHX2|KAD_ERWT9|Erwinia... at 89.72%
+5	214aa, >B4F1Q2|KAD_PROMH|Proteus... at 83.18%
+6	214aa, >B5Y0N3|KAD_KLEV3|Klebsiella... at 86.45%
+7	214aa, >B7M3W6|KAD_ECO8A|Escherichia... at 85.98%
+8	214aa, >B7MDZ6|KAD_ECO45|Escherichia... at 86.45%
+9	214aa, >C5BD16|KAD_EDWI9|Edwardsiella... at 83.64%
+10	214aa, >C6DB87|KAD_PECCP|Pectobacterium... at 89.25%
+11	214aa, >O69172|KAD_YERPE|Yersinia... at 97.20%
+12	214aa, >P0A1V4|KAD_SALTY|Salmonella... at 86.92%
+13	214aa, >P43412|KAD_YEREN|Yersinia... at 96.26%
+14	214aa, >P69441|KAD_ECOLI|Escherichia... at 86.45%
+15	214aa, >Q2NV57|KAD_SODGM|Sodalis... at 86.45%
+16	214aa, >Q32J54|KAD_SHIDS|Shigella... at 85.98%
+17	214aa, >Q3Z4S5|KAD_SHISS|Shigella... at 86.45%
+18	214aa, >Q6D7Z5|KAD_PECAS|Pectobacterium... at 88.79%
+19	214aa, >Q7N0P5|KAD_PHOLL|Photorhabdus... at 83.64%
+20	214aa, >Q83M40|KAD_SHIFL|Shigella... at 86.45%
+21	214aa, >Q8FK84|KAD_ECOL6|Escherichia... at 86.45%
+>Cluster 137
+0	214aa, >A1STI3|KAD_PSYIN|Psychromonas... *
+>Cluster 138
+0	214aa, >A6LLN4|KAD_THEM4|Thermosipho... *
+1	214aa, >B7IHW7|KAD_THEAB|Thermosipho... at 81.31%
+>Cluster 139
+0	214aa, >A7HBN9|KAD_ANADF|Anaeromyxobacter... *
+1	214aa, >B4UBC0|KAD_ANASK|Anaeromyxobacter... at 80.84%
+2	214aa, >B8J881|KAD_ANAD2|Anaeromyxobacter... at 81.78%
+3	214aa, >Q2IJ70|KAD_ANADE|Anaeromyxobacter... at 82.24%
+>Cluster 140
+0	214aa, >B1I3R5|KAD_DESAP|Desulforudis... *
+>Cluster 141
+0	214aa, >B2A4G2|KAD_NATTJ|Natranaerobius... *
+>Cluster 142
+0	214aa, >B2KEK1|KAD_ELUMP|Elusimicrobium... *
+>Cluster 143
+0	210aa, >A5CCJ2|KAD_ORITB|Orientia... at 97.62%
+1	214aa, >B3CT26|KAD_ORITI|Orientia... *
+>Cluster 144
+0	214aa, >B3E851|KAD_TRIL1|Trichlorobacter... *
+>Cluster 145
+0	214aa, >B4RU55|KAD_ALTMD|Alteromonas... *
+1	214aa, >Q15RT7|KAD_PSEA6|Pseudoalteromonas... at 80.84%
+>Cluster 146
+0	214aa, >B5EFS1|KAD_CITBB|Citrifermentans... *
+1	214aa, >C6E4N6|KAD_GEOSM|Geobacter... at 96.26%
+>Cluster 147
+0	214aa, >B8I800|KAD_RUMCH|Ruminiclostridium... *
+>Cluster 148
+0	214aa, >B9M6F7|KAD_GEODF|Geotalea... *
+>Cluster 149
+0	214aa, >C0ZIK1|KAD_BREBN|Brevibacillus... *
+>Cluster 150
+0	214aa, >C1A6S6|KAD_GEMAT|Gemmatimonas... *
+>Cluster 151
+0	214aa, >C4ZBT9|KAD_AGARV|Agathobacter... *
+>Cluster 152
+0	214aa, >O52352|KAD_MYCGA|Mycoplasmoides... *
+>Cluster 153
+0	214aa, >P47417|KAD_MYCGE|Mycoplasmoides... *
+>Cluster 154
+0	214aa, >Q2N9D3|KAD_ERYLH|Erythrobacter... *
+>Cluster 155
+0	214aa, >Q3ACG0|KAD_CARHZ|Carboxydothermus... *
+>Cluster 156
+0	214aa, >Q3IKQ1|KAD_PSET1|Pseudoalteromonas... *
+>Cluster 157
+0	214aa, >Q47XA8|KAD_COLP3|Colwellia... *
+>Cluster 158
+0	214aa, >Q606F1|KAD_METCA|Methylococcus... *
+>Cluster 159
+0	214aa, >Q822Z1|KAD_CHLCV|Chlamydia... *
+>Cluster 160
+0	214aa, >Q8K980|KAD_BUCAP|Buchnera... *
+>Cluster 161
+0	214aa, >Q98Q02|KAD_MYCPU|Mycoplasmopsis... *
+>Cluster 162
+0	213aa, >A0L8G8|KAD_MAGMM|Magnetococcus... *
+>Cluster 163
+0	213aa, >A0LIL1|KAD_SYNFM|Syntrophobacter... *
+>Cluster 164
+0	213aa, >A4J592|KAD_DESRM|Desulforamulus... *
+>Cluster 165
+0	212aa, >A3CK85|KAD_STRSV|Streptococcus... at 83.02%
+1	213aa, >A4VYR4|KAD_STRS2|Streptococcus... *
+2	212aa, >A8AZK4|KAD_STRGC|Streptococcus... at 81.60%
+3	212aa, >B8ZKQ1|KAD_STRPJ|Streptococcus... at 84.43%
+4	213aa, >B9DSX1|KAD_STRU0|Streptococcus... at 81.22%
+5	213aa, >C0M6X3|KAD_STRE4|Streptococcus... at 80.28%
+6	213aa, >C0ME26|KAD_STRS7|Streptococcus... at 80.28%
+7	212aa, >C1CAN3|KAD_STRP7|Streptococcus... at 84.43%
+8	212aa, >Q97SU1|KAD_STRPN|Streptococcus... at 84.91%
+>Cluster 166
+0	213aa, >B3CN46|KAD_WOLPP|Wolbachia... *
+1	213aa, >C0R2Y9|KAD_WOLWR|Wolbachia... at 84.51%
+2	213aa, >Q73HA6|KAD_WOLPM|Wolbachia... at 84.04%
+>Cluster 167
+0	213aa, >B5ZB60|KAD_UREU1|Ureaplasma... *
+1	213aa, >Q9PQP0|KAD_UREPA|Ureaplasma... at 94.84%
+>Cluster 168
+0	213aa, >C4Z2V1|KAD_LACE2|Lachnospira... *
+>Cluster 169
+0	213aa, >P10251|KAD_MYCCT|Mycoplasma... *
+1	213aa, >Q6MSP5|KAD_MYCMS|Mycoplasma... at 95.77%
+>Cluster 170
+0	213aa, >Q1LTX5|KAD_BAUCH|Baumannia... *
+>Cluster 171
+0	213aa, >Q254P2|KAD_CHLFF|Chlamydia... *
+>Cluster 172
+0	213aa, >Q4FLN8|KAD_PELUB|Pelagibacter... *
+>Cluster 173
+0	213aa, >Q5L5W0|KAD_CHLAB|Chlamydia... *
+>Cluster 174
+0	212aa, >A8EZJ5|KAD_RICCK|Rickettsia... at 87.74%
+1	212aa, >A8GPC9|KAD_RICAH|Rickettsia... at 89.15%
+2	212aa, >A8GT48|KAD_RICRS|Rickettsia... at 89.15%
+3	212aa, >C3PP86|KAD_RICAE|Rickettsia... at 90.57%
+4	212aa, >C4K2F8|KAD_RICPU|Rickettsia... at 90.09%
+5	212aa, >Q4UMQ8|KAD_RICFE|Rickettsia... at 91.04%
+6	213aa, >Q68W99|KAD_RICTY|Rickettsia... *
+7	212aa, >Q92GY7|KAD_RICCN|Rickettsia... at 90.09%
+8	213aa, >Q9ZCS6|KAD_RICPR|Rickettsia... at 92.49%
+>Cluster 175
+0	213aa, >Q9Z8U0|KAD_CHLPN|Chlamydia... *
+>Cluster 176
+0	212aa, >B1GZA3|KAD_ENDTX|Endomicrobium... *
+>Cluster 177
+0	212aa, >Q1RHP2|KAD_RICBR|Rickettsia... *
+>Cluster 178
+0	212aa, >Q2S1E4|KAD_SALRD|Salinibacter... *
+>Cluster 179
+0	212aa, >Q3K3U8|KAD_STRA1|Streptococcus... *
+1	212aa, >Q5XEB4|KAD_STRP6|Streptococcus... at 97.17%
+2	212aa, >Q8DS33|KAD_STRMU|Streptococcus... at 81.60%
+>Cluster 180
+0	212aa, >Q4A8J1|KAD_MESH7|Mesomycoplasma... *
+1	212aa, >Q4AAG0|KAD_MESHJ|Mesomycoplasma... at 99.06%
+2	212aa, >Q601J4|KAD_MESH2|Mesomycoplasma... at 99.53%
+>Cluster 181
+0	212aa, >Q6F1X3|KAD_MESFL|Mesoplasma... *
+>Cluster 182
+0	211aa, >B4U765|KAD_HYDS0|Hydrogenobaculum... *
+>Cluster 183
+0	211aa, >O51378|KAD_BORBU|Borreliella... *
+1	211aa, >Q661K1|KAD_BORGP|Borrelia... at 94.31%
+>Cluster 184
+0	211aa, >O83604|KAD_TREPA|Treponema... *
+>Cluster 185
+0	211aa, >P61115|KAD_BDEBA|Bdellovibrio... *
+>Cluster 186
+0	211aa, >Q8RE31|KAD_FUSNN|Fusobacterium... *
+>Cluster 187
+0	210aa, >Q8D227|KAD_WIGBR|Wigglesworthia... *
+>Cluster 188
+0	209aa, >Q2GEB9|KAD_EHRS3|Ehrlichia... *
+>Cluster 189
+0	209aa, >Q73NP0|KAD_TREDE|Treponema... *
+>Cluster 190
+0	208aa, >Q1QN09|KAD_NITHX|Nitrobacter... *
+1	206aa, >Q3SSU5|KAD_NITWN|Nitrobacter... at 83.01%
+>Cluster 191
+0	206aa, >O66490|KAD_AQUAE|Aquifex... *
+>Cluster 192
+0	205aa, >A7HWT2|KAD_PARL1|Parvibaculum... *
+>Cluster 193
+0	205aa, >P33107|KAD_MICLU|Micrococcus... *
+>Cluster 194
+0	200aa, >A5CU93|KAD_CLAM3|Clavibacter... *
+1	200aa, >B0RB59|KAD_CLASE|Clavibacter... at 95.00%
+>Cluster 195
+0	200aa, >A9W4R9|KAD_METEP|Methylorubrum... *
+1	200aa, >B1Z772|KAD_METPB|Methylorubrum... at 93.00%
+2	200aa, >B7L0S9|KAD_METC4|Methylorubrum... at 99.50%
+>Cluster 196
+0	200aa, >B1LWQ5|KAD_METRJ|Methylobacterium... *
+>Cluster 197
+0	199aa, >B8IT32|KAD_METNO|Methylobacterium... *
+>Cluster 198
+0	199aa, >Q6AD15|KAD_LEIXX|Leifsonia... *
+>Cluster 199
+0	194aa, >Q11HS3|KAD_CHESB|Chelativorans... at 83.51%
+1	198aa, >Q98N36|KAD_RHILO|Mesorhizobium... *
+>Cluster 200
+0	197aa, >A6QAE9|KAD_SULNB|Sulfurovum... *
+>Cluster 201
+0	197aa, >C1CXE5|KAD_DEIDV|Deinococcus... *
+1	197aa, >Q1IX93|KAD_DEIGD|Deinococcus... at 82.23%
+>Cluster 202
+0	197aa, >Q9RSK7|KAD_DEIRA|Deinococcus... *
+>Cluster 203
+0	196aa, >Q8UE38|KAD_AGRFC|Agrobacterium... *
+>Cluster 204
+0	195aa, >A7IPP9|KAD_XANVE|Xanthobacter... *
+1	194aa, >A8IAP0|KAD_AZOC5|Azorhizobium... at 86.60%
+>Cluster 205
+0	195aa, >B8HMS3|KAD_CYAP4|Cyanothece... *
+>Cluster 206
+0	195aa, >Q8DML4|KAD_THEVB|Thermosynechococcus... *
+>Cluster 207
+0	194aa, >A5VQY5|KAD_BRUO2|Brucella... *
+1	194aa, >A6X0D9|KAD_BRUA4|Brucella... at 97.94%
+2	194aa, >B0CH11|KAD_BRUSI|Brucella... at 99.48%
+3	194aa, >C0RJI0|KAD_BRUMB|Brucella... at 99.48%
+4	194aa, >Q8YHL9|KAD_BRUME|Brucella... at 98.97%
+>Cluster 208
+0	194aa, >A6Q322|KAD_NITSB|Nitratiruptor... *
+>Cluster 209
+0	194aa, >B2RIY8|KAD_PORG3|Porphyromonas... *
+1	194aa, >Q7MW54|KAD_PORGI|Porphyromonas... at 99.48%
+>Cluster 210
+0	193aa, >A9WST7|KAD_RENSM|Renibacterium... *
+>Cluster 211
+0	193aa, >B2IK83|KAD_BEII9|Beijerinckia... *
+>Cluster 212
+0	193aa, >B8ELE2|KAD_METSB|Methylocella... *
+>Cluster 213
+0	193aa, >Q2JIK8|KAD_SYNJB|Synechococcus... *
+1	193aa, >Q2JV96|KAD_SYNJA|Synechococcus... at 92.75%
+>Cluster 214
+0	192aa, >A1USR5|KAD_BARBK|Bartonella... *
+>Cluster 215
+0	192aa, >A6U880|KAD_SINMW|Sinorhizobium... *
+1	192aa, >Q93FE6|KAD_RHIME|Rhizobium... at 95.83%
+>Cluster 216
+0	192aa, >A7H4H3|KAD_CAMJD|Campylobacter... *
+1	192aa, >A8FL60|KAD_CAMJ8|Campylobacter... at 98.96%
+2	192aa, >Q5HVD2|KAD_CAMJR|Campylobacter... at 97.40%
+3	192aa, >Q9PHM8|KAD_CAMJE|Campylobacter... at 97.92%
+>Cluster 217
+0	192aa, >A7I057|KAD_CAMHC|Campylobacter... *
+>Cluster 218
+0	192aa, >A9IVZ9|KAD_BART1|Bartonella... *
+>Cluster 219
+0	192aa, >B8HCY6|KAD_PSECP|Pseudarthrobacter... *
+>Cluster 220
+0	192aa, >B9L9Y8|KAD_NAUPA|Nautilia... *
+>Cluster 221
+0	192aa, >Q6FZE3|KAD_BARQU|Bartonella... *
+1	192aa, >Q6G2Y6|KAD_BARHE|Bartonella... at 84.38%
+>Cluster 222
+0	192aa, >Q7UN00|KAD_RHOBA|Rhodopirellula... *
+>Cluster 223
+0	191aa, >A0RQ72|KAD_CAMFF|Campylobacter... *
+1	188aa, >A7GXF6|KAD_CAMC5|Campylobacter... at 80.32%
+>Cluster 224
+0	191aa, >A1SNJ7|KAD_NOCSJ|Nocardioides... *
+>Cluster 225
+0	191aa, >B2UTK9|KAD_HELPS|Helicobacter... *
+1	191aa, >B5Z6Y9|KAD_HELPG|Helicobacter... at 94.76%
+2	191aa, >P56104|KAD_HELPY|Helicobacter... at 96.34%
+3	191aa, >Q1CTQ6|KAD_HELPH|Helicobacter... at 93.19%
+4	191aa, >Q9ZLL8|KAD_HELPJ|Helicobacter... at 92.67%
+>Cluster 226
+0	191aa, >B6YRA7|KAD_AZOPC|Azobacteroides... *
+>Cluster 227
+0	191aa, >Q110C6|KAD_TRIEI|Trichodesmium... *
+>Cluster 228
+0	191aa, >Q28UT2|KAD_JANSC|Jannaschia... *
+>Cluster 229
+0	189aa, >B0T2E3|KAD_CAUSK|Caulobacter... at 89.95%
+1	191aa, >Q9A8T2|KAD_CAUVC|Caulobacter... *
+>Cluster 230
+0	190aa, >A5FMV7|KAD_FLAJ1|Flavobacterium... *
+>Cluster 231
+0	190aa, >A6GZB9|KAD_FLAPJ|Flavobacterium... *
+>Cluster 232
+0	190aa, >A6LD69|KAD_PARD8|Parabacteroides... *
+>Cluster 233
+0	190aa, >B4R8N8|KAD_PHEZH|Phenylobacterium... *
+>Cluster 234
+0	190aa, >B9KFZ2|KAD_CAMLR|Campylobacter... *
+>Cluster 235
+0	190aa, >Q7M8A5|KAD_WOLSU|Wolinella... *
+>Cluster 236
+0	190aa, >Q7VFA6|KAD_HELHP|Helicobacter... *
+>Cluster 237
+0	189aa, >A6L0Z9|KAD_PHOV8|Phocaeicola... *
+1	189aa, >Q64XA6|KAD_BACFR|Bacteroides... at 84.66%
+2	189aa, >Q89ZJ0|KAD_BACTN|Bacteroides... at 88.89%
+>Cluster 238
+0	189aa, >A7ZEH4|KAD_CAMC1|Campylobacter... *
+>Cluster 239
+0	189aa, >Q0BYD5|KAD_HYPNA|Hyphomonas... *
+>Cluster 240
+0	189aa, >Q47LL4|KAD_THEFY|Thermobifida... *
+>Cluster 241
+0	189aa, >Q6A6Q4|KAD_CUTAK|Cutibacterium... *
+>Cluster 242
+0	188aa, >B2GJ13|KAD_KOCRD|Kocuria... *
+>Cluster 243
+0	188aa, >Q04G65|KAD_OENOB|Oenococcus... *
+>Cluster 244
+0	188aa, >Q0ANS1|KAD_MARMM|Maricaulis... *
+>Cluster 245
+0	187aa, >B0RP52|KAD_XANCB|Xanthomonas... *
+1	187aa, >Q3BPM9|KAD_XANE5|Xanthomonas... at 94.65%
+2	187aa, >Q5H4A4|KAD_XANOR|Xanthomonas... at 94.12%
+3	187aa, >Q8P5P5|KAD_XANCP|Xanthomonas... at 98.93%
+>Cluster 246
+0	187aa, >B0U1U0|KAD_XYLFM|Xylella... *
+1	187aa, >B2I757|KAD_XYLF2|Xylella... at 98.93%
+2	187aa, >Q9PGM3|KAD_XYLFA|Xylella... at 98.93%
+>Cluster 247
+0	187aa, >B1MVZ4|KAD_LEUCK|Leuconostoc... *
+1	187aa, >Q03ZM5|KAD_LEUMM|Leuconostoc... at 83.96%
+>Cluster 248
+0	187aa, >B2FT48|KAD_STRMK|Stenotrophomonas... *
+1	187aa, >B4SI37|KAD_STRM5|Stenotrophomonas... at 95.72%
+>Cluster 249
+0	187aa, >P73302|KAD1_SYNY3|Synechocystis... *
+>Cluster 250
+0	187aa, >Q04PV9|KAD_LEPBJ|Leptospira... *
+1	187aa, >Q9XD15|KAD_LEPIN|Leptospira... at 93.58%
+>Cluster 251
+0	186aa, >A9BCM8|KAD_PROM4|Prochlorococcus... *
+>Cluster 252
+0	186aa, >B0SA26|KAD_LEPBA|Leptospira... *
+>Cluster 253
+0	186aa, >Q31L26|KAD_SYNE7|Synechococcus... *
+>Cluster 254
+0	186aa, >Q5SHQ9|KAD_THET8|Thermus... *
+>Cluster 255
+0	186aa, >Q83I60|KAD_TROW8|Tropheryma... *
+>Cluster 256
+0	186aa, >Q8G3Z8|KAD_BIFLO|Bifidobacterium... *
+>Cluster 257
+0	185aa, >C0R000|KAD_BRAHW|Brachyspira... *
+>Cluster 258
+0	184aa, >C4LL05|KAD_CORK4|Corynebacterium... *
+>Cluster 259
+0	182aa, >A2BYR7|KAD_PROM5|Prochlorococcus... at 90.66%
+1	184aa, >Q7UZW3|KAD_PROMP|Prochlorococcus... *
+>Cluster 260
+0	184aa, >Q8YPJ8|KAD1_NOSS1|Nostoc... *
+>Cluster 261
+0	184aa, >Q8Z0M3|KAD2_NOSS1|Nostoc... *
+>Cluster 262
+0	183aa, >A5GIS6|KAD_SYNPW|Synechococcus... *
+>Cluster 263
+0	183aa, >Q0ID24|KAD_SYNS3|Synechococcus... *
+>Cluster 264
+0	183aa, >Q3AW74|KAD_SYNS9|Synechococcus... *
+1	183aa, >Q7U4I1|KAD_PARMW|Parasynechococcus... at 83.06%
+>Cluster 265
+0	182aa, >A2BTB8|KAD_PROMS|Prochlorococcus... *
+1	182aa, >A3PF28|KAD_PROM0|Prochlorococcus... at 93.41%
+2	182aa, >A8G742|KAD_PROM2|Prochlorococcus... at 94.51%
+>Cluster 266
+0	182aa, >A2C4Y0|KAD_PROM1|Prochlorococcus... *
+1	182aa, >Q46IS8|KAD_PROMT|Prochlorococcus... at 98.90%
+>Cluster 267
+0	182aa, >A2CC47|KAD_PROM3|Prochlorococcus... *
+1	182aa, >Q7V526|KAD_PROMM|Prochlorococcus... at 97.80%
+>Cluster 268
+0	182aa, >A5GVX9|KAD_SYNR3|Synechococcus... *
+>Cluster 269
+0	182aa, >Q7V9Y1|KAD_PROMA|Prochlorococcus... *
+>Cluster 270
+0	181aa, >A0PM98|KAD_MYCUA|Mycobacterium... *
+1	181aa, >B2HCV5|KAD_MYCMM|Mycobacterium... at 99.45%
+2	181aa, >B8ZS96|KAD_MYCLB|Mycobacterium... at 81.77%
+3	181aa, >P9WKF5|KAD_MYCTU|Mycobacterium... at 86.19%
+4	181aa, >Q73S77|KAD_MYCPA|Mycolicibacterium... at 85.64%
+>Cluster 271
+0	181aa, >A0QSH8|KAD_MYCS2|Mycolicibacterium... *
+>Cluster 272
+0	181aa, >A1T4T2|KAD_MYCVP|Mycolicibacterium... *
+>Cluster 273
+0	181aa, >A1UBR9|KAD_MYCSK|Mycobacterium... *
+>Cluster 274
+0	181aa, >A4QBP4|KAD_CORGB|Corynebacterium... *
+1	181aa, >C3PL31|KAD_CORA7|Corynebacterium... at 80.66%
+2	181aa, >Q6NJ71|KAD_CORDI|Corynebacterium... at 81.22%
+3	181aa, >Q8FS39|KAD_COREF|Corynebacterium... at 93.37%
+>Cluster 275
+0	181aa, >B1MGB3|KAD_MYCA9|Mycobacteroides... *
+>Cluster 276
+0	181aa, >B1VEX6|KAD_CORU7|Corynebacterium... *
+1	181aa, >Q4JTB5|KAD_CORJK|Corynebacterium... at 81.22%
+>Cluster 277
+0	181aa, >C0ZW47|KAD_RHOE4|Rhodococcus... *
+>Cluster 278
+0	181aa, >P72641|KAD2_SYNY3|Synechocystis... *
+>Cluster 279
+0	181aa, >Q5Z1Q1|KAD_NOCFA|Nocardia... *

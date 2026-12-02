@@ -5,7 +5,7 @@
     "hc_threshold": -0.16498,
     "n_highly_conserved": 57,
     "n_conserved_exposed": 19,
-    "ties_fraction": 0.69377990430622,
+    "ties_fraction": 0.7272727272727273,
     "H1_spearman": {
       "all": {
         "n": 209,
@@ -698,7 +698,7 @@
       "hc_threshold": -1.1471858557105925,
       "n_highly_conserved": 53,
       "n_conserved_exposed": 18,
-      "ties_fraction": 0.062200956937799035,
+      "ties_fraction": 0.06698564593301436,
       "H1_spearman": {
         "all": {
           "n": 209,
@@ -800,7 +800,7 @@
       "hc_threshold": -0.18358,
       "n_highly_conserved": 55,
       "n_conserved_exposed": 18,
-      "ties_fraction": 0.6220095693779905,
+      "ties_fraction": 0.6602870813397129,
       "H1_spearman": {
         "all": {
           "n": 209,
@@ -902,7 +902,7 @@
       "hc_threshold": -0.20939,
       "n_highly_conserved": 56,
       "n_conserved_exposed": 18,
-      "ties_fraction": 0.5933014354066986,
+      "ties_fraction": 0.6411483253588517,
       "H1_spearman": {
         "all": {
           "n": 209,
@@ -1004,7 +1004,7 @@
       "hc_threshold": -0.16392,
       "n_highly_conserved": 55,
       "n_conserved_exposed": 19,
-      "ties_fraction": 0.6555023923444976,
+      "ties_fraction": 0.7033492822966507,
       "H1_spearman": {
         "all": {
           "n": 209,
@@ -1106,7 +1106,7 @@
       "hc_threshold": -0.15015,
       "n_highly_conserved": 58,
       "n_conserved_exposed": 20,
-      "ties_fraction": 0.7033492822966507,
+      "ties_fraction": 0.7464114832535885,
       "H1_spearman": {
         "all": {
           "n": 209,
@@ -1208,7 +1208,7 @@
       "hc_threshold": -0.50854,
       "n_highly_conserved": 53,
       "n_conserved_exposed": 19,
-      "ties_fraction": 0.4593301435406698,
+      "ties_fraction": 0.5358851674641149,
       "H1_spearman": {
         "all": {
           "n": 209,
@@ -1310,7 +1310,7 @@
       "hc_threshold": -0.1607,
       "n_highly_conserved": 58,
       "n_conserved_exposed": 20,
-      "ties_fraction": 0.7272727272727273,
+      "ties_fraction": 0.7751196172248804,
       "H1_spearman": {
         "all": {
           "n": 209,
@@ -1405,108 +1405,6 @@
         }
       }
     },
-    "data_v1": {
-      "description": "Dataset: v1 (truncated 500-entry retrieval) CD-HIT-90% set, L-INS-i",
-      "label": "data_v1",
-      "n_included": 209,
-      "hc_threshold": -0.1621,
-      "n_highly_conserved": 53,
-      "n_conserved_exposed": 18,
-      "ties_fraction": 0.6028708133971292,
-      "H1_spearman": {
-        "all": {
-          "n": 209,
-          "rho": -0.5136265428255851,
-          "p": 1.8217318824773504e-15,
-          "ci_low": -0.6112603955195806,
-          "ci_high": -0.40542184913021156
-        }
-      },
-      "H1_mwu": {
-        "all": {
-          "n1": 61,
-          "n2": 113,
-          "median1": -0.4699,
-          "median2": -1.0701,
-          "testable": true,
-          "U": 5548.5,
-          "p": 2.6333707150015378e-11,
-          "delta": 0.6098940954591614,
-          "ci_low": 0.47641810532424206,
-          "ci_high": 0.732195705788481
-        }
-      },
-      "classes": {
-        "buried": {
-          "n": 61,
-          "median": -0.4699
-        },
-        "partial": {
-          "n": 35,
-          "median": -0.52902
-        },
-        "exposed": {
-          "n": 113,
-          "median": -1.0701
-        }
-      },
-      "H2_compare": {
-        "functional": {
-          "n1": 27,
-          "n2": 182,
-          "median1": -0.1621,
-          "median2": -0.601505,
-          "testable": true,
-          "U": 4300.0,
-          "p": 2.668666014098113e-10,
-          "delta": 0.7501017501017502,
-          "ci_low": 0.5913665038665038,
-          "ci_high": 0.8829873829873829,
-          "perm_p": 9.999000099990002e-05
-        },
-        "dynamics": {
-          "n1": 68,
-          "n2": 141,
-          "median1": -0.5290349999999999,
-          "median2": -0.53848,
-          "testable": true,
-          "U": 5379.0,
-          "p": 0.15139774291079852,
-          "delta": 0.12202753441802261,
-          "ci_low": -0.04015435961618685,
-          "ci_high": 0.28442584480600747,
-          "perm_p": 0.1471852814718528
-        }
-      },
-      "H2_enrich": {
-        "functional|all_remaining": {
-          "n_ce": 18,
-          "n_bg": 191,
-          "ce_annotated": 12,
-          "bg_annotated": 15,
-          "testable": true,
-          "odds_ratio": 23.466666666666665,
-          "or_ci_low": 7.711991357684098,
-          "or_ci_high": 71.40625798235004,
-          "enrichment_factor": 8.488888888888889,
-          "expected_ce_annotated": 2.3381,
-          "p": 9.999000099990002e-05
-        },
-        "dynamics|all_remaining": {
-          "n_ce": 18,
-          "n_bg": 191,
-          "ce_annotated": 8,
-          "bg_annotated": 60,
-          "testable": true,
-          "odds_ratio": 1.7466666666666666,
-          "or_ci_low": 0.656443712280558,
-          "or_ci_high": 4.647533958159906,
-          "enrichment_factor": 1.4148148148148147,
-          "expected_ce_annotated": 5.8546,
-          "p": 0.30126987301269875
-        }
-      }
-    },
     "rsa_closed": {
       "description": "RSA state: 1AKE closed (isolated chain A)",
       "label": "rsa_closed",
@@ -1514,7 +1412,7 @@
       "hc_threshold": -0.16498,
       "n_highly_conserved": 57,
       "n_conserved_exposed": 4,
-      "ties_fraction": 0.69377990430622,
+      "ties_fraction": 0.7272727272727273,
       "H1_spearman": {
         "all": {
           "n": 209,
@@ -1616,7 +1514,7 @@
       "hc_threshold": -0.16498,
       "n_highly_conserved": 57,
       "n_conserved_exposed": 12,
-      "ties_fraction": 0.69377990430622,
+      "ties_fraction": 0.7272727272727273,
       "H1_spearman": {
         "all": {
           "n": 209,
@@ -1718,7 +1616,7 @@
       "hc_threshold": -0.16498,
       "n_highly_conserved": 57,
       "n_conserved_exposed": 23,
-      "ties_fraction": 0.69377990430622,
+      "ties_fraction": 0.7272727272727273,
       "H1_spearman": {
         "all": {
           "n": 209,
@@ -1820,7 +1718,7 @@
       "hc_threshold": -0.16498,
       "n_highly_conserved": 57,
       "n_conserved_exposed": 24,
-      "ties_fraction": 0.69377990430622,
+      "ties_fraction": 0.7272727272727273,
       "H1_spearman": {
         "all": {
           "n": 209,
@@ -1922,7 +1820,7 @@
       "hc_threshold": -0.16498,
       "n_highly_conserved": 57,
       "n_conserved_exposed": 19,
-      "ties_fraction": 0.69377990430622,
+      "ties_fraction": 0.7272727272727273,
       "H1_spearman": {
         "all": {
           "n": 209,
@@ -2024,7 +1922,7 @@
       "hc_threshold": 0.0,
       "n_highly_conserved": 14,
       "n_conserved_exposed": 7,
-      "ties_fraction": 0.69377990430622,
+      "ties_fraction": 0.7272727272727273,
       "H1_spearman": {
         "all": {
           "n": 209,
@@ -2126,7 +2024,7 @@
       "hc_threshold": -0.42115999999999704,
       "n_highly_conserved": 70,
       "n_conserved_exposed": 21,
-      "ties_fraction": 0.69377990430622,
+      "ties_fraction": 0.7272727272727273,
       "H1_spearman": {
         "all": {
           "n": 209,
@@ -2228,7 +2126,7 @@
       "hc_threshold": -0.16498,
       "n_highly_conserved": 55,
       "n_conserved_exposed": 18,
-      "ties_fraction": 0.7076923076923076,
+      "ties_fraction": 0.7384615384615385,
       "H1_spearman": {
         "all": {
           "n": 195,
@@ -2330,7 +2228,7 @@
       "hc_threshold": -0.16498,
       "n_highly_conserved": 53,
       "n_conserved_exposed": 17,
-      "ties_fraction": 0.7297297297297297,
+      "ties_fraction": 0.7621621621621621,
       "H1_spearman": {
         "all": {
           "n": 185,
@@ -2432,7 +2330,7 @@
       "hc_threshold": -0.4079725,
       "n_highly_conserved": 46,
       "n_conserved_exposed": 9,
-      "ties_fraction": 0.6593406593406593,
+      "ties_fraction": 0.6978021978021978,
       "H1_spearman": {
         "all": {
           "n": 182,
@@ -2522,7 +2420,7 @@
       "hc_threshold": -0.16498,
       "n_highly_conserved": 57,
       "n_conserved_exposed": 19,
-      "ties_fraction": 0.69377990430622,
+      "ties_fraction": 0.7272727272727273,
       "H1_spearman": {
         "all": {
           "n": 209,
@@ -2624,7 +2522,7 @@
       "hc_threshold": -0.16498,
       "n_highly_conserved": 57,
       "n_conserved_exposed": 19,
-      "ties_fraction": 0.69377990430622,
+      "ties_fraction": 0.7272727272727273,
       "H1_spearman": {
         "all": {
           "n": 209,

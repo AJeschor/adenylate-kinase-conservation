@@ -1,0 +1,29 @@
+# Dataset manifest schema (template)
+# One row per dataset entry (raw or curated). All fields required unless marked optional.
+# Records are append-only; corrections add a new versioned row rather than editing history.
+
+schema_version: "1.0"
+dataset_id: ""                 # unique local ID, e.g. DS-001
+dataset_type: ""               # raw | processed | reference
+source_database: ""            # UniProt | PDB | InterPro | Pfam | other
+source_url: ""                 # retrieval URL / API endpoint
+accession: ""                  # primary accession(s), comma-separated
+retrieved_date: ""             # ISO 8601 date
+file_hash_sha256: ""           # checksum of downloaded file
+file_name: ""                  # local file name
+record_count: 0                # number of records/sequences/structures
+taxon_scope: ""                # e.g. Bacteria
+reviewed_status: ""            # reviewed | unreviewed | mixed
+filters_applied: ""            # semicolon-separated list of filter rules
+cluster_threshold: ""          # CD-HIT identity threshold, if redundancy-reduced
+notes: ""                      # free text
+license_or_terms: ""           # data license / terms of use note
+provenance_operator: ""        # person/tool who created this record
+provenance_date: ""            # ISO 8601 date
+parent_dataset_id: ""          # if derived, ID of source dataset
+
+# Example (commented; do not commit placeholder data as real):
+# - dataset_id: DS-001
+#   dataset_type: raw
+#   source_database: UniProt
+#   ...

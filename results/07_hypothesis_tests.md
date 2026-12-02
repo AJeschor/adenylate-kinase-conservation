@@ -7,7 +7,7 @@
 - v2 primary data: complete UniProt retrieval (695 entries) → CD-HIT-90% + P69441, MAFFT L-INS-i; conservation = −(IQ-TREE empirical-Bayes site rate) under the ModelFinder BIC model **Q.YEAST+I+G4**; RSA from isolated 4AKE chain A (Tien 2013 MaxASA).
 - Included residues: **209 / 214**; excluded: gap>0.5 5 (`results/tables/goal6_excluded_residues.tsv`).
 - RSA classes: buried 61, partial 35, exposed 113. Highly conserved (top quartile, score ≥ -0.1650): 57; conserved-exposed: **19**.
-- Ties: 69.4% of included residues share a score with another residue. BH-FDR families: H1 = 8 tests, H2 = 20 tests; q < 0.05 is the conventional threshold (implementation choice 8).
+- Ties: 72.7% of included residues share a score with another residue. BH-FDR families: H1 = 8 tests, H2 = 20 tests; q < 0.05 is the conventional threshold (implementation choice 8).
 - Residue-level table: `results/tables/goal6_residue_table.tsv`.
 
 ## H1 — buried vs exposed conservation

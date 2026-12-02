@@ -1,0 +1,36 @@
+name: adenylate-kinase-conservation
+
+# Human-readable spec. Direct dependencies are pinned to the versions resolved
+# in .conda/ak-conservation (verified 2026-11-29). For a bit-for-bit rebuild use
+# the explicit lock instead:
+#   micromamba create -p .conda/ak-conservation --file manifests/conda-linux-64.explicit.txt
+# Re-solving this file with --channel-priority strict may still pull different
+# transitive dependencies or build strings.
+
+channels:
+  - conda-forge
+  - bioconda
+
+dependencies:
+  - python=3.11.16
+  - pip=26.2.2
+  - numpy=2.4.6
+  - scipy=1.17.1
+  - pandas=3.1.1
+  - matplotlib=3.11.2
+  - seaborn=0.13.2
+  - scikit-learn=1.9.1
+  - statsmodels=0.15.0
+  - biopython=1.88
+  - pyyaml=6.0.3
+  - pytest=9.2.0
+  - mafft=7.526
+  - cd-hit=4.8.1
+  - freesasa=2.2.1
+  - dssp=4.6.1
+  # Phylogeny-aware site rates (D5 primary). Installed 2026-11-29 ~16:30,
+  # after the original lock was captured; added here retroactively.
+  - bioconda::iqtree=3.1.4
+  # MSA sensitivity (MAFFT vs MUSCLE; Goal 7). Installed 2026-11-29 with
+  # --freeze-installed (no other package changed). MUSCLE 5, not v3.
+  - bioconda::muscle=5.3

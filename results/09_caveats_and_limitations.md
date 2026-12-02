@@ -1,6 +1,6 @@
 # 09 — Caveats that must accompany the results in 07–08
 
-> Written by hand on 2026-11-30, after the single pre-registered run (RUN-025). Every number below is taken from existing outputs, with the source given beside it; no new statistical test was run for this file. These caveats qualify `07_hypothesis_tests.md` and `08_sensitivity_analyses.md` and **should be reported alongside them** in the Results and Discussion. If the analysis is re-run, re-check the numbers against the cited sources.
+> Written by hand on 2026-11-30, after the pre-registered run (RUN-025) and its re-run without one dropped sensitivity analysis (RUN-026; all other values identical). Every number below is taken from existing outputs, with the source given beside it; no new statistical test was run for this file. These caveats qualify `07_hypothesis_tests.md` and `08_sensitivity_analyses.md` and **should be reported alongside them** in the Results and Discussion. If the analysis is re-run, re-check the numbers against the cited sources; most recent re-run: RUN-028, verified to change only the generated tie statistic (results/07 Ties line) and matching ties_fraction fields, no number in this file.
 
 ## 1. The H2 enrichment depends on the open reference structure
 
@@ -22,7 +22,7 @@ These are nucleotide-binding and catalytic residues that are exposed because the
 ## 2. Conservation scores are coarse, with many ties
 
 **Caveat:** the primary score is −(posterior mean site rate) under Q.YEAST+I+G4. With only four gamma categories plus an invariant class, the rates fall on few distinct values.
-- **Distinct values:** the 209 included residues take only **64** distinct scores, and **69.4%** share their score with at least one other residue.
+- **Distinct values:** the 209 included residues take only **64** distinct scores, and **72.7%** (152 of 209) share their score with at least one other residue.
 - **Concentration:** four values account for 129 residues (43, 32, 30 and 24 residues each).
 - **Effect on "highly conserved":** the top-quartile threshold (−0.1650) coincides with a value shared by 43 residues. Because ties at the threshold are included (pre-set implementation choice 1), the set contains **57 residues rather than the nominal 52**.
 
@@ -45,7 +45,7 @@ The effective sample size is therefore smaller than 209. The reported p-values (
 **What is robust:**
 - The H1 effect is large: ρ = −0.515 [−0.613, −0.404]; Cliff's δ = 0.61 [0.48, 0.73].
 - It is stable to removing any single residue (leave-one-out ρ range −0.535 to −0.508).
-- It is consistent in all 20 sensitivity analyses (`08`).
+- It is consistent in all 19 sensitivity analyses (`08`).
 
 **How to report it:** state effect sizes with their CIs as the main result, and treat p-values as approximate. Smaller effects deserve the most caution: for example the per-domain NMP tests (n = 30; q = 0.071), the characterised-mutation family (n = 3), and the dynamics-evidence sensitivity result (OR 6.97, p = 0.011, unadjusted).
 

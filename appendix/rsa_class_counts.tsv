@@ -1,0 +1,17 @@
+assembly	structure	domain	n	buried	partially_exposed	exposed	median_rsa	rsa_gt_1
+isolated chain A (PRIMARY)	4AKE	all	214	61	36	117	0.286	0
+isolated chain A (PRIMARY)	4AKE	CORE	146	48	25	73	0.249	0
+isolated chain A (PRIMARY)	4AKE	NMP	30	4	8	18	0.336	0
+isolated chain A (PRIMARY)	4AKE	LID	38	9	3	26	0.359	0
+isolated chain A (PRIMARY)	1AKE	all	214	64	49	101	0.234	0
+isolated chain A (PRIMARY)	1AKE	CORE	146	47	35	64	0.201	0
+isolated chain A (PRIMARY)	1AKE	NMP	30	8	8	14	0.244	0
+isolated chain A (PRIMARY)	1AKE	LID	38	9	6	23	0.293	0
+asymmetric unit (sensitivity)	4AKE	all	214	67	39	108	0.255	0
+asymmetric unit (sensitivity)	4AKE	CORE	146	48	27	71	0.233	0
+asymmetric unit (sensitivity)	4AKE	NMP	30	10	7	13	0.209	0
+asymmetric unit (sensitivity)	4AKE	LID	38	9	5	24	0.355	0
+asymmetric unit (sensitivity)	1AKE	all	214	65	51	98	0.224	0
+asymmetric unit (sensitivity)	1AKE	CORE	146	48	37	61	0.190	0
+asymmetric unit (sensitivity)	1AKE	NMP	30	8	8	14	0.244	0
+asymmetric unit (sensitivity)	1AKE	LID	38	9	6	23	0.293	0
