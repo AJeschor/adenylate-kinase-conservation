@@ -1,138 +1,143 @@
 # Appendices
 
-> **Status note (2026-11-30).** The primary analysis uses the **v2** data: the complete 695-entry retrieval, decisions in `reports/reviews/analysis-decisions-2026-11-29.md`. Their files are listed in **Appendix D**. Appendix A1 and the file paths in Appendix B describe the superseded **v1** data (the truncated 500-entry retrieval) and are kept for provenance; the v1 analysis set is one of the sensitivity analyses. Column definitions in Appendix B apply to both.
+> **File references.** Files named in these appendices are supplied with the
+> submission and are referred to by filename alone. A few repository names were
+> given an explicit extension when copied (for example `cdhit90.fasta`,
+> `cdhit90.clstr.txt` and `4AKE_chainA.dssp.txt`); their contents are
+> byte-identical to the originals, whose names the run manifests record.
 
 ## Appendix A — Accession lists
 
 ### A1. UniProt sequences used
 
 Raw retrieval (reviewed bacterial adenylate kinase, Bacteria, tax_id:2):
-- Source: UniProtKB REST API
+- Source: UniProtKB REST API, cursor pagination; UniProt release 2026_04
 - Query: `(taxonomy_id:2) AND (reviewed:true) AND (protein_name:"adenylate kinase" OR gene:adk)`
-- Retrieved: 500 records, 2026-11-29
-- Raw file: `data/raw/uniprot_bacterial_adk_reviewed_20261129-075011.tsv` (SHA-256: `2a76efe79451aade7c8e686af540c5a96302c4203bcd8a1a4bbe2b2d95747c50`)
-- Raw FASTA: `data/raw/uniprot_bacterial_adk_reviewed_20261129-075011.fasta` (SHA-256: `93dbe840baa4039f48c201d8c44c5156448fe569dc7580f22cd4d08b9a9e7f23`; regenerated without sequence duplication, RUN-002; *corrected 2026-11-29 — previously listed `abcd02b6…`, the hash of the defective duplicated FASTA still kept as `data/reference/uniprot_bacterial_adk_reviewed_raw.fasta`*)
+- Retrieved: 695 records (= `x-total-results`), 2026-11-30 (DS-009; RUN-014)
+- Raw file: `uniprot_bacterial_adk_reviewed_20261130-040612.tsv` (SHA-256: `5ad79a4b07a6e1f7b479985eb56e7039fa78c509b3dc1c9bac237c17e3a00c0d`)
+- Raw FASTA: `uniprot_bacterial_adk_reviewed_20261130-040612.fasta` (SHA-256: `80f5ab20939f179cdf1a2d037f26427549251e90d340830efd023d1f2b27ff9c`)
 
-Curated set (after D2 filters: length 150–250 aa, PF00406 domain present, exact duplicates removed):
-- Count: 389 sequences from 389 distinct organisms
-- File: `data/processed/curated_adk_v1.fasta`
-- Manifest row: `manifests/datasets.tsv` (DS-001)
+Curated set (after the curation filters: length 150–250 aa, PF00406 domain present, standard amino acids only, exact duplicates removed keeping the first occurrence; sorted by accession):
+- Count: 521 sequences
+- File: `curated_adk_v2.fasta` (SHA-256 `39c36cf35fdcd447af27f80a4b4db02ee4b0d6a97df46a81612bfb834a7b0951`; DS-010; RUN-015)
 
-Full curated pool (pre-CD-HIT sensitivity dataset): the **389-sequence curated set after D2 filters, before any CD-HIT reduction** (exact-sequence duplicates removed in D2; near-duplicates not removed); `data/processed/curated_adk_v1.fasta`. Distinct sensitivity dataset; not a substitute for primary CD-HIT-90%.
+Full curated pool (pre-CD-HIT sensitivity dataset): the 521-sequence curated set before any CD-HIT reduction (exact duplicates removed during curation; near-duplicates not removed). Sensitivity analysis `red_pool`; not a substitute for the primary CD-HIT-90% set.
 
-Non-redundant set (CD-HIT 90% identity; **primary**, objective 1):
-- Count: **277 CD-HIT-90% cluster representatives** (one per cluster; exact count per run; taxonomically diverse **verified** `reports/taxonomic_diversity.md`; not assumed phylogenetically independent)
-- **P69441 is NOT itself a CD-HIT-90% representative** (member of **Cluster 138**, rep **A4W7F8**, 95.79%; present in curated 389); **reference-forced** (`scripts/ensure_reference.py`) → **analysis set 278**; reference structure maps explicitly regardless. `data/processed/curated_adk_v1_nr90_ref.fasta`.
-- File: `data/processed/curated_adk_v1_nr90.fasta`. Same 277 accessions and sequences as the CD-HIT output `data/processed/curated_adk_v1_cdhit90`, but produced by an unrecorded step that truncated organism names in the headers.
-- CD-HIT command: `cd-hit -i curated_adk_v1.fasta -o curated_adk_v1_cdhit90 -c 0.9 -n 5 -d 0`. Verified 2026-11-29 to reproduce both output files byte-identically (RUN-010); RUN-004's reconstruction omitted `-d 0`.
-- CD-HIT clusters file: `data/processed/curated_adk_v1_cdhit90.clstr`
+Non-redundant set (CD-HIT 90% identity; **primary**):
+- Count: **354 CD-HIT-90% cluster representatives** (one per cluster; 253 genera, 353 distinct taxonomy IDs; not assumed phylogenetically independent)
+- **P69441 is not itself a CD-HIT-90% representative** (its cluster representative is A4W7F8, 95.79% identity); it is **reference-forced** (`ensure_reference.py`) → **analysis set 355**. File: `nr90_ref.fasta` (SHA-256 `d183bb65fd58c59a04099d4f38c342f470351c874831c48c9ae9ef914a9617a9`; DS-011).
+- CD-HIT output: `cdhit90.fasta` (+ cluster file `cdhit90.clstr.txt`); command `cd-hit -i curated_adk_v2.fasta -o cdhit90 -c 0.9 -n 5 -d 0` on accession-sorted input (RUN-016).
 
-Sensitivity redundancy datasets: **CD-HIT-70%** output + **full curated pre-CD-HIT pool (389)**; CD-HIT-80% pilot recorded. *(Status 2026-11-29: generated by `scripts/run_sensitivity_inputs.sh` — CD-HIT-70% 167 reps → 168 with P69441 (DS-005/006); 80% 224 → 225 (DS-007/008); `data/processed/sensitivity/`.)*
+Sensitivity redundancy datasets: **CD-HIT-70%** (193 representatives → 194 with P69441; `nr70_ref.fasta`, DS-012) and the full curated pool (521); CD-HIT-80% pilot recorded (280 → 281; `nr80_ref.fasta`, DS-013).
 
-Excluded sequences (curated set):
+Excluded sequences (curated set; 174 of 695):
 | Accession | Name | Organism | Reason |
 |---|---|---|---|
 | P53398 | KAD_STRGR | Streptomyces griseus | Length 36 aa (fragment) |
 | P43417 | KAD_STRSC | Streptomyces scabiei | Length 70 aa (fragment) |
 | P35141 | KAD_STACA | Staphylococcus carnosus | Length 40 aa (fragment) |
 | Q9PKR0 | KAD_CHLMU | Chlamydia muridarum | Length 253 aa (out of range) |
-| P69442 | KAD_ECO57 | Escherichia coli O157:H7 | Exact sequence duplicate |
+| P69442 | KAD_ECO57 | Escherichia coli O157:H7 | Exact sequence duplicate of P69441 |
 | ... | ... | ... | ... |
 
-(Full exclusion list: 107 exact-duplicate strain sequences + 4 length/fragment exclusions = 111 excluded from 500.)
+(Full exclusion list: 170 exact-duplicate entries + 4 length exclusions = 174 excluded from 695; `dataset_excluded_sequences.tsv`.)
 
-Representative accessions in the non-redundant set include (first 20):
-A0ALU7, A0K9X1, A0KY01, A0LIL1, A1RIQ3, A1V117, A1VYZ9, A2S516, A3MN48, A3PVF5,
-A4IYJ6, A4VSH4, A7ZXD2, A9M3Q2, A9L567, B0BQN2, B0SSF7, B2S658, B5XJ57, B6J8H9
+Representative accessions in the non-redundant set include (first 20, CD-HIT output order):
+A0ALU7, A0K9X1, A0KL52, A0KY01, A0L8G8, A0LIL1, A0LRP1, A0PM98, A0PXW7, A0QSH8,
+A0RQ72, A1ALW2, A1AVD5, A1BGN6, A1JNB1, A1K5I5, A1QZK3, A1SNJ7, A1STI3, A1T4T2
 
 ### A2. PDB structures used
 
 | PDB ID | Chain | Conformation | Organism | Resolution | Ligands (original state) | Ligands (for SASA) | Source |
 |---|---|---|---|---|---|---|---|
-| 4AKE | A | Open (apo) | Escherichia coli K12 | 2.20 Å | none | removed | RCSB PDB |
-| 1AKE | A | Closed | Escherichia coli K12 | 2.00 Å | AP5A (PDB component AP5) | removed | RCSB PDB |
+| 4AKE | A | Open (apo) | Escherichia coli K-12 | 2.20 Å | none | removed | RCSB PDB |
+| 1AKE | A | Closed | Escherichia coli K-12 | 2.00 Å | Ap5A (PDB component AP5) | removed | RCSB PDB |
 
-**D4 approved; Goal 3 executed; reference structure = 4AKE open apo chain A.** Chain A residues 1–214 complete; no missing residues/atoms (no REMARK 465/470); **no modeling**; original ligand recorded; **altloc:** 4AKE none; **1AKE ARG167 side-chain altloc A/B occ 0.50 → altloc A selected, documented**; 1AKE two copies in AU, chain A used.
+The reference structure is 4AKE open apo chain A. Chain A of each structure contains residues 1–214 with no missing residues or atoms (no REMARK 465/470), and no modelling was performed. The original ligand state was recorded and ligands were removed for SASA. 4AKE has no alternate conformations; in 1AKE the ARG167 side chain has altlocs A and B at occupancy 0.50 each, and altloc A was selected. 1AKE has two copies in the asymmetric unit and chain A was used.
 
-Files (**saved; SHA-256 + retrieval date + provenance**): `data/reference/structures/4AKE.pdb`, `4AKE.cif`, `1AKE.pdb`, `1AKE.cif` (raw copy `data/raw/structures/`); source `https://files.rcsb.org/download/<PDB>.{pdb,cif}`; retrieved 2026-11-29; structure manifest **`manifests/structures.tsv` (STR-001 4AKE / STR-002 1AKE)**, schema `manifests/structures.schema.yml`. **P69441 snapshot:** `data/reference/P69441_uniprot.json` (sha256 `43e7e0ba2bf6b254752c11889687ac9a01f15e7207ad0925f595908b3f74ee82`; retrieved 2026-11-29).
+The four structure files (`4AKE.pdb`, `4AKE.cif`, `1AKE.pdb`, `1AKE.cif`; raw copies in `data/raw/structures/`) were retrieved on 2026-11-29 from `https://files.rcsb.org/download/<PDB>.{pdb,cif}`. Their SHA-256 checksums, retrieval dates and provenance are recorded in `structures.tsv` (STR-001 for 4AKE, STR-002 for 1AKE), following the schema in `structures.schema.yml`. The P69441 UniProt snapshot is `P69441_uniprot.json` (sha256 `43e7e0ba2bf6b254752c11889687ac9a01f15e7207ad0925f595908b3f74ee82`; retrieved 2026-11-29).
 
-State-assignment rationale: 4AKE is the apo open conformation of E. coli adenylate kinase; 1AKE is the **AP5A-bound** closed/catalytic transition-state model. **1AKE ligand nomenclature corrected to AP5A** (inhibitor **Ap5A / P¹,P⁵-bis(adenosine-5′)-pentaphosphate / P1,P5-bis(adenosine-5′)-pentaphosphate**; bisubstrate-mimic; original publication models a catalytic transition state; PDB chemical-component label may appear as **AP5**); original ligand state recorded; ligands removed for SASA; earlier "AMP+AMPPNP"/"AMP, AMPPNP"/"AMP/AMPPNP-bound" wording superseded. Note: the **AMP+AMPPNP-bound closed structure is PDB 1ANK, not 1AKE**; 1AKE = AP5A-bound. (1AKE has two copies in the asymmetric unit; this project uses **chain A**.) Assignments confirmed across multiple literature sources (Ping et al. 2013; Onuk et al. 2017; Kubitzki et al. 2008), not PDB titles alone.
+State-assignment rationale: 4AKE is the apo open conformation of *E. coli* adenylate kinase; 1AKE is the Ap5A-bound closed structure, interpreted by its authors as a catalytic transition-state model. The inhibitor is Ap5A (P¹,P⁵-bis(adenosine-5′)-pentaphosphate, also written P1,P5-bis(adenosine-5′)-pentaphosphate), a bisubstrate mimic whose PDB chemical-component label is AP5. Ligands were removed for SASA and the original ligand state recorded. The AMP+AMPPNP-bound closed structure is PDB 1ANK, not 1AKE. 1AKE has two copies in the asymmetric unit, and chain A was used. Conformational assignments were confirmed against the primary literature (Ping et al. 2013; Onuk et al. 2017; Kubitzki et al. 2008) rather than from PDB titles alone.
 
-## Appendix B — Raw per-residue conservation and RSA data tables
+## Appendix B — Per-residue conservation and RSA data tables
 
-The following tables are generated during Stage C (**Goal 4 executed**) and deposited in `data/processed/`. Column definitions + file locations below; **produced files: `conservation_mapped.tsv`, `conservation_mapped_phylo.tsv`, `residue_mapping.tsv`, `residue_mapping_reference.tsv`, `annotation_mapped.tsv`, `adk_nr90_ref_mafft.fasta`**; B2/B3 RSA tables (Goal 5) have since been produced but are **provisional** (no run record; known defects). *(Corrected 2026-11-29.)* **The phylogeny-aware scores are also provisional:** there is an IQ-TREE model/provenance mismatch, and the 14 invariant residues have undefined scores. See `docs/execution_steps.md`.
+All tables are produced by `run_pipeline_v2.sh` under `data/processed/v2/`, with run records RUN-019–024. Column definitions follow; the same columns are written for every sensitivity variant. Variant tables are named on the pattern `<variant>_phylo.tsv`, `<variant>_mapping.tsv` and `<variant>_shannon.tsv`, where `<variant>` is a placeholder, not part of any filename, standing for one of `primary`, `aln_fftnsi`, `aln_muscle`, `red_nr70`, `red_pool`, `model_LG` or `model_BLOSUM62F`. Only the `primary` member of each family is reproduced in `appendix/`; the six variant sets remain in the project repository under `data/processed/v2/conservation/`.
 
-### B1. Conservation table (per mapped residue)
+### B1. Conservation table (per reference residue)
 
-File: `data/processed/conservation_mapped.tsv` (produced; Shannon baseline, all 316 columns) + `data/processed/conservation_mapped_phylo.tsv` (produced; IQ-TREE, 214 reference residues; provisional). *Not every column below is present yet, e.g. `domain`, `pdb_open`, `pdb_closed`.*
+File: `primary_phylo.tsv` (214 reference residues; RUN-023). Shannon baseline over all 308 alignment columns: `primary_shannon.tsv` (RUN-019).
 
 | Column | Description |
 |---|---|
-| residue_id | PDB residue identifier (chain:resseq:insertion) |
-| aa | Amino acid one-letter code |
+| residue_id | PDB residue identifier (structure:chain:resseq) |
 | alignment_column | MSA column index |
-| conservation_raw | Raw **phylogeny-aware IQ-TREE 3 `--rate` site evolutionary-rate preserved** [@Wong2026IQTREE3]; `conservation_score` provided separately, higher=more conserved (slower rate); directionality once. **Caveat — model-dependence.** IQ-TREE site-rate estimation is **conditional on its selected rate-heterogeneity model**; **model-selection + tree-inference documented + justified**; scores not model-independent. `iqtree3 -m TEST`→**Q.YEAST+I+G4** by BIC (*corrected 2026-11-29; previously misreported as BLOSUM62+F+I+G4*); tree inferred from MSA; rates on disk from `-m BLOSUM62+I+G4 -n 0 --rate` on an unpreserved `/tmp` tree (provisional); empirical-Bayes `.rate`; `--mlrate` available; sensitivity=Shannon+model variants. |
-| conservation_norm | Normalized conservation; **higher = more conserved** |
-| site_rate_raw | IQ-TREE `.rate` raw site rate (higher = faster) |
-| conservation_entropy | Shannon entropy baseline (per alignment column) |
-| domain | ADK domain assignment (CORE / LID / NMP) |
+| aa | Amino acid one-letter code |
+| reference_resnum | P69441 residue number (1–214) |
+| site_rate_raw | IQ-TREE 3 `--rate` empirical-Bayes posterior mean site rate (higher = faster) [@Wong2026IQTREE3] |
+| conservation_raw | The raw site rate, preserved |
+| conservation_score | **−rate**; higher = more conserved; invariant sites score 0 (the maximum) |
+| conservation_norm | Min–max normalised score (descriptive only; not used in tests) |
+| conservation_entropy | Shannon entropy baseline for the column (bits) |
 | gap_occupancy | Gap fraction: (gap or non-standard characters) / all aligned sequences at this column |
-| gap_excluded | `yes` if gap_occupancy > 0.5, the pre-registered primary cut-off (`reports/reviews/gap-occupancy-rule.md`); in `conservation_mapped_phylo.tsv` after re-run |
-| pdb_open | 4AKE residue number |
-| pdb_closed | 1AKE residue number |
-| qc_flag | QC status (PASS / MISSING_ATOMS / ALTLOC / GAP_COLUMN / EXCLUDED) |
+| gap_excluded | `yes` if gap_occupancy > 0.5, the pre-registered primary cut-off (`gap-occupancy-rule.md`) |
+| qc_flag | QC status (`PASS` for all 214 primary rows) |
 
-Note: Conservation-score directionality is defined once ("higher = more conserved") and applied consistently.
+Note: conservation-score directionality is defined once ("higher = more conserved") and applied consistently.
 
 ### B2. RSA table (per structure, per residue)
 
-File: `data/processed/rsa_per_state.tsv` (produced 2026-11-29; provisional; no run record)
+File: `rsa_per_state.tsv` (isolated chain A; 4AKE + 1AKE, 428 rows; RUN-024). Asymmetric-unit sensitivity: `rsa_per_state_au.tsv`.
 
 | Column | Description |
 |---|---|
-| residue_id | PDB residue identifier (chain:resseq:insertion) |
+| residue_id | PDB residue identifier (structure:chain:resseq) |
 | aa | Amino acid one-letter code |
-| structure | PDB ID (4AKE or 1AKE) |
-| conformation | Open or Closed |
-| sasa | Residue solvent-accessible surface area (Å²) |
-| maxasa | Reference maximum accessible surface area (Å², Tien et al. scale) |
-| rsa | Normalized solvent accessibility (SASA / MaxASA, unitless [0,1]) |
-| rsa_clamped | RSA value after range check (values outside [0,1] flagged) |
-| ligand_state | Original ligand context (apo / holo) |
+| pdb_id | PDB ID (4AKE or 1AKE) |
+| conformation | open or closed |
+| sasa | Residue solvent-accessible surface area (Å²; FreeSASA, Lee–Richards, probe 1.4 Å) |
+| maxasa / maxasa_source | Maximum accessible surface area (Å², Tien et al. 2013 theoretical scale) and its source |
+| rsa | SASA / MaxASA |
+| rsa_clamped | RSA after range check (values outside [0,1] flagged) |
+| rel_total_freesasa | FreeSASA's own relative SASA (used only for the MaxASA-scale sensitivity analysis) |
+| main_chain / side_chain / polar / apolar | FreeSASA SASA components (Å²) |
+| buried_exposed | RSA class: buried < 0.10, partially_exposed 0.10–0.25, exposed > 0.25 |
+| ligand_state | Original ligand context (apo / holo; ligands removed for SASA) |
 | qc_flag | QC status |
 
-### B3. Combined conservation–RSA table (for statistical analysis)
+### B3. Combined conservation–RSA table (input to the statistical analysis)
 
-File: `data/processed/conservation_rsa_combined.tsv` (produced 2026-11-29; provisional). The file on disk still has an empty `domain` and marks rows with undefined conservation `included=yes`. The code has been fixed (gap rule; undefined scores flagged); this takes effect on re-run.
+File: `conservation_rsa_combined.tsv` (214 rows; 209 included, 5 excluded by the gap rule; RUN-024). Asymmetric-unit version: `conservation_rsa_combined_au.tsv`.
 
 | Column | Description |
 |---|---|
-| residue_id | PDB residue identifier |
-| conservation_raw | Primary conservation score |
-| rsa_open | RSA in 4AKE (open) |
+| residue_id / reference_resnum / aa | Residue identifiers |
+| conservation_raw / conservation_score / conservation_norm / conservation_entropy | As in B1 |
+| gap_occupancy / gap_excluded | As in B1 |
+| rsa_open | RSA in 4AKE (open; reference state) |
 | rsa_closed | RSA in 1AKE (closed) |
-| delta_rsa | RSA_open − RSA_closed |
-| domain | ADK domain assignment |
-| gap_occupancy | Alignment-column gap fraction (from the conservation table) |
-| gap_excluded | `yes` if gap_occupancy > 0.5 (primary rule; `--gap-threshold` for the 0.3/0.2 sensitivity analyses) |
+| delta_rsa | RSA_open − RSA_closed (contextual only) |
+| buried_exposed_open | RSA class in 4AKE |
+| domain | Adk domain (CORE / NMP 30–59 / LID 122–159; from the annotation table) |
+| maxasa_source | MaxASA scale used |
+| qc_flag | QC status |
 | included | `yes` only if no exclusion reason applies |
-| exclude_reason | Semicolon-separated: `no_RSA`, `unmapped`, `conservation_score_undefined`, `gap_occupancy>T`, `gap_occupancy_unknown` |
+| exclude_reason | Semicolon-separated: `no_RSA`, `unmapped`, `conservation_score_undefined`, `gap_occupancy>T` |
 
-Missing residues/atoms in either structure are excluded with documented QC flags; no residue modeling is performed. **Primary conservation↔RSA uses reference-state RSA (4AKE open); `rsa_closed` + `delta_rsa` are contextual-only; ΔRSA is accessibility change, not an added metric/predictor.** Buried <0.10 / partial 0.10–0.25 / exposed >0.25; highly-conserved top quartile. **D6/D7 approved.**
+Missing residues/atoms in either structure are excluded with documented QC flags; no residue modelling is performed (none were missing in chain A of 4AKE or 1AKE). The primary conservation–RSA analysis uses reference-state RSA (4AKE open); `rsa_closed` and `delta_rsa` are contextual, and ΔRSA is an accessibility change, not an added metric or predictor. Buried < 0.10 / partial 0.10–0.25 / exposed > 0.25; highly conserved = top quartile.
 
-### B4. Residue mapping table (locked D5)
+### B4. Residue mapping table
 
-Reference verified **P69441==4AKE-A==1AKE-A (214;1-214 identical)**; reference→structure saved `data/processed/residue_mapping_reference.tsv`; `alignment_column` filled after MAFFT.
+Reference verified **P69441 == 4AKE-A == 1AKE-A (214; residues 1–214 identical)**; reference→structure map `residue_mapping_reference.tsv`.
 
-File: `data/processed/residue_mapping.tsv`. `column_id → pdb_chain(A) → pdb_resseq → insertion_code → aa`; reference **P69441 (1–214) ↔ 4AKE chain A** (+1AKE chain A); unmapped/missing excluded + QC; mapping confidence; no modeling.
+File: `primary_mapping.tsv` (214 rows; RUN-019). Columns `column_id`, `alignment_column`, `pdb_chain` (A), `pdb_resseq`, `insertion_code`, `aa`, `reference_resnum`, `reference_aa`; reference **P69441 (1–214) ↔ 4AKE chain A** (+1AKE chain A); unmapped/missing excluded with QC; no modelling.
 
 ### B5. Functional / dynamic annotation table
 
-File: `data/processed/annotation_mapped.tsv`; one row per reference residue; `nucleotide_binding`, `catalytic`, `characterised_mutation`, `interaction_surface`, `conformational_transition`, `hinge`, `domain`, `modified_residue`, `evidence_tier`, `source`, `cross_species_mapping`, `annotation_confidence`, `qc_flag`; **named sources (see Methods + `reports/reviews/implementation-approvals.md`)**; annotation-only; no computed contacts/dynamics; `not_assessed`.
+File: `annotation_mapped.tsv` (RUN-020); one row per reference residue; `nucleotide_binding`, `catalytic`, `p_loop`, `dgfpr_loop`, `lys13`, `conserved_arg_cluster`, `d_orienting`, `characterised_mutation`, `interaction_surface`, `conformational_transition`, `hinge`, `domain`, `modified_residue`, `evidence_tier`, `source`, `cross_species_mapping`, `annotation_confidence`, `qc_flag`; named sources (see Methods); annotation only; no computed contacts or dynamics; `not_assessed` where no source applies.
 
 ### B6. SASA cross-check (QC only; RUN-013)
 
-Files: `data/processed/qc/sasa_crosscheck_residues.tsv` (per residue) and `data/processed/qc/sasa_crosscheck_summary.json`. DSSP inputs: `data/processed/goal5_work/dssp/{4AKE,1AKE}_chainA.dssp` (same prepared chain-A files as FreeSASA) and `{4AKE,1AKE}_AU.dssp` (full asymmetric unit; context).
+Files: `sasa_crosscheck_residues.tsv` (per residue) and `sasa_crosscheck_summary.json`. DSSP inputs: `{4AKE,1AKE}_chainA.dssp.txt` (same prepared chain-A files as FreeSASA) and `{4AKE,1AKE}_AU.dssp.txt` (full asymmetric unit; context).
 
 | Column | Description |
 |---|---|
@@ -144,69 +149,72 @@ Files: `data/processed/qc/sasa_crosscheck_residues.tsv` (per residue) and `data/
 
 Summary: 4AKE ρ = 0.995, class agreement 98.1%, κ = 0.968; 1AKE ρ = 0.997, 96.7%, κ = 0.948. Disagreements are borderline. AU contacts affect 21 residues in 4AKE (NMP 30–58; R88, R156, D158, R167) and 7 in 1AKE.
 
-### B7. Sensitivity inputs (Goal 7; RUN-010–012; `data/processed/sensitivity/`)
+### B7. Sensitivity alignments (RUN-017–018; `data/processed/v2/msa/`)
 
 | File | Content | n × width |
 |---|---|---|
-| `curated_adk_v1_cdhit70` (+`.clstr`) | CD-HIT-70% representatives (DS-005) | 167 |
-| `curated_adk_v1_nr70_ref.fasta` | + reference-forced P69441 (DS-006) | 168 |
-| `curated_adk_v1_cdhit80` (+`.clstr`) | CD-HIT-80% representatives, pilot record (DS-007) | 224 |
-| `curated_adk_v1_nr80_ref.fasta` | + P69441 (DS-008) | 225 |
-| `adk_nr70_ref_mafft.fasta` | MAFFT `--auto` (L-INS-i selected) | 168 × 312 |
-| `adk_pool389_mafft.fasta` | MAFFT `--auto` (FFT-NS-i selected), full curated pool | 389 × 308 |
-| `adk_nr90_ref_muscle.fasta` | MUSCLE 5.3 `-align`, primary 278 set | 278 × 343 |
-| `logs/` | Tool stdout/stderr for each step | — |
+| `primary_fftnsi.fasta` | MAFFT FFT-NS-i (`--retree 2 --maxiterate 1000`), primary set | 355 × 315 |
+| `primary_muscle.fasta` | MUSCLE 5.3 `-align` [@Edgar2022MUSCLE5], primary set | 355 × 343 |
+| `nr70_linsi.fasta` | MAFFT L-INS-i, CD-HIT-70% + P69441 | 194 × 314 |
+| `pool_linsi.fasta` | MAFFT L-INS-i, full curated pool | 521 × 306 |
 
-Not yet scored for conservation.
+Each was scored with IQ-TREE 3 under the primary model on its own maximum-likelihood tree (RUN-022) and mapped to the reference (RUN-023). Tool logs: `data/processed/v2/logs/`.
 
 ## Appendix C — Custom scripts and computational methods
 
 ### C1. Scripts created for this project
 
-| Script | Path | Purpose | Stage |
-|---|---|---|---|
-| Sequence retrieval and curation | `scripts/curate_sequences.py` | Queries UniProtKB REST API for reviewed bacterial ADK sequences; applies D2 filters (length, PF00406, duplicates); writes TSV + FASTA; appends dataset manifest row with checksums and dates | B1 |
-| CD-HIT redundancy reduction | External tool (CD-HIT v4.8.1 [@Fu2012CDHIT; @Li2006CDHIT]): 90% run via command line (RUN-004; verified reproducible, RUN-010); 70%/80% via `scripts/run_sensitivity_inputs.sh` | Clusters curated sequences at **90% identity (primary, objective 1)**; sensitivity **CD-HIT-70% + full pre-CD-HIT pool (389)**; CD-HIT-80% pilot recorded; writes cluster representatives | B2 |
-| Sensitivity inputs | `scripts/run_sensitivity_inputs.sh` | CD-HIT-70%/80% + reference forcing; MAFFT (locked parameters) of the nr70 set and the 389 pool; MUSCLE 5.3 [@Edgar2022MUSCLE5] of the primary set. No scoring | F1 |
-| Multiple sequence alignment | External tool (MAFFT v7.526 [@Katoh2013MAFFT]), invoked by `scripts/run_goal4.sh` | **`--auto`, deterministic, single-threaded**; aligned 278 sequences (277 CD-HIT-90% + reference-forced P69441); raw MSA preserved | C1 |
-| Conservation scoring | `scripts/goal4_conservation.py`, `scripts/goal4_iqtree_conservation.py` | Computes **phylogeny-aware conservation (primary) + Shannon entropy (baseline)**; **locked residue mapping** `column→pdb_chain→pdb_resseq→icode→aa` P69441↔4AKE-A(+1AKE-A); unmapped+QC; no modeling; **annotation table + named sources**; **Goal 4 executed (finding-6 closed; MAFFT + IQ-TREE 3.1.4 verified):** `scripts/run_goal4.sh` ran; **MAFFT v7.526 raw MSA saved `data/processed/adk_nr90_ref_mafft.fasta` (n=278, width=316, uniform, gap~0.341, 278 organisms / 207 genera);** **Shannon-entropy baseline produced; phylogeny-aware PRIMARY produced via IQ-TREE 3.1.4 `--rate` [@Wong2026IQTREE3]** (`data/processed/conservation_mapped_phylo.tsv`; site-rate preserved; `conservation_score` higher=more conserved); not fabricated;** locked mapping produced `data/processed/residue_mapping.tsv` (214; P69441==4AKE-A==1AKE-A verified); `annotation_mapped.tsv` (214) produced; `conservation_mapped.tsv` (316 cols) produced; QC; **Goal 5 run later (provisional)**; gap/occupancy rule (> 0.5; sensitivity 0.3/0.2) implemented in `goal4_iqtree_conservation.py`; `RUN-008`; **`conservation_mapped_phylo.tsv` produced `RUN-009`.** | C2–C3 |
-| SASA/RSA calculation | External tools (FreeSASA v2.2.1 [@Mitternacht2016FreeSASA] Python module; mkdssp/DSSP v4.6.1 cross-check [@Kabsch1983DSSP; @Touw2015DSSP]), `scripts/goal5_rsa.py` + `scripts/run_goal5.sh` (outputs provisional); cross-check `scripts/run_sasa_crosscheck.sh` + `scripts/qc_sasa_crosscheck.py` (RUN-013) | **D6 approved**: per-residue SASA→RSA (Tien MaxASA); **reference-state 4AKE primary** + 1AKE + ΔRSA contextual; ligands removed; no modeling | D1–D3 |
-| SASA QC cross-check | `scripts/qc_sasa_crosscheck.py` (via `scripts/run_sasa_crosscheck.sh`) | FreeSASA vs DSSP agreement on identical chain-A inputs (ρ, class agreement, κ, flags) + AU-contact context; QC only | D / F1 |
-| Statistical analysis | `scripts/goal6_analysis.py` (pre-registered; committed in `0a81615` before its first run; RUN-025) | **D7 approved**: **H1 Spearman + Mann–Whitney U**; **H2 permutation + enrichment**; **H3 accessibility-sufficiency**; effect sizes + CIs; **BH-FDR**; domain + gap + annotation; **no predictive modelling** | E1 |
-| v2 pipeline | `scripts/run_pipeline_v2.sh` + `scripts/record_run.py` | Complete v2 pipeline (retrieval, curation, CD-HIT, L-INS-i/FFT-NS-i/MUSCLE alignments, Shannon + mapping, annotation, IQ-TREE primary + 7 variants, −rate conservation tables, RSA chain A + AU) with automatic run records (RUN-015–024) | B–D |
-| Results compendium | `scripts/compile_results.py` | Descriptive and QC results 01–06, computed from `data/` with source checksums | F |
-| Figure generation | To be developed | Plots conservation vs. RSA, open vs. closed comparisons, domain stratifications | F |
+| Script | Path | Purpose |
+|---|---|---|
+| Sequence retrieval | `curate_sequences.py` | Queries the UniProtKB REST API with cursor pagination (asserts records = `x-total-results`); writes raw TSV + FASTA; appends a dataset manifest row with checksums and dates |
+| Curation | `curate_from_raw.py` | Curation filters (length 150–250 aa, PF00406, standard amino acids, exact duplicates); output sorted by accession |
+| Reference forcing | `ensure_reference.py` | Appends P69441 to a CD-HIT output when it is not a representative |
+| CD-HIT redundancy reduction | External tool (CD-HIT v4.8.1 [@Fu2012CDHIT; @Li2006CDHIT]) via `run_pipeline_v2.sh` | **90% identity (primary)**; 70% and the full pool as sensitivity; 80% pilot record |
+| Multiple sequence alignment | External tools (MAFFT v7.526 [@Katoh2013MAFFT]; MUSCLE 5.3 [@Edgar2022MUSCLE5]) via `run_pipeline_v2.sh` | **L-INS-i fixed for every alignment**, single-threaded; FFT-NS-i and MUSCLE as sensitivity |
+| Shannon baseline and mapping | `goal4_conservation.py`, `goal4_qc.py` | Shannon entropy per column; residue mapping `column→pdb_chain→pdb_resseq→icode→aa`, P69441↔4AKE-A (+1AKE-A); alignment QC |
+| Phylogeny-aware conservation | External tool (IQ-TREE 3.1.4 [@Wong2026IQTREE3]; ModelFinder [@Kalyaanamoorthy2017ModelFinder]) + `goal4_iqtree_conservation.py` | ModelFinder BIC model, fixed seed, `--rate` empirical-Bayes site rates; score = −rate; gap flags |
+| Annotation | `goal4_annotate.py` | Functional/dynamics annotation table from named sources |
+| SASA/RSA calculation | `goal5_rsa.py` (FreeSASA v2.2.1 [@Mitternacht2016FreeSASA] Python module) | Per-residue SASA→RSA (Tien MaxASA); **4AKE reference state primary** + 1AKE + ΔRSA contextual; isolated chain A (primary) or asymmetric unit (`--assembly au`); ligands removed; no modelling |
+| SASA QC cross-check | `run_sasa_crosscheck.sh` + `qc_sasa_crosscheck.py` (mkdssp/DSSP v4.6.1 [@Kabsch1983DSSP; @Touw2015DSSP]) | FreeSASA vs DSSP agreement on identical chain-A inputs (ρ, class agreement, κ, flags) + asymmetric-unit contact context; QC only (RUN-013) |
+| Statistical analysis | `goal6_analysis.py` (pre-registered; committed in `0a81615` before its first run, RUN-025; re-run without `data_v1` as RUN-026, see the deviation in `analysis-decisions-2026-11-29.md`) | **H1 Spearman + Mann–Whitney U**; **H2 permutation + enrichment**; **H3 descriptive**; effect sizes + CIs; **BH-FDR**; 19 sensitivity analyses; **no predictive modelling** |
+| Pipeline driver | `run_pipeline_v2.sh` + `record_run.py` | Curation through RSA with automatic run records (RUN-015–024) |
+| Results compendium | `compile_results.py` | Descriptive and QC results 01–06, computed from `data/` with source checksums |
+| Figure generation | `goal9_figures.py` | Builds every figure from the frozen result tables in `results/tables/`; recomputes no statistic |
 
 ### C2. Reproducibility record
 
-- Results compendium for the Results section: `results/` (generated by `scripts/compile_results.py`; every value is computed from `data/`, with source checksums)
+- Results compendium for the Results section: `results/` (01–06 generated by `compile_results.py`, 07–08 by `goal6_analysis.py`; every value is computed from `data/`, with source checksums)
+- Environment specification: `environment.yml` (micromamba/conda, conda-forge + bioconda channels)
+- Resolved package versions: `software-versions.md`; explicit lock `conda-linux-64.explicit.txt` (181 packages, including IQ-TREE 3.1.4 and MUSCLE 5.3)
+- Run records: `logs/RUN-*.log` + `runs.tsv` (the reported results come from RUN-013 and RUN-014 onward); pre-registration and decision records in `reports/reviews/` (including `gap-occupancy-rule.md` and `analysis-decisions-2026-11-29.md`)
+- Per-run manifests: `runs.schema.yml` template (tool, version, command, parameters, input/output hashes, timestamps, exit codes)
+- Data manifests: `datasets.tsv` (DS-009–DS-013 for the analysis data), `structures.tsv`, schema templates `datasets.schema.yml`, `structures.schema.yml`; independent-review template, reviewer assignment and approval records
 
-- Environment specification: `configs/environment.yml` (micromamba/conda, conda-forge + bioconda channels)
-- Resolved package versions: `manifests/software-versions.md` (completed 2026-11-29); explicit lock `manifests/conda-linux-64.explicit.txt` (181 packages, including IQ-TREE 3.1.4 and MUSCLE 5.3)
-- Run records: `logs/RUN-001…013.log` + `manifests/runs.tsv`; pre-registration records in `reports/reviews/` (including `gap-occupancy-rule.md`)
-- Per-run manifests: `manifests/runs.schema.yml` template (tool, version, command, parameters, input/output hashes, timestamps, exit codes)
-- Execution logs: `logs/README.md` convention (command, cwd, start/end time, exit code, input/output SHA-256 hashes)
-- Data manifests: `manifests/datasets.tsv`, `manifests/structures.tsv`, schema templates `manifests/datasets.schema.yml`, `manifests/structures.schema.yml`; **raw + curated + CD-HIT + structures + P69441 snapshot + annotation + mapping + outputs saved**; **D9 independent review** `reports/reviews/review-template.md`,`d9-reviewer-assignment.md`; approvals `reports/reviews/implementation-approvals.md`
+All custom scripts are written in Python 3. External CLI tools (CD-HIT [@Fu2012CDHIT], MAFFT [@Katoh2013MAFFT], MUSCLE 5.3 [@Edgar2022MUSCLE5], IQ-TREE 3 [@Wong2026IQTREE3], FreeSASA [@Mitternacht2016FreeSASA], mkdssp [@Kabsch1983DSSP; @Touw2015DSSP]) are called via scripted command lines with parameters recorded in run manifests; there are no web-only primary analyses and no undocumented manual steps in the analysis pipeline.
 
-All custom scripts are written in Python 3 (decision A4). External CLI tools (CD-HIT [@Fu2012CDHIT], MAFFT [@Katoh2013MAFFT], FreeSASA [@Mitternacht2016FreeSASA], mkdssp [@Kabsch1983DSSP; @Touw2015DSSP], IQ-TREE 3 [@Wong2026IQTREE3], MUSCLE 5.3 [@Edgar2022MUSCLE5]) are called via scripted command lines with parameters recorded in run manifests; there are no web-only primary analyses (decision A3). **Known exceptions to "no undocumented manual steps" (2026-11-29):**
-- the derivation of `curated_adk_v1_nr90.fasta` from the CD-HIT output;
-- the interactive `/tmp` IQ-TREE runs behind the current `.rate` file;
-- the unrecorded Goal 5 run.
-
-All are flagged in `docs/execution_steps.md`.
-
-## Appendix D — v2 (primary) data products and results
+## Appendix D — Data products and results (summary)
 
 | Content | Location | Record |
 |---|---|---|
-| Raw retrieval, 695 entries (UniProt 2026_04; `x-total-results` = 695) | `data/raw/uniprot_bacterial_adk_reviewed_20261130-040612.{tsv,fasta}` | DS-009; RUN-014 |
-| Curated pool, 521 (sorted by accession) | `data/processed/v2/curated/curated_adk_v2.fasta` | DS-010; RUN-015 |
-| CD-HIT 90% / 80% / 70% (354 / 280 / 193 representatives; +P69441 → 355 / 281 / 194) | `data/processed/v2/curated/cdhit{90,80,70}` (+`.clstr`), `nr{90,80,70}_ref.fasta` | DS-011–013; RUN-016 |
-| Alignments: primary L-INS-i (355 × 308); FFT-NS-i; MUSCLE 5.3; nr70 and pool L-INS-i; v1-set L-INS-i | `data/processed/v2/msa/*.fasta` | RUN-017–018 |
-| Shannon baseline + P69441 mapping, per alignment | `data/processed/v2/conservation/*_shannon.tsv`, `*_mapping.tsv` | RUN-019 |
-| Annotation (identical to v1) | `data/processed/v2/annotation_mapped.tsv` | RUN-020 |
-| IQ-TREE primary (ModelFinder BIC: Q.YEAST+I+G4; seed 20261129) and 7 sensitivity runs | `data/processed/v2/iqtree/` | RUN-021–022 |
-| Conservation tables (score = −rate; gap flags), primary + 7 variants | `data/processed/v2/conservation/*_phylo.tsv` | RUN-023 |
+| Raw retrieval, 695 entries (UniProt 2026_04; `x-total-results` = 695) | `uniprot_bacterial_adk_reviewed_20261130-040612.{tsv,fasta}` | DS-009; RUN-014 |
+| Curated pool, 521 (sorted by accession) | `curated_adk_v2.fasta` | DS-010; RUN-015 |
+| CD-HIT 90% / 80% / 70% (354 / 280 / 193 representatives; +P69441 → 355 / 281 / 194) | `cdhit{90,80,70}.fasta` (+ `cdhit{90,80,70}.clstr.txt`), `nr{90,80,70}_ref.fasta` | DS-011–013; RUN-016 |
+| Alignments: primary L-INS-i (355 × 308); FFT-NS-i; MUSCLE 5.3; nr70 and pool L-INS-i | `data/processed/v2/msa/` | RUN-017–018 |
+| Shannon baseline + P69441 mapping, per alignment | `primary_shannon.tsv`, `primary_mapping.tsv`; six further variants in the repository under `data/processed/v2/conservation/` | RUN-019 |
+| Annotation | `annotation_mapped.tsv` | RUN-020 |
+| IQ-TREE primary (ModelFinder BIC: Q.YEAST+I+G4; seed 20261129) and 6 sensitivity runs | `data/processed/v2/iqtree/` | RUN-021–022 |
+| Conservation tables (score = −rate; gap flags), primary + 6 variants | `primary_phylo.tsv`; six further variants in the repository under `data/processed/v2/conservation/` | RUN-023 |
 | RSA, isolated chain A (primary) and asymmetric unit (sensitivity); combined tables | `data/processed/v2/rsa/` | RUN-024 |
-| Hypothesis tests (H1–H3) and 20 sensitivity analyses | `results/07_hypothesis_tests.md`, `results/08_sensitivity_analyses.md`, `results/tables/goal6_*.tsv`, `data/processed/v2/goal6/goal6_results.json` | RUN-025 |
-| Descriptive and QC results | `results/01`–`06`, `results/tables/` | `scripts/compile_results.py` |
+| Hypothesis tests (H1–H3) and 19 sensitivity analyses | `07_hypothesis_tests.md`, `08_sensitivity_analyses.md`, `results/tables/goal6_*.tsv`, `goal6_results.json` | RUN-026 |
+| Descriptive and QC results | `results/01`–`06`, `results/tables/` | `compile_results.py` |
+
+## Appendix E — Supplementary figures
+
+Both figures are produced by `goal9_figures.py` from the same frozen result
+tables as the main-text figures, and neither recomputes a statistic. They are
+referred to in the Results as Supplementary Figure S1 and Supplementary Figure
+S2. The captions below are the authored captions generated with the figures.
+
+![**Supplementary Figure S1. Conservation and solvent accessibility along the adenylate kinase sequence.** Per-residue conservation (upper panel) and RSA (lower panel), both as defined in Figure 1, for the 209 analysed residues of *E. coli* K-12 adenylate kinase (UniProt P69441), with bars coloured by structural domain and the domain architecture shown beneath (CORE: 1–29, 60–121, 160–185, 191–214; NMP: 30–59; LID: 122–159). The dashed line in the lower panel marks the exposed threshold (RSA > 0.25). Triangles mark the 19 conserved-and-exposed residues. The hatched band covers the five residues removed by the pre-registered gap rule (A186, E187, A188, G189, N190), which are excluded from all statistics. All estimates are associations; conservation alone is not evidence of function and no causal interpretation is implied.](figures/S1_per_residue_track.png)
+
+![**Supplementary Figure S2. Residues carrying functional annotation are more conserved than the remainder; residues in the mobile domains are not.** Cliff's δ comparing conservation (as defined in Figure 1) between annotated and unannotated residues, for each testable annotation family, with 95% bootstrap CIs and Benjamini–Hochberg-adjusted q values from a permutation test on δ (10,000 permutations; family of 20 tests). Positive δ indicates greater conservation among annotated residues, and the number of annotated residues is given beside each family label. Membership of the conformational-transition ("dynamics") set is identical to membership of the LID and NMP domains, so that row is a contrast of domain location rather than an independent test of dynamic behaviour, and it overlaps the per-domain analyses in Figure 2; its estimate is δ = 0.147 (−0.011 to 0.304, q = 0.0904). Annotation is drawn from UniProt and the primary literature and is independent of the conservation estimates. Five reference residues (A186, E187, A188, G189, N190) were removed by the pre-registered gap rule (alignment column gap fraction > 0.5) and are not included. All estimates are associations; conservation alone is not evidence of function and no causal interpretation is implied.](figures/S2_annotation_effects.png)

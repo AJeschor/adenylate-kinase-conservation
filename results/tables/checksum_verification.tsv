@@ -1,33 +1,4 @@
 run_id	path	recorded	current	match
-RUN-001	data/raw/uniprot_bacterial_adk_reviewed_20261129-075011.tsv	2a76efe79451	2a76efe79451	yes
-RUN-002	data/raw/uniprot_bacterial_adk_reviewed_20261129-075011.fasta	93dbe840baa4	93dbe840baa4	yes
-RUN-003	data/processed/curated_adk_v1.fasta	0063476e66d5	0063476e66d5	yes
-RUN-004	data/processed/curated_adk_v1_nr90.fasta	0a052ebd93c9	0a052ebd93c9	yes
-RUN-004	data/processed/curated_adk_v1_cdhit90.clstr	76a81de0c46b	76a81de0c46b	yes
-RUN-004	data/processed/curated_adk_v1_cdhit90	b794d202b839	b794d202b839	yes
-RUN-005	data/processed/curated_adk_v1_nr90_ref.fasta	4e61dea18139	4e61dea18139	yes
-RUN-006	data/reference/structures/4AKE.pdb	ff798ee87918	ff798ee87918	yes
-RUN-006	data/reference/structures/4AKE.cif	fcb2ff49a3e2	fcb2ff49a3e2	yes
-RUN-006	data/reference/structures/1AKE.pdb	651e952f55f1	651e952f55f1	yes
-RUN-006	data/reference/structures/1AKE.cif	01f41b1b4231	01f41b1b4231	yes
-RUN-007	data/reference/P69441_uniprot.json	43e7e0ba2bf6	43e7e0ba2bf6	yes
-RUN-008	data/processed/adk_nr90_ref_mafft.fasta	de02e50b206b	de02e50b206b	yes
-RUN-008	data/processed/conservation_mapped.tsv	5b1b8b82b4be	5b1b8b82b4be	yes
-RUN-008	data/processed/residue_mapping.tsv	6c8afe2b11a3	6c8afe2b11a3	yes
-RUN-008	data/processed/annotation_mapped.tsv	df9be80ac3f1	df9be80ac3f1	yes
-RUN-009	data/processed/conservation_mapped_phylo.tsv	551556e1125e	4e71c48f1be1	NO
-RUN-009	data/processed/goal4_iqtree.treefile	04300dbc95a2	dc11b8eb80f6	NO
-RUN-009	data/processed/goal4_iqtree_rates.rate	136a5fa97d55	f4eea5ffac99	NO
-RUN-009	data/processed/goal4_iqtree.model.gz	0c72a62bde74	0c72a62bde74	yes
-RUN-010	data/processed/sensitivity/curated_adk_v1_cdhit70	39eb1654403f	39eb1654403f	yes
-RUN-010	data/processed/sensitivity/curated_adk_v1_cdhit70.clstr	225448dbeee8	225448dbeee8	yes
-RUN-010	data/processed/sensitivity/curated_adk_v1_nr70_ref.fasta	6841d709be10	6841d709be10	yes
-RUN-010	data/processed/sensitivity/curated_adk_v1_cdhit80	02d7baacd65e	02d7baacd65e	yes
-RUN-010	data/processed/sensitivity/curated_adk_v1_cdhit80.clstr	0a964d2cc5f6	0a964d2cc5f6	yes
-RUN-010	data/processed/sensitivity/curated_adk_v1_nr80_ref.fasta	4135173f6523	4135173f6523	yes
-RUN-011	data/processed/sensitivity/adk_nr70_ref_mafft.fasta	bb40bec3be31	bb40bec3be31	yes
-RUN-011	data/processed/sensitivity/adk_pool389_mafft.fasta	6757a9c4f659	6757a9c4f659	yes
-RUN-012	data/processed/sensitivity/adk_nr90_ref_muscle.fasta	fa0b86b562fe	fa0b86b562fe	yes
 RUN-013	data/processed/goal5_work/dssp/4AKE_chainA.dssp	4e46b694c8a1	4e46b694c8a1	yes
 RUN-013	data/processed/goal5_work/dssp/1AKE_chainA.dssp	a6961da27131	a6961da27131	yes
 RUN-013	data/processed/goal5_work/dssp/4AKE_AU.dssp	dc0207df6e2f	dc0207df6e2f	yes
@@ -94,13 +65,23 @@ RUN-024	data/processed/v2/rsa/rsa_per_state.tsv	6c90f154a362	6c90f154a362	yes
 RUN-024	data/processed/v2/rsa/conservation_rsa_combined.tsv	e56c92c645d9	e56c92c645d9	yes
 RUN-024	data/processed/v2/rsa/rsa_per_state_au.tsv	1a80b6ecd4b8	1a80b6ecd4b8	yes
 RUN-024	data/processed/v2/rsa/conservation_rsa_combined_au.tsv	a54918741678	a54918741678	yes
-RUN-025	data/processed/v2/goal6/goal6_results.json	2f675468e42a	2f675468e42a	yes
-RUN-025	results/07_hypothesis_tests.md	0ec8b7c8c0d1	0ec8b7c8c0d1	yes
-RUN-025	results/08_sensitivity_analyses.md	edab976011fd	edab976011fd	yes
-RUN-025	results/tables/goal6_conserved_exposed.tsv	d5c7c4eb307f	d5c7c4eb307f	yes
-RUN-025	results/tables/goal6_excluded_residues.tsv	500859e0fb3a	500859e0fb3a	yes
-RUN-025	results/tables/goal6_h1.tsv	2c65a65affa2	2c65a65affa2	yes
-RUN-025	results/tables/goal6_h2_comparison.tsv	e6849dbefbfb	e6849dbefbfb	yes
-RUN-025	results/tables/goal6_h2_enrichment.tsv	d96c4da0cb77	d96c4da0cb77	yes
-RUN-025	results/tables/goal6_residue_table.tsv	f070412f1169	f070412f1169	yes
-RUN-025	results/tables/goal8_sensitivity_summary.tsv	d8f5e79f6aab	d8f5e79f6aab	yes
+RUN-025	data/processed/v2/goal6/goal6_results.json	2f675468e42a	9d1d5a67b49c	superseded by RUN-026
+RUN-025	results/07_hypothesis_tests.md	0ec8b7c8c0d1	0ec8b7c8c0d1	superseded by RUN-026
+RUN-025	results/08_sensitivity_analyses.md	edab976011fd	afc97cdf261b	superseded by RUN-026
+RUN-025	results/tables/goal6_conserved_exposed.tsv	d5c7c4eb307f	d5c7c4eb307f	superseded by RUN-026
+RUN-025	results/tables/goal6_excluded_residues.tsv	500859e0fb3a	500859e0fb3a	superseded by RUN-026
+RUN-025	results/tables/goal6_h1.tsv	2c65a65affa2	2c65a65affa2	superseded by RUN-026
+RUN-025	results/tables/goal6_h2_comparison.tsv	e6849dbefbfb	e6849dbefbfb	superseded by RUN-026
+RUN-025	results/tables/goal6_h2_enrichment.tsv	d96c4da0cb77	d96c4da0cb77	superseded by RUN-026
+RUN-025	results/tables/goal6_residue_table.tsv	f070412f1169	f070412f1169	superseded by RUN-026
+RUN-025	results/tables/goal8_sensitivity_summary.tsv	d8f5e79f6aab	763984a38bf4	superseded by RUN-026
+RUN-026	data/processed/v2/goal6/goal6_results.json	9d1d5a67b49c	9d1d5a67b49c	yes
+RUN-026	results/07_hypothesis_tests.md	0ec8b7c8c0d1	0ec8b7c8c0d1	yes
+RUN-026	results/08_sensitivity_analyses.md	afc97cdf261b	afc97cdf261b	yes
+RUN-026	results/tables/goal6_conserved_exposed.tsv	d5c7c4eb307f	d5c7c4eb307f	yes
+RUN-026	results/tables/goal6_excluded_residues.tsv	500859e0fb3a	500859e0fb3a	yes
+RUN-026	results/tables/goal6_h1.tsv	2c65a65affa2	2c65a65affa2	yes
+RUN-026	results/tables/goal6_h2_comparison.tsv	e6849dbefbfb	e6849dbefbfb	yes
+RUN-026	results/tables/goal6_h2_enrichment.tsv	d96c4da0cb77	d96c4da0cb77	yes
+RUN-026	results/tables/goal6_residue_table.tsv	f070412f1169	f070412f1169	yes
+RUN-026	results/tables/goal8_sensitivity_summary.tsv	763984a38bf4	763984a38bf4	yes

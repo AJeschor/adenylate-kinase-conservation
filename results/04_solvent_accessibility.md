@@ -27,7 +27,7 @@ FreeSASA 2.2.1 (library defaults: Lee–Richards, probe 1.4 Å). HETATM records 
 | asymmetric unit (sensitivity) | 1AKE | NMP | 30 | 8 | 8 | 14 | 0.244 | 0 |
 | asymmetric unit (sensitivity) | 1AKE | LID | 38 | 9 | 6 | 23 | 0.293 | 0 |
 
-Domains: UniProt NMP 30–59, LID 122–159, CORE = remainder. The isolated-chain values are asserted identical to the v1 RSA run. Tables: `results/tables/rsa_class_counts.tsv`; per-residue `results/tables/rsa_per_residue.tsv`.
+Domains: UniProt NMP 30–59, LID 122–159, CORE = remainder. Tables: `results/tables/rsa_class_counts.tsv`; per-residue `results/tables/rsa_per_residue.tsv`.
 
 **Effect of the partner chain (asymmetric unit vs isolated chain):** residues changing class — 4AKE: 14 (S30, T31, G32, L35, R36, V39, Q48, M53, D54, G56, R88, R156, D158, R167); 1AKE: 3 (V169, H172, Q173).
 
@@ -44,7 +44,7 @@ Domains: UniProt NMP 30–59, LID 122–159, CORE = remainder. The isolated-chai
 | 4AKE | 214 | 0.9954 | 0.9957 | 0.0109 | 0.0641 | 98.1% | 0.9684 | 4 |
 | 1AKE | 214 | 0.997 | 0.9955 | 0.009 | 0.0936 | 96.7% | 0.9484 | 7 |
 
-Applies unchanged to v2, because the isolated-chain RSA values are identical. All disagreements are borderline (both values within about 0.05 of a class boundary): `results/tables/sasa_crosscheck_disagreements.tsv`. Descriptive; no acceptance criterion was pre-registered.
+The cross-check used the same prepared isolated-chain files as the RSA values above. All disagreements are borderline (both values within about 0.05 of a class boundary): `results/tables/sasa_crosscheck_disagreements.tsv`. Descriptive; no acceptance criterion was pre-registered.
 
 **Sources (SHA-256, first 12 hex):**
 

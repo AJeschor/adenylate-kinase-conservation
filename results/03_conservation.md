@@ -52,7 +52,6 @@ Full ranking (59 models): `results/tables/modelfinder_bic_ranking.tsv`.
 | aln_muscle | alignment MUSCLE 5.3 | 355 × 343 | Q.YEAST+I+G4 | -80867.1634 | 13 | 0.992 |
 | red_nr70 | redundancy CD-HIT-70% + P69441 | 194 × 314 | Q.YEAST+I+G4 | -57197.3748 | 7 | 0.970 |
 | red_pool | full curated pool (pre-CD-HIT) | 521 × 306 | Q.YEAST+I+G4 | -85962.5199 | 14 | 0.997 |
-| data_v1 | v1 truncated-retrieval CD-HIT-90% set | 278 × 305 | Q.YEAST+I+G4 | -66114.3642 | 14 | 0.993 |
 
 ρ is computed across the reference residues present in both tables; it measures how closely the variant scores track the primary scores (agreement, not a hypothesis test). Table: `results/tables/conservation_variants.tsv`.
 

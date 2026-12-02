@@ -34,7 +34,7 @@ Evidence tiers: none 186, annotation 26, inferred 2. Confidence: low 187, high 2
 - Non-binding residues are coded `not_assessed`.
 - Some motifs (P-loop, DGFPR) were historically defined by conservation, which is partly circular for H2.
 
-Table: `results/tables/annotation_sets.tsv`. The v2 table is asserted identical to v1, because annotation is keyed to reference residues.
+Table: `results/tables/annotation_sets.tsv`. Annotation is keyed to P69441 reference residues.
 
 **Sources (SHA-256, first 12 hex):**
 

@@ -11,7 +11,6 @@
 | same set, MUSCLE 5.3 | MUSCLE5 PPP | 355 | 343 | 0.393 | 129 | 5 | 18 | 32 |
 | CD-HIT-70% + P69441, L-INS-i | L-INS-i | 194 | 314 | 0.338 | 99 | 5 | 25 | 33 |
 | full curated pool, L-INS-i | L-INS-i | 521 | 306 | 0.318 | 92 | 5 | 9 | 29 |
-| v1 CD-HIT-90% set, L-INS-i | L-INS-i | 278 | 305 | 0.317 | 90 | 5 | 15 | 32 |
 
 MAFFT strategy fixed to L-INS-i (`--localpair --maxiterate 1000`, single-threaded) for every alignment (decision h); FFT-NS-i and MUSCLE are sensitivity alignments. Strategies are read from the tool logs. Table: `results/tables/alignment_summary.tsv`.
 
@@ -36,9 +35,6 @@ Exclude a residue when its column's gap fraction is > 0.5 (primary); sensitivity
 | full curated pool, L-INS-i | > 0.5 | primary | 5 | A186 E187 A188 G189 N190 |
 | full curated pool, L-INS-i | > 0.3 | sensitivity | 9 | V142 E143 K145 D146 A186 E187 A188 G189 N190 |
 | full curated pool, L-INS-i | > 0.2 | sensitivity | 29 | P128 S129 G130 R131 V132 Y133 H134 V135 K136 F137 N138 P139 P140 K141 V142 E143 G144 K145 D146 D147 V148 T149 G150 E151 A186 E187 A188 G189 N190 |
-| v1 CD-HIT-90% set, L-INS-i | > 0.5 | primary | 5 | A186 E187 A188 G189 N190 |
-| v1 CD-HIT-90% set, L-INS-i | > 0.3 | sensitivity | 15 | V135 K136 F137 N138 K141 V142 E143 G144 K145 D146 A186 E187 A188 G189 N190 |
-| v1 CD-HIT-90% set, L-INS-i | > 0.2 | sensitivity | 32 | V125 H126 A127 P128 S129 G130 R131 V132 Y133 H134 V135 K136 F137 N138 P139 P140 K141 V142 E143 G144 K145 D146 D147 V148 T149 G150 E151 A186 E187 A188 G189 N190 |
 
 Tables: `results/tables/gap_rule_exclusions.tsv`; per-residue gap fractions in every alignment: `results/tables/gap_fraction_per_reference_residue.tsv`. Primary values are asserted equal to `gap_occupancy` in `data/processed/v2/conservation/primary_shannon.tsv`.
 
@@ -51,5 +47,4 @@ Tables: `results/tables/gap_rule_exclusions.tsv`; per-residue gap fractions in e
 - `data/processed/v2/msa/primary_muscle.fasta` — `fb6fc7f65b58`
 - `data/processed/v2/msa/nr70_linsi.fasta` — `3f1a72eb0a56`
 - `data/processed/v2/msa/pool_linsi.fasta` — `5820b3a31446`
-- `data/processed/v2/msa/v1set_linsi.fasta` — `81d5baf5401b`
 - `data/processed/v2/conservation/primary_shannon.tsv` — `b80df6f67b31`

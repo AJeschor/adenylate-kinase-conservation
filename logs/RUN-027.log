@@ -1,0 +1,189 @@
+{
+  "command": "pymol -cq figures/F3_render.pml && python scripts/goal9_figures.py",
+  "duration_seconds": "",
+  "environment_id": ".conda/ak-conservation; lock manifests/conda-linux-64.explicit.txt",
+  "exit_code": 0,
+  "finished_at": "2026-11-30T17:41:55-05:00",
+  "input_files": [
+    {
+      "path": "results/tables/goal6_residue_table.tsv",
+      "sha256": "f070412f116937b554c9fd706c7ec2785a8d640f41d90c79dbb6347826b63c2f"
+    },
+    {
+      "path": "results/tables/goal6_conserved_exposed.tsv",
+      "sha256": "d5c7c4eb307fc3836aff72726c1bd180b5b96d27af2faa38fd994c25dba581f8"
+    },
+    {
+      "path": "results/tables/goal6_excluded_residues.tsv",
+      "sha256": "500859e0fb3a034a7e561c5ef920c2ec554fc19b66fda6336be0e890036f94fb"
+    },
+    {
+      "path": "results/tables/goal6_h1.tsv",
+      "sha256": "2c65a65affa226c3b5502500b4bb0aa8a22ed6d47b5d58de6b47105fc163e441"
+    },
+    {
+      "path": "results/tables/goal6_h2_comparison.tsv",
+      "sha256": "e6849dbefbfb4091b740f96087eb9208eb698beda2b6345d389996d736a08c10"
+    },
+    {
+      "path": "results/tables/goal8_sensitivity_summary.tsv",
+      "sha256": "763984a38bf40e5d5e2ee64f24073e249b5591106f4dba83e3332b2d9a17c326"
+    },
+    {
+      "path": "results/02_alignments_and_gap_rule.md",
+      "sha256": "d1d7960e5dcb80121223c13e5804a0a9bf3219a395afe1acd48c83aa4bd2a11d"
+    },
+    {
+      "path": "results/03_conservation.md",
+      "sha256": "c7dc187af9512c39536d9508001c8ac61a7f7f8ba3e2ed8a64ad2e47878f211f"
+    },
+    {
+      "path": "results/04_solvent_accessibility.md",
+      "sha256": "18fbd4c18ff23383a3ba2f5d9b0059b7dfbec332d0809cb1ee63f5e4d69825d0"
+    },
+    {
+      "path": "results/07_hypothesis_tests.md",
+      "sha256": "0ec8b7c8c0d132941530cde99e2e943a834d246054c7a2bcfddf80ed18593b66"
+    },
+    {
+      "path": "data/processed/v2/rsa/work/open_4AKE_chainA_nolig_altloc.pdb",
+      "sha256": "9b3ba4bb95fdb20d624064e7f573477087f7c1fa3304378f28ddd61a54e50412"
+    },
+    {
+      "path": "scripts/goal9_figures.py",
+      "sha256": "6e85e20ed829355144ee14a829e14742c899d9f31d338f68f53f58e580e778fd"
+    },
+    {
+      "path": "figures/F3a_domains.png",
+      "sha256": "cfc056ca13129cb4ba47c6a9b4ce36640a0e71332784062206377aaf4110c46f"
+    },
+    {
+      "path": "figures/F3b_conservation.png",
+      "sha256": "6ba5e2194191cc8ebc8df60b9a1938389db349609823d09437a2806b396c5e00"
+    },
+    {
+      "path": "figures/F3c_rsa.png",
+      "sha256": "cfb6a7d0f2588acb107a62dfdf7af0082be2808f9285b96396970774e27c3174"
+    }
+  ],
+  "log_file": "logs/RUN-027.log",
+  "notes": "Figures F1-F4, S1, S2, the F3 structure inputs and composite, six manuscript captions and the PyMOL render script. PROVISIONAL pending D9 independent review (Gate F). No new structural metric computed. PyMOL renders are not byte-reproducible (ray tracer); every matplotlib output is. Render script self-checks passed: 57/37/61/113/5 residues per bin.",
+  "operator": "AI agent (scripted)",
+  "output_files": [
+    {
+      "path": "figures/F1_rsa_vs_conservation.png",
+      "sha256": "e5f9e6e04bc78ece58bd63b7365f01c9c29728a95db2f866e7e626463abdcc28"
+    },
+    {
+      "path": "figures/F2_domain_burial.png",
+      "sha256": "e5526928d78903ca9d219bb58ba74e64f58f924b52d39c5d7b25fc7bed5e4c98"
+    },
+    {
+      "path": "figures/F3a_domains.png",
+      "sha256": "cfc056ca13129cb4ba47c6a9b4ce36640a0e71332784062206377aaf4110c46f"
+    },
+    {
+      "path": "figures/F3b_conservation.png",
+      "sha256": "6ba5e2194191cc8ebc8df60b9a1938389db349609823d09437a2806b396c5e00"
+    },
+    {
+      "path": "figures/F3c_rsa.png",
+      "sha256": "cfb6a7d0f2588acb107a62dfdf7af0082be2808f9285b96396970774e27c3174"
+    },
+    {
+      "path": "figures/F3_structures.png",
+      "sha256": "98eac367b8e8951855a14b820665babe7da985935a04e1ac98d3c2db8ea8da9f"
+    },
+    {
+      "path": "figures/F4_sensitivity.png",
+      "sha256": "abf5a8f75c6e62e13dfa4710605b678fbb0ee90c9b3dd31c69495d791c7d1b9f"
+    },
+    {
+      "path": "figures/S1_per_residue_track.png",
+      "sha256": "621522b65f05ee2b012ba270690efbe417f3bca5b14ab4228a0230a7a4902aaf"
+    },
+    {
+      "path": "figures/S2_annotation_effects.png",
+      "sha256": "7f32143550f702400f801d3a97b9dc1519a45748c9d06c926f4ac8cd18729f60"
+    },
+    {
+      "path": "figures/F1_rsa_vs_conservation.pdf",
+      "sha256": "a2a230e5fb1dfaa68d3fc40d7da287cbc33f1f23227fbdda01e97b8d50883c65"
+    },
+    {
+      "path": "figures/F2_domain_burial.pdf",
+      "sha256": "6510ef91157d1fa94ebfad3a16a02b32fb45d5fdfa51bf5f4500f8e980e921a3"
+    },
+    {
+      "path": "figures/F3_structures.pdf",
+      "sha256": "fd69f7ca18c2bf6bd08657df2ccf8269448c1e00d46c4fc92438512a63667ab1"
+    },
+    {
+      "path": "figures/F4_sensitivity.pdf",
+      "sha256": "06cb32b0f2c9c2164d907a4a4105ace358e237be6790557d4612a3cbd94c039f"
+    },
+    {
+      "path": "figures/S1_per_residue_track.pdf",
+      "sha256": "66b5cd787fb0af4dfdc61e8ba72a7df06390c86f48068a54ed5be9c623a159b3"
+    },
+    {
+      "path": "figures/S2_annotation_effects.pdf",
+      "sha256": "079b8c24b97c0d1e6e09408b22de3891e8831880b7d3580fbfb9b65f64a78f72"
+    },
+    {
+      "path": "figures/F3_4AKE_chainA_conservation.pdb",
+      "sha256": "bba83c89546d04772765e386646e5ebad1ae02ff79b25e6e72e70a2f30524ab1"
+    },
+    {
+      "path": "figures/F3_4AKE_chainA_rsa.pdb",
+      "sha256": "e6379d8eab01305dfb59d4716eb6ce4e9d6317ae35c487f4cff42ca4511afac4"
+    },
+    {
+      "path": "figures/F3_selections.txt",
+      "sha256": "05a3260cd6814143e99b3de30bae16d198b16b2c7be24698e1b2c52418038b92"
+    },
+    {
+      "path": "figures/F3_render.pml",
+      "sha256": "7615ad2055e3ece128a77b1b4f7a1467698ebbc00a1ccc17b3745f3110226ba5"
+    },
+    {
+      "path": "figures/F1_rsa_vs_conservation.caption.md",
+      "sha256": "0fd89962a99d9c72f60fa18e972e4810e174cf4ce15284bad9a0f5805d191c15"
+    },
+    {
+      "path": "figures/F2_domain_burial.caption.md",
+      "sha256": "f758c0bcc2946a258caf20811f14184a5918124ac2e3003151bda5f2bfea4e53"
+    },
+    {
+      "path": "figures/F3_structures.caption.md",
+      "sha256": "0655d89cbcdd0a769f4f8db0dc1032d08081a3357294bd84660b3d3bf4d7458d"
+    },
+    {
+      "path": "figures/F4_sensitivity.caption.md",
+      "sha256": "4a4925865a7651c25d1657275174f4b8650b2483c04aa752b314fb03390a4b11"
+    },
+    {
+      "path": "figures/S1_per_residue_track.caption.md",
+      "sha256": "cd8f7583d62f21894134689d3b331cb608261c6534fd8387043540326f676912"
+    },
+    {
+      "path": "figures/S2_annotation_effects.caption.md",
+      "sha256": "b55728ef1c84e00c1803a577da752ff80526c56f5073a79f71b29370654f8bef"
+    },
+    {
+      "path": "figures/README.md",
+      "sha256": "f8c15a7d96f4e2244ef35ba39dd9c329a4b1ca6ce4cad18c2dba66b74624d144"
+    }
+  ],
+  "parameters": "reads results/tables/*.tsv and results/*.md only; no statistic recomputed; F3 is three PyMOL renders at one shared orientation, tiled with keys by compose_f3(); colouring by explicit residue lists (PDB B-factor holds two decimals, G80/D147 collide); PDF CreationDate suppressed",
+  "parent_run_id": "",
+  "provenance_operator": "AI agent",
+  "random_seed": "20261129",
+  "run_id": "RUN-027",
+  "schema_version": "1.0",
+  "stage": "I",
+  "started_at": "2026-11-30T17:41:52-05:00",
+  "step": "goal9 figures, captions, render script and F3 composite",
+  "tool": "python/matplotlib + PyMOL",
+  "tool_version": "python 3.11.16; matplotlib 3.11.2; pymol-open-source 3.1.0 py311hf80425b_9 (conda-forge), separate env, NOT in the analysis lock"
+}

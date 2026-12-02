@@ -730,22 +730,731 @@ In 355 bacterial Adk sequences mapped onto the open *E. coli* K-12 structure, ev
 
 <!-- ===================== CHAPTER BREAK ===================== -->
 
-<!-- Section 7 of the thesis structure. This file holds no prose: it exists so the
-     formatted bibliography lands HERE, between the Discussion and the Appendices,
-     rather than at the very end of the document.
-
-     Pandoc's citeproc writes the bibliography into the div with id "refs" if one
-     exists, and appends it to the end of the document if none does. Build with
-     --citeproc and --bibliography=references.bib, from the
-     repository root.
-
-     The entries themselves come from `references.bib`; nothing is
-     typed here, so the list cannot drift from the keys actually cited. -->
+<!-- Section 7: References, between the Discussion and the Appendices.
+     Bibliography source embedded verbatim (BibTeX) in the raw-LaTeX block below;
+     raw filecontents + \nocite{*} + \bibliography produce the list on conversion.
+     The same file is bundled in appendix/references.bib; no key is typed by hand. -->
 
 # References
 
-::: {#refs}
-:::
+<!-- Bibliography source embedded verbatim from literature/review/references.bib;
+     BibTeX format preserved; nothing omitted. Rendered as a proper reference
+     section by LaTeX + BibTeX on conversion. The same file is also bundled in appendix/. -->
+
+```{=latex}
+\begin{filecontents*}[overwrite]{references.bib}
+% Consolidated bibliography for "Introduction & Literature Review"
+% Keys follow the AuthorYear convention. Duplicate entries from the source
+% research files have been merged; corrected records are noted inline.
+
+@article{Adkar2017Optimization,
+  title   = {Optimization of lag phase shapes the evolution of a bacterial enzyme},
+  author  = {Adkar, Bharat V. and Manhart, Michael and Bhattacharyya, Sanchari and Tian, Jian and Musharbash, Michael and Shakhnovich, Eugene I.},
+  journal = {Nature Ecology \& Evolution},
+  year    = {2017},
+  month   = {apr},
+  volume  = {1},
+  number  = {6},
+  pages   = {0149},
+  doi     = {10.1038/s41559-017-0149},
+  pmid    = {28812634},
+  pmcid   = {PMC5640271},
+  note    = {Article number 0149 (Crossref reports no page range); published
+             2017-04-28. Replaced the bioRxiv preprint entry `Adkar2016Optimization`,
+             deleted 2026-11-30; metadata verified against Crossref}
+}
+
+@article{Adkar2019Substrate,
+  author  = {Adkar, Bharat V. and Bhattacharyya, Sanchari and Gilson, Amy I. and Zhang, Wenli and Shakhnovich, Eugene I.},
+  title   = {Substrate inhibition imposes fitness penalty at high protein stability},
+  journal = {Proceedings of the National Academy of Sciences},
+  year    = {2019},
+  volume  = {116},
+  number  = {23},
+  pages   = {11265--11274},
+  doi     = {10.1073/pnas.1821447116}
+}
+
+@article{Anderson2015Functional,
+  title   = {Functional Unfolding in {E. coli} Adenylate Kinase},
+  author  = {Anderson, Jeremy A. and Hilser, Vincent J.},
+  journal = {Biophysical Journal},
+  year    = {2015},
+  volume  = {108},
+  pages   = {30a},
+  doi     = {10.1016/j.bpj.2014.11.190}
+}
+
+@article{Ashkenazy2010,
+  title   = {{ConSurf 2010}: calculating evolutionary conservation in sequence and structure of proteins and nucleic acids},
+  author  = {Ashkenazy, H. and Erez, E. and Martz, E. and Pupko, T. and Ben-Tal, N.},
+  journal = {Nucleic Acids Research},
+  year    = {2010},
+  month   = {may},
+  volume  = {38},
+  number  = {suppl\_2},
+  pages   = {W529--W533},
+  doi     = {10.1093/nar/gkq399}
+}
+
+@article{Ashkenazy2016,
+  title   = {{ConSurf 2016}: an improved methodology to estimate and visualize evolutionary conservation in macromolecules},
+  author  = {Ashkenazy, Haim and Abadi, Shiran and Martz, Eric and Chay, Ofer and Mayrose, Itay and Pupko, Tal and Ben-Tal, Nir},
+  journal = {Nucleic Acids Research},
+  year    = {2016},
+  month   = {may},
+  volume  = {44},
+  number  = {W1},
+  pages   = {W344--W350},
+  doi     = {10.1093/nar/gkw408}
+}
+
+@article{Bae2004Structures,
+  title   = {Structures and Analysis of Highly Homologous Psychrophilic, Mesophilic, and Thermophilic Adenylate Kinases},
+  author  = {Bae, Euiyoung and Phillips, George N.},
+  journal = {Journal of Biological Chemistry},
+  year    = {2004},
+  volume  = {279},
+  pages   = {28202--28208},
+  doi     = {10.1074/jbc.m401865200}
+}
+
+@article{Berry1994Closed,
+  title={The closed conformation of a highly flexible protein: the structure of {E. coli} adenylate kinase with bound {AMP} and {AMPPNP}},
+  author={Berry, Michael B. and Meador, Brian and Bilderback, Thomas and Liang, Pengchao and Glaser, Michael and Phillips, George N. Jr.},
+  journal={Proteins: Structure, Function, and Genetics}, year={1994}, volume={19}, number={3}, pages={183--198},
+  note={PubMed 7937733; PDB 1ANK; note: 1ANK is AMP+AMPPNP-bound, distinct from 1AKE=AP5A}
+}
+
+% Preprint version key used in Introduction; published version = @Adkar2017Optimization. Not editing Introduction (separate reviewer).
+
+@article{Bloom2014Experimentally,
+  author  = {Bloom, Jesse D.},
+  title   = {An Experimentally Determined Evolutionary Model Dramatically Improves Phylogenetic Fit},
+  journal = {Molecular Biology and Evolution},
+  year    = {2014},
+  volume  = {31},
+  number  = {8},
+  pages   = {1956--1978},
+  doi     = {10.1093/molbev/msu173}
+}
+
+@article{Brokaw2010,
+  title   = {On the Roles of Substrate Binding and Hinge Unfolding in Conformational Changes of Adenylate Kinase},
+  author  = {Brokaw, Jason B. and Chu, Jhih-Wei},
+  journal = {Biophysical Journal},
+  year    = {2010},
+  volume  = {99},
+  number  = {10},
+  pages   = {3420--3429},
+  doi     = {10.1016/j.bpj.2010.09.040},
+  pmid    = {21081091},
+  pmcid   = {PMC2980752}
+}
+
+@article{Buchko2010Structural,
+  title   = {Structural characterization of {Burkholderia pseudomallei} adenylate kinase ({Adk}): Profound asymmetry in the crystal structure of the {open} state},
+  author  = {Buchko, Garry W. and Robinson, Howard and Abendroth, Jan and Staker, Bart L. and Myler, Peter J.},
+  journal = {Biochemical and Biophysical Research Communications},
+  year    = {2010},
+  volume  = {394},
+  number  = {4},
+  pages   = {1012--1017},
+  doi     = {10.1016/j.bbrc.2010.03.112}
+}
+
+@article{Capra2007,
+  title   = {Predicting functionally important residues from sequence conservation},
+  author  = {Capra, John A. and Singh, Mona},
+  journal = {Bioinformatics},
+  year    = {2007},
+  month   = {may},
+  volume  = {23},
+  number  = {15},
+  pages   = {1875--1882},
+  doi     = {10.1093/bioinformatics/btm270}
+}
+
+@article{Chaurasia2022The,
+  title   = {The Structural Determinants of Intra-Protein Compensatory Substitutions},
+  author  = {Chaurasia, Shilpi and Dutheil, Julien Yann},
+  journal = {Molecular Biology and Evolution},
+  year    = {2022},
+  volume  = {39},
+  pages   = {msac063},
+  doi     = {10.1093/molbev/msac063}
+}
+
+@article{Chorin2019,
+  title   = {{ConSurf-DB}: An accessible repository for the evolutionary conservation patterns of the majority of {PDB} proteins},
+  author  = {Ben Chorin, Adi and Masrati, Gal and Kessel, Amit and Narunsky, Aya and Sprinzak, Josef and Lahav, Shlomtzion and Ashkenazy, Haim and Ben-Tal, Nir},
+  journal = {Protein Science},
+  year    = {2019},
+  month   = {nov},
+  volume  = {29},
+  number  = {1},
+  pages   = {258--267},
+  doi     = {10.1002/pro.3779},
+  note    = {Print issue dated 2020; Crossref deposit date 2019}
+}
+
+@article{Cock2009Biopython,
+  title={Biopython: freely available {Python} tools for computational molecular biology and bioinformatics},
+  author={Cock, Peter J. A. and Antao, Tiago and Chang, Jeffrey T. and Chapman, Brad A. and Cox, Cymon J. and Dalke, Andrew and Friedberg, Iddo and Hamelryck, Thomas and Kauff, Frank and Wilczynski, Bartek and de Hoon, Michiel J. L.},
+  journal={Bioinformatics}, year={2009}, volume={25}, number={11}, pages={1422--1423}
+}
+
+% 1AKE / 1ANK structure papers + Schrank key normalization.
+
+@article{Dulko-Smith2023Mechanistic,
+  title   = {Mechanistic Basis for a Connection between the Catalytic Step and Slow Opening Dynamics of Adenylate Kinase},
+  author  = {Dulko-Smith, Beata and Ojeda-May, Pedro and {\AA}d{\'e}n, J{\"o}rgen and Wolf-Watz, Magnus and Nam, Kwangho},
+  journal = {Journal of Chemical Information and Modeling},
+  year    = {2023},
+  volume  = {63},
+  pages   = {1556--1569},
+  doi     = {10.1021/acs.jcim.2c01629}
+}
+
+@article{Edgar2004MUSCLE,
+  title={{MUSCLE}: multiple sequence alignment with high accuracy and high throughput},
+  author={Edgar, Robert C.},
+  journal={Nucleic Acids Research}, year={2004}, volume={32}, number={5}, pages={1792--1797}
+}
+
+@article{Franzosa2009Structural,
+  title   = {Structural Determinants of Protein Evolution Are Context-Sensitive at the Residue Level},
+  author  = {Franzosa, Eric A. and Xia, Yu},
+  journal = {Molecular Biology and Evolution},
+  year    = {2009},
+  volume  = {26},
+  pages   = {2387--2395},
+  doi     = {10.1093/molbev/msp146}
+}
+
+@article{Fu2012CDHIT,
+  title={{CD-HIT}: accelerated for clustering the next-generation sequencing data},
+  author={Fu, Limin and Niu, Beifang and Zhu, Zhengwei and Wu, Sitao and Li, Weizhong},
+  journal={Bioinformatics}, year={2012}, volume={28}, number={23}, pages={3150--3152}
+}
+
+@article{Goldenberg2008,
+  title   = {The {ConSurf-DB}: pre-calculated evolutionary conservation profiles of protein structures},
+  author  = {Goldenberg, Ofir and Erez, Elana and Nimrod, Guy and Ben-Tal, Nir},
+  journal = {Nucleic Acids Research},
+  year    = {2008},
+  month   = {oct},
+  volume  = {37},
+  number  = {Database},
+  pages   = {D323--D327},
+  doi     = {10.1093/nar/gkn822},
+  note    = {Database issue dated 2009; Crossref deposit date 2008}
+}
+
+@article{Gong2009Structural,
+  title   = {Structural and functional restraints in the evolution of protein families and superfamilies},
+  author  = {Gong, Sungsam and Worth, Catherine L. and Bickerton, G. Richard and Lee, Semin and Tanramluk, Duangrudee and Blundell, Tom L.},
+  journal = {Biochemical Society Transactions},
+  year    = {2009},
+  volume  = {37},
+  pages   = {727--733},
+  doi     = {10.1042/bst0370727}
+}
+
+@article{Gowder2014Prediction,
+  title   = {Prediction and Analysis of Surface Hydrophobic Residues in Tertiary Structure of Proteins},
+  author  = {Gowder, Shambhu Malleshappa and Chatterjee, Jhinuk and Chaudhuri, Tanusree and Paul, Kusum},
+  journal = {The Scientific World Journal},
+  year    = {2014},
+  volume  = {2014},
+  pages   = {1--7},
+  doi     = {10.1155/2014/971258}
+}
+
+@article{Harris2020NumPy,
+  title={Array programming with {NumPy}}, author={Harris, Charles R. and others},
+  journal={Nature}, year={2020}, volume={585}, pages={357--362}
+}
+
+@article{Hilser2025Statistical,
+  title   = {Statistical Thermodynamics of the Protein Ensemble: Mediating Function and Evolution},
+  author  = {Hilser, Vincent J. and Wrabl, James O. and Millard, Claire E and Schmitz, Anna and Brantley, Sarah J. and Pearce, Marie and Rehfus, Joe and Russo, Miranda M. and Voortman-Sheetz, Keila},
+  journal = {Annual Review of Biophysics},
+  year    = {2025},
+  volume  = {54},
+  pages   = {227--247},
+  doi     = {10.1146/annurev-biophys-061824-104900}
+}
+
+@article{Hunter2007Matplotlib,
+  title={Matplotlib: a 2D graphics environment}, author={Hunter, John D.},
+  journal={Computing in Science \& Engineering}, year={2007}, volume={9}, number={3}, pages={90--95}
+}
+
+@article{Kabsch1983DSSP,
+  title={Dictionary of protein secondary structure: pattern recognition of hydrogen-bonded and geometrical features},
+  author={Kabsch, Wolfgang and Sander, Christian},
+  journal={Biopolymers}, year={1983}, volume={22}, number={12}, pages={2577--2637}
+}
+
+@article{Katoh2013MAFFT,
+  title={{MAFFT} multiple sequence alignment software version 7: improvements in performance and usability},
+  author={Katoh, Kazutaka and Standley, Daron M.},
+  journal={Molecular Biology and Evolution}, year={2013}, volume={30}, number={4}, pages={772--780}
+}
+
+@article{Kern1994Nucleotide,
+  title   = {Nucleotide-binding properties of adenylate kinase from {Escherichia coli}: a molecular dynamics study in aqueous and vacuum environments},
+  author  = {Kern, P. and Brunne, R. M. and Folkers, G.},
+  journal = {Journal of Computer-Aided Molecular Design},
+  year    = {1994},
+  volume  = {8},
+  number  = {4},
+  pages   = {367--388},
+  month   = {aug},
+  doi     = {10.1007/BF00125373}
+}
+
+@article{Kontopoulos2025Changes,
+  title   = {Changes in flexibility but not in compactness underlie the thermal adaptation of prokaryotic adenylate kinases},
+  author  = {Kontopoulos, Dimitrios-Georgios and Patmanidis, Ilias and Barraclough, Timothy G. and Pawar, Samraat},
+  journal = {Evolution Letters},
+  year    = {2025},
+  volume  = {9},
+  number  = {5},
+  pages   = {598--609},
+  doi     = {10.1093/evlett/qraf026},
+  note    = {Preprint version: bioRxiv doi 10.1101/2024.09.04.611173}
+}
+
+@article{Koonin2010Constraints,
+  author  = {Koonin, Eugene V. and Wolf, Yuri I.},
+  title   = {Constraints and plasticity in genome and molecular-phenome evolution},
+  journal = {Nature Reviews Genetics},
+  year    = {2010},
+  volume  = {11},
+  number  = {7},
+  pages   = {487--498},
+  doi     = {10.1038/nrg2810}
+}
+
+@article{Krishnamurthy2004Associative,
+  title   = {Associative mechanism for phosphoryl transfer: A molecular dynamics simulation of {Escherichia coli} adenylate kinase complexed with its substrates},
+  author  = {Krishnamurthy, Harini and Lou, Hongfeng and Kimple, Adam J. and Vieille, Claire and Cukier, Robert I.},
+  journal = {Proteins: Structure, Function, and Bioinformatics},
+  year    = {2004},
+  volume  = {58},
+  pages   = {88--100},
+  doi     = {10.1002/prot.20301}
+}
+
+@article{Landau2005,
+  title   = {{ConSurf 2005}: the projection of evolutionary conservation scores of residues on protein structures},
+  author  = {Landau, M. and Mayrose, I. and Rosenberg, Y. and Glaser, F. and Martz, E. and Pupko, T. and Ben-Tal, N.},
+  journal = {Nucleic Acids Research},
+  year    = {2005},
+  month   = {jun},
+  volume  = {33},
+  number  = {suppl\_2},
+  pages   = {W299--W302},
+  doi     = {10.1093/nar/gki370}
+}
+
+@article{Lee2026NMR-driven,
+  title   = {{NMR}-driven insights into the evolutionary adaptation and dynamic regulation of {Mycobacterium tuberculosis} adenylate kinase: The critical role of glycine-mediated flexibility},
+  author  = {Lee, Chae Yeong and Lee, Woo Cheol and Chae, Kyusung and Kim, Eunhee and Hwang, Eunha and Kim, Yangmee},
+  journal = {Biochemical and Biophysical Research Communications},
+  year    = {2026},
+  volume  = {804},
+  pages   = {153357},
+  doi     = {10.1016/j.bbrc.2026.153357}
+}
+
+@article{Li2006CDHIT,
+  title={{CD-HIT}: a fast program for clustering and comparing large sets of protein or nucleotide sequences},
+  author={Li, Weizhong and Godzik, Adam},
+  journal={Bioinformatics}, year={2006}, volume={22}, number={13}, pages={1658--1659}
+}
+
+@article{Liu2006Folding,
+  title   = {A new method for quantifying residue conservation and its applications to the protein folding nucleus},
+  author  = {Liu, Xinsheng and Li, Jing and Guo, Wanlin and Wang, Wei},
+  journal = {Biochemical and Biophysical Research Communications},
+  year    = {2006},
+  month   = {nov},
+  volume  = {351},
+  number  = {4},
+  pages   = {1031--1036},
+  doi     = {10.1016/j.bbrc.2006.10.157}
+}
+
+@article{MacGowan2024A,
+  title   = {A unified analysis of evolutionary and population constraint in protein domains highlights structural features and pathogenic sites},
+  author  = {MacGowan, Stuart A. and Madeira, F{\'a}bio and Britto-Borges, Thiago and Barton, Geoffrey J.},
+  journal = {Communications Biology},
+  year    = {2024},
+  volume  = {7},
+  pages   = {447},
+  doi     = {10.1038/s42003-024-06117-5}
+}
+
+@article{Mattsson2025Exploring,
+  title   = {Exploring Helical Fraying Linked to Dynamics and Catalysis in Adenylate Kinase},
+  author  = {Mattsson, Jonna and Phoeurk, Chanrith and Schierholz, L{\'e}on and Ul Mushtaq, Ameeq and Rodriguez Buitrago, Jhon Alexander and Rogne, Per and Sauer-Eriksson, A.E. and Wolf-Watz, Magnus},
+  journal = {Biochemistry},
+  year    = {2025},
+  volume  = {64},
+  pages   = {4281--4295},
+  doi     = {10.1021/acs.biochem.5c00306}
+}
+
+@inproceedings{McKinney2010pandas,
+  author    = {McKinney, Wes},
+  title     = {Data Structures for Statistical Computing in {Python}},
+  booktitle = {Proceedings of the 9th Python in Science Conference},
+  year      = {2010},
+  pages     = {56--61},
+  doi       = {10.25080/Majora-92bf1922-00a},
+  note      = {Consolidated 2026-11-30; metadata verified against Crossref. Merges the former duplicate key `mckinney2010`}
+}
+
+@article{Mitternacht2016FreeSASA,
+  title={{FreeSASA}: an open source {C} library for solvent accessible surface area calculations},
+  author={Mitternacht, Simon},
+  journal={Journal of Open Source Software}, year={2016}, volume={1}, number={5}
+}
+
+@article{Moon2014Integrated,
+  title   = {An integrated approach for thermal stabilization of a mesophilic adenylate kinase},
+  author  = {Moon, S. and Jung, D. and Phillips, G. N. and Bae, E.},
+  journal = {Proteins},
+  year    = {2014},
+  volume  = {82},
+  number  = {9},
+  pages   = {1947--1959},
+  month   = {sep},
+  doi     = {10.1002/prot.24549}
+}
+
+@article{Moon2019Structural,
+  title   = {Structural and mutational analyses of psychrophilic and mesophilic adenylate kinases highlight the role of hydrophobic interactions in protein thermal stability},
+  author  = {Moon, S. and Kim, J. and Koo, J. and Bae, E.},
+  journal = {Structural Dynamics},
+  year    = {2019},
+  volume  = {6},
+  number  = {2},
+  pages   = {024702},
+  month   = {mar},
+  doi     = {10.1063/1.5089707}
+}
+
+@article{Moutinho2019The,
+  title   = {The Impact of Protein Architecture on Adaptive Evolution},
+  author  = {Moutinho, Ana Filipa and Giersdorf, Fernanda and Dutheil, Julien Yann},
+  journal = {Molecular Biology and Evolution},
+  year    = {2019},
+  volume  = {36},
+  pages   = {2013--2028},
+  doi     = {10.1093/molbev/msz134}
+}
+
+@article{Mueller1992Ap5A,
+  title={Structure of the complex between adenylate kinase from {Escherichia coli} and the inhibitor {Ap5A} refined at 1.9-{A} resolution. A model for a catalytic transition state},
+  author={Müller, Claus W. and Schulz, Georg E.},
+  journal={Journal of Molecular Biology}, year={1992}, volume={224}, number={1}, pages={159--177},
+  doi={10.1016/0022-2836(92)90582-5}, note={PubMed 1548697; PDB 1AKE}
+}
+
+@article{Muir2025Evolutionary-scale,
+  title   = {Evolutionary-scale enzymology enables exploration of a rugged catalytic landscape},
+  author  = {Muir, Duncan F. and Asper, Garrison P. R. and Notin, Pascal and Posner, Jacob A. and Marks, Debora S. and Keiser, Michael J. and Pinney, Margaux M.},
+  journal = {Science},
+  year    = {2025},
+  volume  = {388},
+  pages   = {eadu1058},
+  doi     = {10.1126/science.adu1058}
+}
+
+@article{Nguyen2015IQTREE,
+  title={{IQ-TREE}: a fast and effective stochastic algorithm for estimating maximum-likelihood phylogenies},
+  author={Nguyen, Lam-Tung and Schmidt, Heiko A. and von Haeseler, Arndt and Minh, Bui Quang},
+  journal={Molecular Biology and Evolution}, year={2015}, volume={32}, number={1}, pages={268--274}
+}
+
+@article{Ojeda-May2021Dynamic,
+  title   = {Dynamic Connection between Enzymatic Catalysis and Collective Protein Motions},
+  author  = {Ojeda-May, Pedro and Ul Mushtaq, Ameeq and Rogne, Per and Verma, Apoorva and Ovchinnikov, Victor and Grundstr{\"o}m, Christin and Dulko-Smith, Beata and Sauer, Uwe H. and Wolf-Watz, Magnus and Nam, Kwangho},
+  journal = {Biochemistry},
+  year    = {2021},
+  volume  = {60},
+  pages   = {2246--2258},
+  doi     = {10.1021/acs.biochem.1c00221}
+}
+
+@article{Pei2001,
+  author  = {Pei, J. and Grishin, N.},
+  title   = {{AL2CO}: calculation of positional conservation in a protein sequence alignment},
+  journal = {Bioinformatics},
+  year    = {2001},
+  month   = {aug},
+  volume  = {17},
+  number  = {8},
+  pages   = {700--712},
+  doi     = {10.1093/bioinformatics/17.8.700}
+}
+
+@article{Peterson2009,
+  author  = {Peterson, E. L. and Kondev, Jan{\'e} and Theriot, Julie A. and Phillips, Rob},
+  title   = {Reduced amino acid alphabets exhibit an improved sensitivity and selectivity in fold assignment},
+  journal = {Bioinformatics},
+  year    = {2009},
+  volume  = {25},
+  number  = {11},
+  pages   = {1356--1362},
+  doi     = {10.1093/bioinformatics/btp164},
+  pmid    = {19351620},
+  pmcid   = {PMC2732308}
+}
+
+@article{Rose1991Structural,
+  title   = {Structural and functional consequences of amino acid substitutions in the second conserved loop of {Escherichia coli} adenylate kinase},
+  author  = {Rose, Thierry and Glaser, Philippe and Surewicz, Witold K. and Mantsch, Henry Horst and Reinstein, Jochen and Le Blay, K. and Gilles, Anne-Marie and B{\^a}rzu, Octavian},
+  journal = {Journal of Biological Chemistry},
+  year    = {1991},
+  volume  = {266},
+  pages   = {23654--23659},
+  doi     = {10.1016/s0021-9258(18)54334-9}
+}
+
+@article{Rost1994Conservation,
+  title   = {Conservation and prediction of solvent accessibility in protein families},
+  author  = {Rost, Burkhard and Sander, Chris},
+  journal = {Proteins: Structure, Function, and Bioinformatics},
+  year    = {1994},
+  volume  = {20},
+  pages   = {216--226},
+  doi     = {10.1002/prot.340200303}
+}
+
+@article{Saavedra2018Dynamic,
+  title   = {Dynamic allostery can drive cold adaptation in enzymes},
+  author  = {Saavedra, Harry G. and Wrabl, James O. and Anderson, Jeremy A. and Li, Jing and Hilser, Vincent J.},
+  journal = {Nature},
+  year    = {2018},
+  volume  = {558},
+  pages   = {324--328},
+  doi     = {10.1038/s41586-018-0183-2}
+}
+
+@article{Scherrer2012Modeling,
+  title   = {Modeling coding-sequence evolution within the context of residue solvent accessibility},
+  author  = {Scherrer, Michael P and Meyer, Austin G. and Wilke, Claus O.},
+  journal = {BMC Evolutionary Biology},
+  year    = {2012},
+  volume  = {12},
+  pages   = {179},
+  doi     = {10.1186/1471-2148-12-179}
+}
+
+@article{Schrank2009Rational,
+  title   = {Rational modulation of conformational fluctuations in adenylate kinase reveals a local unfolding mechanism for allostery and functional adaptation in proteins},
+  author  = {Schrank, T. P. and Bolen, D. W. and Hilser, V. J.},
+  journal = {Proceedings of the National Academy of Sciences of the United States of America},
+  year    = {2009},
+  volume  = {106},
+  number  = {40},
+  pages   = {16984--16989},
+  month   = {oct},
+  doi     = {10.1073/PNAS.0906510106}
+}
+
+@article{Schrank2011Strategies,
+  title   = {Strategies for the Thermodynamic Characterization of Linked Binding/Local Folding Reactions Within the Native State},
+  author  = {Schrank, Travis Parke and Elam, W. Austin and Li, Jing and Hilser, Vincent J.},
+  journal = {Methods in Enzymology},
+  year    = {2011},
+  volume  = {492},
+  pages   = {253--282},
+  doi     = {10.1016/b978-0-12-381268-1.00020-3}
+}
+
+@article{Schrank2013Conformational,
+  title   = {Conformational Heterogeneity Within the {LID} Domain Mediates Substrate Binding to {Escherichia coli} Adenylate Kinase: Function Follows Fluctuations},
+  author  = {Schrank, Travis Parke and Wrabl, James O. and Hilser, Vincent J.},
+  journal = {Topics in current chemistry},
+  year    = {2013},
+  volume  = {337},
+  pages   = {95--121},
+  doi     = {10.1007/128_2012_410}
+}
+
+% Bibliographic correction: the source file listed journal "FEBS Journal" and
+% DOI 10.1111/J.1432-1033.1995.0405E.X. Verification of the primary citation
+% (PubMed 7635152 / PDB 3AKY) confirms "European Journal of Biochemistry"
+% 231(2):405-413 and DOI 10.1111/j.1432-1033.1995.tb20713.x.
+
+@inproceedings{Seabold2010Statsmodels,
+  author    = {Seabold, Skipper and Perktold, Josef},
+  title     = {Statsmodels: Econometric and Statistical Modeling with {Python}},
+  booktitle = {Proceedings of the 9th Python in Science Conference},
+  year      = {2010},
+  pages     = {92--96},
+  doi       = {10.25080/Majora-92bf1922-011},
+  note      = {Consolidated 2026-11-30; metadata verified against Crossref. Merges the former duplicate key `seabold2010`}
+}
+
+@article{Spuergin1995Stability,
+  title   = {Stability, Activity and Structure of Adenylate Kinase Mutants},
+  author  = {Spuergin, P. and Abele, U. and Schulz, G. E.},
+  journal = {European Journal of Biochemistry},
+  year    = {1995},
+  volume  = {231},
+  number  = {2},
+  pages   = {405--413},
+  month   = {jul},
+  doi     = {10.1111/j.1432-1033.1995.tb20713.x}
+}
+
+@article{Tien2013Maximum,
+  title   = {Maximum Allowed Solvent Accessibilites of Residues in Proteins},
+  author  = {Tien, Matthew Z. and Meyer, Austin G. and Sydykova, Dariya K. and Spielman, Stephanie J. and Wilke, Claus O.},
+  journal = {PLoS ONE},
+  year    = {2013},
+  volume  = {8},
+  pages   = {e80635},
+  doi     = {10.1371/journal.pone.0080635}
+}
+
+@article{Touw2015DSSP,
+  author  = {Touw, Wouter G. and Baakman, Coos and Black, Jon and
+             te Beek, Tim A. H. and Krieger, E. and Joosten, Robbie P. and
+             Vriend, Gert},
+  title   = {A series of {PDB}-related databanks for everyday needs},
+  journal = {Nucleic Acids Research},
+  year    = {2015},
+  volume  = {43},
+  number  = {D1},
+  pages   = {D364--D368},
+  doi     = {10.1093/nar/gku1028},
+  note    = {Consolidated 2026-11-30; metadata verified against Crossref. Merges the former duplicate key `Touw2015PDB`;
+             the author list previously read `Black, Jessica` and `Krieger, Elmar`,
+             corrected here to the Crossref record. Crossref issued date is 2014
+             (advance access); volume 43(D1) is the 2015 Database issue}
+}
+
+@article{Tsishyn2025Residue,
+  title   = {Residue conservation and solvent accessibility are (almost) all you need for predicting mutational effects in proteins},
+  author  = {Tsishyn, Matsvei and Hermans, Pauline and Rooman, Marianne J. and Pucci, Fabrizio},
+  journal = {Bioinformatics},
+  year    = {2025},
+  volume  = {41},
+  pages   = {btaf322},
+  doi     = {10.1093/bioinformatics/btaf322}
+}
+
+@article{Verma2022Insights,
+  title   = {Insights into the evolution of enzymatic specificity and catalysis: From {Asgard} archaea to human adenylate kinases},
+  author  = {Verma, Apoorva and {\AA}berg-Zingmark, Emma and Sparrman, Tobias and Ul Mushtaq, Ameeq and Rogne, Per and Grundstr{\"o}m, Christin and Berntsson, Ronnie P.-A. and Sauer, Uwe H. and Backman, Lars and Nam, Kwangho and Sauer-Eriksson, A.E. and Wolf-Watz, Magnus},
+  journal = {Science Advances},
+  year    = {2022},
+  volume  = {8},
+  pages   = {eabm4089},
+  doi     = {10.1126/sciadv.abm4089}
+}
+
+@article{Virtanen2020SciPy,
+  title={{SciPy} 1.0: fundamental algorithms for scientific computing in {Python}}, author={Virtanen, Paul and others},
+  journal={Nature Methods}, year={2020}, volume={17}, pages={261--272}
+}
+
+@article{Wong2026IQTREE3,
+  title   = {{IQ-TREE 3}: phylogenomic inference software using complex evolutionary models},
+  author  = {Wong, Thomas K. F. and Ly-Trong, Nhan and Ren, Huaiyan and Demotte, Piyumal and Ba{\~n}os, Hector and Roger, Andrew J. and Susko, Edward and Bielow, Chris and De Maio, Nicola and Goldman, Nick and Hahn, Matthew W. and dos Reis, Mario and Vinh, Le Sy and Huttley, Gavin and Lanfear, Robert and Minh, Bui Quang},
+  journal = {Molecular Biology and Evolution},
+  year    = {2026},
+  volume  = {43},
+  number  = {5},
+  doi     = {10.1093/molbev/msag117},
+  note    = {Wong et al. (2026); IQ-TREE 3; primary phylogeny-aware conservation-scoring tool in this project (`--rate` empirical-Bayes site rates).}
+}
+
+% Software citations (append-only; canonical references; verify DOI/version in production).
+
+@article{Yeh2013Site-Specific,
+  title   = {Site-Specific Structural Constraints on Protein Sequence Evolutionary Divergence: Local Packing Density versus Solvent Exposure},
+  author  = {Yeh, So-Wei and Liu, Jen-Wei and Yu, Sung-Huan and Shih, Chien-Hua and Hwang, Jenn-Kang and Echave, Juli{\'a}n},
+  journal = {Molecular Biology and Evolution},
+  year    = {2013},
+  volume  = {31},
+  pages   = {135--139},
+  doi     = {10.1093/molbev/mst178}
+}
+
+@article{Yeh2014Local,
+  title   = {Local Packing Density Is the Main Structural Determinant of the Rate of Protein Sequence Evolution at Site Level},
+  author  = {Yeh, So-Wei and Huang, Tsun-Tsao and Liu, Jen-Wei and Yu, Sung-Huan and Shih, Chien-Hua and Hwang, Jenn-Kang and Echave, Juli{\'a}n},
+  journal = {BioMed Research International},
+  year    = {2014},
+  volume  = {2014},
+  pages   = {1--10},
+  doi     = {10.1155/2014/572409}
+}
+
+@article{Zhang2015Determinants,
+  author  = {Zhang, Jianzhi and Yang, Jian-Rong},
+  title   = {Determinants of the rate of protein sequence evolution},
+  journal = {Nature Reviews Genetics},
+  year    = {2015},
+  volume  = {16},
+  number  = {7},
+  pages   = {409--420},
+  doi     = {10.1038/nrg3950}
+}
+
+% Added for IQ-TREE 3 primary conservation scoring (D5); user-supplied reference.
+
+@article{Edgar2022MUSCLE5,
+  author  = {Edgar, Robert C.},
+  title   = {Muscle5: High-accuracy alignment ensembles enable unbiased assessments of sequence homology and phylogeny},
+  journal = {Nature Communications},
+  year    = {2022},
+  volume  = {13},
+  pages   = {6968},
+  doi     = {10.1038/s41467-022-34630-w},
+  note    = {Added 2026-11-29: MUSCLE 5.3 used for the alignment-tool sensitivity; verify DOI before publication}
+}
+
+@article{Kalyaanamoorthy2017ModelFinder,
+  title   = {{ModelFinder}: fast model selection for accurate phylogenetic estimates},
+  author  = {Kalyaanamoorthy, Subha and Minh, Bui Quang and Wong, Thomas K. F. and von Haeseler, Arndt and Jermiin, Lars S.},
+  journal = {Nature Methods},
+  year    = {2017},
+  volume  = {14},
+  number  = {6},
+  pages   = {587--589},
+  doi     = {10.1038/nmeth.4285}
+}
+
+@misc{PyMOL,
+  author       = {{Schr\"odinger, LLC}},
+  title        = {The {PyMOL} Molecular Graphics System, Version 3.1.0},
+  howpublished = {\url{https://pymol.org/}},
+  year         = {2026},
+  urldate      = {2026-11-30},
+  note         = {Added 2026-11-30: open-source build used to render the Figure 3
+                  structural panels (conda-forge \texttt{pymol-open-source} 3.1.0,
+                  build \texttt{py311hf80425b\_9}, binary dated 2026-11-09). Installed
+                  in a separate environment; not part of
+                  \texttt{manifests/conda-linux-64.explicit.txt}. Year is the build
+                  date of the package used; confirm the upstream 3.1.0 release year
+                  before publication}
+}
+\end{filecontents*}
+
+\nocite{*}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+```
 
 <!-- ===================== CHAPTER BREAK ===================== -->
 

@@ -2,13 +2,11 @@
 """Compile the descriptive and QC results into results/01-06 (Markdown + TSV) for the Results section.
 
 Primary data = v2 (complete 695-entry retrieval; data/processed/v2/), decisions in
-reports/reviews/analysis-decisions-2026-11-29.md. v1 (truncated 500-entry retrieval)
-is shown for comparison only. Every number is computed from the data files at run
+reports/reviews/analysis-decisions-2026-11-29.md. Every number is computed from the data files at run
 time; values recorded earlier are re-derived and asserted. Hypothesis tests are NOT
 computed here: they are in results/07-08, written by scripts/goal6_analysis.py.
 
-Status labels: FINAL (completed, recorded step) | SUPERSEDED (v1, kept for comparison)
-| QC (quality-control / reproducibility check).
+Status labels: FINAL (completed, recorded step) | QC (quality-control / reproducibility check).
 
 Usage: python scripts/compile_results.py
 """
@@ -30,7 +28,6 @@ D = ROOT / "data"; P = D / "processed"; V2 = P / "v2"; QCD = P / "qc"
 OUT = ROOT / "results"; TAB = OUT / "tables"
 STD = set("ACDEFGHIKLMNPQRSTVWY")
 RAW_V2 = D / "raw/uniprot_bacterial_adk_reviewed_20261130-040612.tsv"
-RAW_V1 = D / "raw/uniprot_bacterial_adk_reviewed_20261129-075011.tsv"
 REF = "P69441"
 GAP_PRIMARY, GAP_SENS = 0.5, (0.3, 0.2)   # reports/reviews/gap-occupancy-rule.md
 VARIANTS = OrderedDict([  # name -> (alignment file stem, description)
@@ -40,8 +37,7 @@ VARIANTS = OrderedDict([  # name -> (alignment file stem, description)
     ("aln_fftnsi", ("primary_fftnsi", "alignment MAFFT FFT-NS-i")),
     ("aln_muscle", ("primary_muscle", "alignment MUSCLE 5.3")),
     ("red_nr70", ("nr70_linsi", "redundancy CD-HIT-70% + P69441")),
-    ("red_pool", ("pool_linsi", "full curated pool (pre-CD-HIT)")),
-    ("data_v1", ("v1set_linsi", "v1 truncated-retrieval CD-HIT-90% set"))])
+    ("red_pool", ("pool_linsi", "full curated pool (pre-CD-HIT)"))])
 
 
 # ----------------------------------------------------------------- helpers
@@ -138,31 +134,25 @@ def clusters(p):
 
 # ------------------------------------------------------- 01 sequence dataset
 def section_dataset():
-    raw, raw1 = tsv_rows(RAW_V2), tsv_rows(RAW_V1)
+    raw = tsv_rows(RAW_V2)
     org = {r["Entry"]: r["Organism"] for r in raw}; taxid = {r["Entry"]: r["Organism (ID)"] for r in raw}
-    v1acc = [r["Entry"] for r in raw1]
-    assert v1acc == [r["Entry"] for r in raw[:len(raw1)]], "v1 should be the first page of the v2 result"
-    assert all(r1["Sequence"] == r2["Sequence"] for r1, r2 in zip(raw1, raw))
     run = next(json.loads(l) for l in open(ROOT / "manifests/datasets.tsv") if '"DS-009"' in l)
     kept, excl = curate(raw)
     cur_file = V2 / "curated/curated_adk_v2.fasta"
     stored = [acc(h) for h, _ in read_fasta(cur_file)]
     assert stored == sorted(kept), "v2 curated file must equal the re-derived set, sorted by accession"
-    kept1, excl1 = curate(raw1)
-    assert sorted(kept1) == [acc(h) for h, _ in read_fasta(P / "curated_adk_v1.fasta")]
-    reasons = lambda ex: Counter("exact duplicate" if e["reason"].startswith("exact") else e["reason"] for e in ex)
-    r2, r1 = reasons(excl), reasons(excl1)
+    r2 = Counter("exact duplicate" if e["reason"].startswith("exact") else e["reason"] for e in excl)
     t_excl = write_tsv("dataset_excluded_sequences.tsv", excl, ["accession", "entry_name", "organism", "length", "reason"])
     lens = [len(s) for _, s in read_fasta(cur_file)]
 
     cd_tab = []
-    for ver, thr, f in [("v2", c, V2 / f"curated/cdhit{c}.clstr") for c in (90, 80, 70)] + [("v1", 90, P / "curated_adk_v1_cdhit90.clstr")]:
+    for ver, thr, f in [("v2", c, V2 / f"curated/cdhit{c}.clstr") for c in (90, 80, 70)]:
         cl = clusters(f); sizes = [len(c["members"]) for c in cl]
         refc = next(c for c in cl if any(a == REF for a, _ in c["members"])); refid = dict(refc["members"])[REF]
         cd_tab.append(dict(dataset=ver, threshold=f"{thr}%", clusters=len(cl), singletons=sizes.count(1), largest_cluster=max(sizes),
                            p69441_is_representative="yes" if refc["rep"] == REF else "no", p69441_cluster_rep=refc["rep"],
                            p69441_identity_to_rep=refid or "", analysis_set=len(cl) + (refc["rep"] != REF)))
-    for row in cd_tab[:3]:
+    for row in cd_tab:
         n = sum(1 for l in open(V2 / f"curated/nr{row['threshold'][:2]}_ref.fasta") if l.startswith(">"))
         assert n == row["analysis_set"]
     t_cd = write_tsv("cdhit_thresholds.tsv", cd_tab, list(cd_tab[0]))
@@ -175,33 +165,30 @@ def section_dataset():
     div = [diversity(cur_file, f"v2 full curated pool ({len(kept)})"),
            diversity(V2 / "curated/nr90_ref.fasta", f"v2 PRIMARY: CD-HIT-90% + P69441 ({cd_tab[0]['analysis_set']})"),
            diversity(V2 / "curated/nr80_ref.fasta", f"v2 CD-HIT-80% + P69441 ({cd_tab[1]['analysis_set']})"),
-           diversity(V2 / "curated/nr70_ref.fasta", f"v2 CD-HIT-70% + P69441 ({cd_tab[2]['analysis_set']})"),
-           diversity(P / "curated_adk_v1_nr90_ref.fasta", "v1 CD-HIT-90% + P69441 (278; superseded)")]
+           diversity(V2 / "curated/nr70_ref.fasta", f"v2 CD-HIT-70% + P69441 ({cd_tab[2]['analysis_set']})")]
     t_div = write_tsv("taxonomic_diversity.tsv", div, list(div[0]))
-    added = Counter(org[r["Entry"]].split()[0] for r in raw[len(raw1):])
 
-    md = [header("01 — Sequence dataset", "Status: v2 **FINAL**; v1 shown for comparison (**SUPERSEDED**)."),
+    md = [header("01 — Sequence dataset", "Status: **FINAL**."),
           "## Retrieval", "",
           f"- UniProtKB REST (release {run['uniprot_release']}), query `(taxonomy_id:2) AND (reviewed:true) AND (protein_name:\"adenylate kinase\" OR gene:adk)`; cursor pagination; "
           f"**{len(raw)} entries = UniProt `x-total-results` {run['total_results']}** (DS-009; RUN-014).",
-          f"- **v1 was truncated:** it fetched one page of {len(raw1)} entries. These are exactly the first {len(raw1)} entries of the v2 result (asserted), with identical sequences. "
-          f"The {len(raw) - len(raw1)} added entries are a non-random tail of UniProt's ranking (most common genera: " + ", ".join(f"{g} {c}" for g, c in added.most_common(5)) + ").", "",
+          "",
           "## Curation (D2 filters)", "",
-          md_table(["Step", "v2", "v1 (superseded)"], [["Retrieved", len(raw), len(raw1)]] +
-                   [[f"Excluded: {k}", r2.get(k, 0), r1.get(k, 0)] for k in sorted(set(r2) | set(r1))] + [["**Curated pool**", len(kept), len(kept1)]]),
-          "", f"v2 curated lengths: {min(lens)}–{max(lens)} aa (median {st.median(lens):.0f}). The curated set is re-derived from the raw TSV by this script and asserted identical to `data/processed/v2/curated/curated_adk_v2.fasta` (sorted by accession; first occurrence kept for exact duplicates). Exclusions: {t_excl}.", "",
+          md_table(["Step", "n"], [["Retrieved", len(raw)]] +
+                   [[f"Excluded: {k}", r2[k]] for k in sorted(r2)] + [["**Curated pool**", len(kept)]]),
+          "", f"Curated lengths: {min(lens)}–{max(lens)} aa (median {st.median(lens):.0f}). The curated set is re-derived from the raw TSV by this script and asserted identical to `data/processed/v2/curated/curated_adk_v2.fasta` (sorted by accession; first occurrence kept for exact duplicates). Exclusions: {t_excl}.", "",
           "## Redundancy reduction (CD-HIT 4.8.1, `-n 5 -d 0`, accession-sorted input)", "",
-          md_table(["Dataset", "Threshold", "Clusters", "Singletons", "Largest", "P69441 representative?", "P69441 cluster rep (identity)", "Analysis set"],
-                   [[c["dataset"], c["threshold"], c["clusters"], c["singletons"], c["largest_cluster"], c["p69441_is_representative"],
+          md_table(["Threshold", "Clusters", "Singletons", "Largest", "P69441 representative?", "P69441 cluster rep (identity)", "Analysis set"],
+                   [[c["threshold"], c["clusters"], c["singletons"], c["largest_cluster"], c["p69441_is_representative"],
                      f"{c['p69441_cluster_rep']} ({c['p69441_identity_to_rep']}%)" if c["p69441_identity_to_rep"] else c["p69441_cluster_rep"], c["analysis_set"]] for c in cd_tab]),
           "", f"90% is primary; 70% is the sensitivity analysis; 80% is a pilot record. P69441 is appended when it is not the representative. "
-          "Input order matters: on v1 data, unsorted input gives 276 instead of 277 clusters at 90%, with 39 different representatives, so sorted input is part of the method (`reports/reviews/analysis-decisions-2026-11-29.md`). "
+          "Input order matters (CD-HIT breaks ties by input order, so unsorted input selects different representatives); accession-sorted input is therefore part of the method (`reports/reviews/analysis-decisions-2026-11-29.md`). "
           f"Table: {t_cd}.", "",
           "## Taxonomic diversity (organism / genus level; no lineage-level analysis)", "",
           md_table(["Set", "n", "Distinct taxIDs", "Distinct genera", "Most common genus"],
                    [[d["set"], d["n"], d["distinct_taxids"], d["distinct_genera"], d["top_genus"]] for d in div]),
           "", f"Genus = first word of the UniProt organism name. Table: {t_div}.", "",
-          source_block([RAW_V2, RAW_V1, cur_file, V2 / "curated/cdhit90.clstr", V2 / "curated/cdhit80.clstr",
+          source_block([RAW_V2, cur_file, V2 / "curated/cdhit90.clstr", V2 / "curated/cdhit80.clstr",
                         V2 / "curated/cdhit70.clstr", V2 / "curated/nr90_ref.fasta"])]
     return "\n".join(md)
 
@@ -229,8 +216,7 @@ def section_alignments():
         ("same set, FFT-NS-i", ("primary_fftnsi", "mafft_primary_fftnsi.log")),
         ("same set, MUSCLE 5.3", ("primary_muscle", "muscle_primary.log")),
         ("CD-HIT-70% + P69441, L-INS-i", ("nr70_linsi", "mafft_nr70_linsi.log")),
-        ("full curated pool, L-INS-i", ("pool_linsi", "mafft_pool_linsi.log")),
-        ("v1 CD-HIT-90% set, L-INS-i", ("v1set_linsi", "mafft_v1set_linsi.log"))])
+        ("full curated pool, L-INS-i", ("pool_linsi", "mafft_pool_linsi.log"))])
     stats = {k: msa_stats(V2 / f"msa/{f}.fasta") for k, (f, _) in alns.items()}
     prim = stats["PRIMARY: CD-HIT-90% + P69441, L-INS-i"]
     cm = {int(r["alignment_column"]): float(r["gap_occupancy"]) for r in tsv_rows(V2 / "conservation/primary_shannon.tsv")}
@@ -298,6 +284,7 @@ def section_conservation():
     phylo = {v: {int(r["reference_resnum"]): r for r in tsv_rows(V2 / f"conservation/{v}_phylo.tsv")} for v in VARIANTS}
     prim = phylo["primary"]
     assert all(r["qc_flag"] == "PASS" and r["conservation_score"] not in ("", "nan") for r in prim.values()), "primary scores must be finite"
+    assert all(abs(float(r["conservation_score"]) + float(r["site_rate_raw"])) < 1e-9 for r in prim.values()), "score must equal -rate"
     zero = [f"{r['aa']}{n}" for n, r in sorted(prim.items()) if float(r["site_rate_raw"]) == 0.0]
     vrows = []
     for v, (aln, desc) in VARIANTS.items():
@@ -347,8 +334,7 @@ def read_rsa(p):
 
 
 def section_rsa():
-    A, AU, V1 = read_rsa(V2 / "rsa/rsa_per_state.tsv"), read_rsa(V2 / "rsa/rsa_per_state_au.tsv"), read_rsa(P / "rsa_per_state.tsv")
-    assert A == V1, "v2 isolated-chain RSA must reproduce the v1 values exactly (same structures and code path)"
+    A, AU = read_rsa(V2 / "rsa/rsa_per_state.tsv"), read_rsa(V2 / "rsa/rsa_per_state_au.tsv")
     dom = {int(r["reference_resnum"]): r["domain"] for r in tsv_rows(V2 / "annotation_mapped.tsv")}
     comb = tsv_rows(V2 / "rsa/conservation_rsa_combined.tsv"); assert all(r["domain"] for r in comb)
     C = ("buried", "partially_exposed", "exposed"); cls_rows = []
@@ -377,7 +363,7 @@ def section_rsa():
           "## RSA classes", "",
           md_table(["Assembly", "Structure", "Domain", "n", "Buried", "Partial", "Exposed", "Median RSA", "RSA > 1"],
                    [[r["assembly"], r["structure"], r["domain"], r["n"], r["buried"], r["partially_exposed"], r["exposed"], r["median_rsa"], r["rsa_gt_1"]] for r in cls_rows]),
-          "", f"Domains: UniProt NMP 30–59, LID 122–159, CORE = remainder. The isolated-chain values are asserted identical to the v1 RSA run. Tables: {t_cls}; per-residue {t_per}.", "",
+          "", f"Domains: UniProt NMP 30–59, LID 122–159, CORE = remainder. Tables: {t_cls}; per-residue {t_per}.", "",
           "**Effect of the partner chain (asymmetric unit vs isolated chain):** residues changing class — " +
           "; ".join(f"{pdb}: {len(v)} ({', '.join(A[pdb][n][0] + str(n) for n in v)})" for pdb, v in au_change.items()) + ".", "",
           "## Open → closed change (contextual only; not a predictor)", "",
@@ -388,7 +374,7 @@ def section_rsa():
           md_table(["Structure", "n", "Spearman ρ (SASA)", "Pearson r", "Median |ΔRSA|", "Max |ΔRSA|", "Class agreement", "Cohen's κ", "Disagreements"],
                    [[x["structure"], x["n"], x["spearman_rho_sasa"], x["pearson_r_sasa"], x["median_abs_rsa_diff"], x["max_abs_rsa_diff"],
                      f"{100 * x['class_agreement']:.1f}%", x["cohen_kappa"], len(x["class_disagreements"])] for x in s]),
-          "", f"Applies unchanged to v2, because the isolated-chain RSA values are identical. All disagreements are borderline (both values within about 0.05 of a class boundary): {t_dis}. Descriptive; no acceptance criterion was pre-registered.", "",
+          "", f"The cross-check used the same prepared isolated-chain files as the RSA values above. All disagreements are borderline (both values within about 0.05 of a class boundary): {t_dis}. Descriptive; no acceptance criterion was pre-registered.", "",
           source_block([V2 / "rsa/rsa_per_state.tsv", V2 / "rsa/rsa_per_state_au.tsv", V2 / "annotation_mapped.tsv", QCD / "sasa_crosscheck_summary.json"])]
     return "\n".join(md)
 
@@ -396,7 +382,6 @@ def section_rsa():
 # --------------------------------------------------------------- 05 annotation
 def section_annotation():
     a = tsv_rows(V2 / "annotation_mapped.tsv")
-    assert a == tsv_rows(P / "annotation_mapped.tsv"), "v2 annotation must equal v1 (reference-keyed)"
     func_cols = ["nucleotide_binding", "catalytic", "p_loop", "dgfpr_loop", "lys13", "conserved_arg_cluster", "d_orienting", "characterised_mutation"]
     func = [r for r in a if any(r[c] == "yes" for c in func_cols)]; dyn = [r for r in a if r["conformational_transition"] == "yes"]
     ov = [r for r in func if r["conformational_transition"] == "yes"]; assert (len(func), len(dyn), len(ov)) == (27, 68, 11)
@@ -419,48 +404,47 @@ def section_annotation():
           "- `interaction_surface` has no positive calls.",
           "- Non-binding residues are coded `not_assessed`.",
           "- Some motifs (P-loop, DGFPR) were historically defined by conservation, which is partly circular for H2.", "",
-          f"Table: {t}. The v2 table is asserted identical to v1, because annotation is keyed to reference residues.", "",
+          f"Table: {t}. Annotation is keyed to P69441 reference residues.", "",
           source_block([V2 / "annotation_mapped.tsv", D / "reference/P69441_uniprot.json"])]
     return "\n".join(md)
 
 
 # ----------------------------------------------------- 06 QC & reproducibility
 def section_qc():
+    # Runs behind the reported results: the FreeSASA/DSSP cross-check (RUN-013) and the v2 pipeline (RUN-014 onward).
     runs = [json.loads(l) for l in open(ROOT / "manifests/runs.tsv") if l.startswith("{")]
+    runs = [r for r in runs if int(r["run_id"].split("-")[1]) >= 13]
+    latest = {}
+    for r in runs:
+        for f in r.get("output_files", []):
+            latest[f["path"]] = r["run_id"]
     chk = []
     for r in runs:
         for f in r.get("output_files", []):
             p = ROOT / f["path"]; cur = sha(p) if p.exists() else "MISSING"
+            later = latest[f["path"]] != r["run_id"]
             chk.append(dict(run_id=r["run_id"], path=f["path"], recorded=f["sha256"][:12], current=cur[:12],
-                            match="yes" if cur == f["sha256"] else ("missing" if cur == "MISSING" else "NO")))
-    t = write_tsv("checksum_verification.tsv", chk, list(chk[0])); bad = [c for c in chk if c["match"] != "yes"]
+                            match=(f"superseded by {latest[f['path']]}" if later else
+                                   "yes" if cur == f["sha256"] else ("missing" if cur == "MISSING" else "NO"))))
+    t = write_tsv("checksum_verification.tsv", chk, list(chk[0]))
+    bad = [c for c in chk if c["match"] in ("NO", "missing")]; sup = [c for c in chk if c["match"].startswith("superseded")]
     dsets = [json.loads(l) for l in open(ROOT / "manifests/datasets.tsv") if l.startswith("{")]
+    dsets = [d for d in dsets if int(d["dataset_id"].split("-")[1]) >= 9]
     dchk = [(d["dataset_id"], d["fasta_file"], "yes" if (ROOT / d["fasta_file"]).exists() and sha(ROOT / d["fasta_file"]) == d["fasta_sha256"] else "NO") for d in dsets]
     repro = [["UniProt retrieval complete: records = `x-total-results` (695)", "pass", "RUN-014 (asserted in `curate_sequences.py`)"],
-             ["v1 raw = first page of v2 raw, identical sequences", "pass", "this script"],
-             ["`curate_from_raw.py` (with accession sort) reproduces the stored v1 `curated_adk_v1.fasta` byte-identically", "pass", "2026-11-29 check; corrects RUN-003"],
-             ["CD-HIT input-order sensitivity (v1 data, 90%): unsorted vs sorted input", "differs: 276 vs 277 clusters; 39 representatives differ → sorted order is part of the method", "`reports/reviews/analysis-decisions-2026-11-29.md`"],
-             ["CD-HIT 90% re-run reproduces RUN-004 outputs byte-identically (`-d 0`)", "pass", "RUN-010"],
-             ["MAFFT re-run reproduces the v1 primary alignment", "pass", "RUN-011"],
-             ["v2 isolated-chain RSA identical to v1 RSA", "pass", "this script"],
-             ["v2 annotation table identical to v1", "pass", "this script"],
-             ["All 214 v2 primary conservation scores finite", "pass", "this script"],
+             ["Curated set re-derived from the raw TSV equals the stored curated FASTA", "pass", "this script"],
+             ["All 214 primary conservation scores finite and equal to −rate", "pass", "this script"],
              ["Regenerated full-AU DSSP files equal the legacy DSSP files", "pass", "RUN-013"],
+             ["Re-run of `goal6_analysis.py` without `data_v1` reproduces every other RUN-025 value exactly", "pass", "RUN-026"],
              ["Explicit lock and pinned spec dry-run create (181 packages)", "pass", "`manifests/software-versions.md`"],
              ["MUSCLE / IQ-TREE determinism (second run)", "not tested", "—"]]
-    v1_bad = [c for c in bad if c["run_id"] == "RUN-009"]
     md = [header("06 — QC and reproducibility tests", "Status: **QC**."),
           "## Reproduction tests", "", md_table(["Test", "Result", "Record"], repro), "",
-          "## Checksum verification of recorded run outputs", "",
-          f"{len(chk)} output files recorded in `manifests/runs.tsv`: **{len(chk) - len(bad)} match**, {len(bad)} do not.", "",
-          md_table(["Run", "File", "Recorded", "Current", "Match"], [[c["run_id"], c["path"], c["recorded"], c["current"], c["match"]] for c in bad]) if bad else "All match.",
-          "", ("The RUN-009 mismatches are superseded v1 IQ-TREE outputs, regenerated in `/tmp` after RUN-009 was recorded. They are not used for any result." if v1_bad else ""),
-          f"Full table: {t}.", "", "## Dataset manifest verification", "", md_table(["Dataset", "File", "SHA-256 matches"], dchk), "",
-          "## Known gaps in the record (v1, superseded)", "",
-          "- v1 Goal 5 RSA run unrecorded (values since reproduced exactly).",
-          "- v1 IQ-TREE site rates came from an interactive `/tmp` run (superseded by v2 RUN records).",
-          "- `curated_adk_v1_nr90.fasta` header truncation (v1 only; v2 uses CD-HIT output directly).",
-          "- The v1 curated-file sort was manual (now scripted)."]
+          "## Checksum verification of recorded run outputs (RUN-013 onward)", "",
+          f"{len(chk)} output entries recorded in `manifests/runs.tsv`: **{len(chk) - len(bad) - len(sup)} match**, "
+          f"{len(sup)} were overwritten by a later recorded run (that run's checksums are checked instead), {len(bad)} do not match.", "",
+          md_table(["Run", "File", "Recorded", "Current", "Match"], [[c["run_id"], c["path"], c["recorded"], c["current"], c["match"]] for c in bad]) if bad else "No mismatches.",
+          "", f"Full table: {t}.", "", "## Dataset manifest verification (DS-009 onward)", "", md_table(["Dataset", "File", "SHA-256 matches"], dchk)]
     return "\n".join(md)
 
 
@@ -480,19 +464,18 @@ def main():
     have7 = (OUT / "07_hypothesis_tests.md").exists()
     (OUT / "README.md").write_text(f"""# Results compendium
 
-Sections 01–06 were generated by `scripts/compile_results.py` and sections 07–08 by `scripts/goal6_analysis.py` (pre-registered; committed before its first run). Generated {stamp} at commit `{commit}`{' (uncommitted changes in scripts/configs)' if dirty else ''}. **Do not edit by hand.**
+Sections 01–06 were generated by `scripts/compile_results.py` and sections 07–08 by `scripts/goal6_analysis.py` (pre-registered; committed before its first run; one recorded post-hoc deviation, the removal of `data_v1`). Generated {stamp} at commit `{commit}`{' (uncommitted changes in scripts/configs)' if dirty else ''}. **Do not edit by hand.**
 
-**Primary data are v2:** the complete 695-entry UniProt retrieval. The decisions are recorded in `reports/reviews/analysis-decisions-2026-11-29.md`. v1, the truncated 500-entry retrieval, appears only for comparison and as one sensitivity analysis.
+Data: the complete 695-entry UniProt retrieval and its derivatives (`data/processed/v2/`). Analysis decisions are recorded in `reports/reviews/analysis-decisions-2026-11-29.md`.
 
 | Label | Meaning |
 |---|---|
 | FINAL | Completed, recorded step |
-| SUPERSEDED | v1 values shown for comparison only |
 | QC | Quality-control or reproducibility check |
 
 | File | Content | Status |
 |---|---|---|
-| `01_sequence_dataset.md` | Retrieval (v2 complete; v1 truncation), curation, CD-HIT, taxonomic diversity | FINAL |
+| `01_sequence_dataset.md` | Retrieval, curation, CD-HIT, taxonomic diversity | FINAL |
 | `02_alignments_and_gap_rule.md` | Primary and sensitivity alignments; gap-rule exclusions | FINAL |
 | `03_conservation.md` | Shannon baseline; IQ-TREE ModelFinder; conservation variants | FINAL |
 | `04_solvent_accessibility.md` | RSA classes (chain A and assembly), open→closed change, FreeSASA–DSSP QC | FINAL + QC |

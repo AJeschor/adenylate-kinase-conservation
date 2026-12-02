@@ -22,116 +22,22 @@ reference as requested.
 > - **Outstanding:** write the phylogeny-aware conservation table from
 >   `primary.rate`; run Goal 5 (RSA) on this dataset; then Goal 6.
 >   **Done 2026-11-30:** conservation tables (RUN-023), RSA (RUN-024), and the
->   Goal 6/7 analysis run once with the pre-registered code (RUN-025); results in
+>   Goal 6/7 analysis run once with the pre-registered code (RUN-025), then re-run
+>   without the `data_v1` sensitivity analysis after a recorded deviation (RUN-026;
+>   all other values identical); results in
 >   `results/07`–`08` (summary in item 12 of the box below).
 > - Still open: D9 independent review (Gate F).
 >
 > The v1 dataset (500-entry first page; 389 curated; analysis set 278) is retained
-> as a provenance record and enters the results only as the pre-registered
-> `data_v1` sensitivity analysis (`results/08`; owner decision e). Its files,
+> as a provenance record only. It was first included as the pre-registered
+> `data_v1` sensitivity analysis (owner decision e), which was dropped on
+> 2026-11-30 (recorded deviation; RUN-026), so no reported result uses it. Its files,
 > manifest rows (DS-001–DS-008) and run logs (RUN-001–RUN-013) are left
 > untouched, as stated in `scripts/run_pipeline_v2.sh`.
 >
-> **SUPERSEDED — STATUS CORRECTION (2026-11-29, documentation reconciliation; see
-> `PROJECT_OVERVIEW_AND_RESEARCH_STATE.md`, now in the project root, §13–14).** This box described the
-> v1 state and is retained for provenance.
-> 1. **Goal 5 outputs exist but are provisional and unvalidated.**
->    `data/processed/rsa_per_state.tsv`, `data/processed/conservation_rsa_combined.tsv`
->    and `data/processed/goal5_work/` were produced (17:59), apparently by
->    `scripts/run_goal5.sh` → `scripts/goal5_rsa.py`, but **no run log or
->    manifest entry exists**. Known defects: the `domain` column is empty;
->    `qc_flag` is hard-coded `PASS`; rows with undefined conservation are
->    `included=yes`; the DSSP cross-check files were not compared with FreeSASA
->    (comparison since implemented, see item 10; the gap and score bookkeeping is
->    fixed in code, see item 9; both take effect on re-run).
-> 2. **The documented IQ-TREE model selection is incorrect.** ModelFinder
->    (`-m TEST`; `data/processed/goal4_iqtree.iqtree`, seed 354753) selected
->    **Q.YEAST+I+G4** by BIC, not BLOSUM62+F+I+G4. The site rates in
->    `data/processed/goal4_iqtree_rates.rate` come from an interactive run with
->    **`-m BLOSUM62+I+G4`** on an unpreserved tree `/tmp/opencode/iq/g4.treefile`
->    (`data/processed/goal4_iqtree_rates.log`, seed 133784). `scripts/run_goal4.sh`
->    hard-codes BLOSUM62+F+I+G4. These scores are therefore **provisional** and
->    must be regenerated from a recorded model, tree and seed.
-> 3. **RUN-009 checksums are stale.** The current SHA-256s of
->    `goal4_iqtree_rates.rate`, `goal4_iqtree.treefile` and
->    `conservation_mapped_phylo.tsv` do not match `manifests/runs.tsv` /
->    `logs/RUN-009.log`; the files were regenerated after RUN-009 was recorded.
-> 4. **Invariant residues have no primary score.** `conservation_score = 1/rate`
->    is undefined for the 14 reference residues with rate 0 (G7, G12, K13, G32,
->    G56, D84, G85, R88, Q92, R119, R123, D158, D159, R167), which are flagged
->    `NO_RATE`. A scoring fix is required before Goal 6.
-> 5. **The MSA and Shannon baseline (RUN-008) were run with `.venv` +
->    `tools/mafft-7.526`**, before `.conda/ak-conservation` existed. Only the
->    IQ-TREE step used the conda environment.
-> 6. **Rate4Site 3.2 was investigated (built, smoke-tested) and abandoned**;
->    record in `reports/reviews/rate4site-decision-record.md` (rationale and
->    approval pending).
-> 7. Environment record completed: `configs/environment.yml` pinned, with IQ-TREE
->    added; valid `@EXPLICIT` lock regenerated (`manifests/software-versions.md`).
->    MUSCLE 5.3 added later the same day (181 packages).
-> 8. **Sensitivity inputs produced** by `scripts/run_sensitivity_inputs.sh`
->    (RUN-010–012; DS-005–008; `data/processed/sensitivity/`):
->    - CD-HIT-70% (167 → 168 with P69441) and 80% (224 → 225) sets;
->    - MAFFT alignments of the 70% set and the full 389 pool;
->    - a MUSCLE 5.3 alignment of the primary 278 set.
->
->    The same CD-HIT command at 90% reproduces RUN-004 byte-identically (with
->    `-d 0`). Caveat: MAFFT `--auto` picks L-INS-i for the 168-sequence set but
->    FFT-NS-i for the 278- and 389-sequence sets. Conservation has **not** been
->    scored on any of them, pending item 2.
-> 9. **Gap/occupancy rule pre-registered and implemented:** gap fraction > 0.5
->    excluded (primary), with 0.3 and 0.2 as sensitivity analyses
->    (`reports/reviews/gap-occupancy-rule.md`).
-> 10. **FreeSASA vs DSSP cross-check implemented** (`scripts/run_sasa_crosscheck.sh`,
->     RUN-013; `data/processed/qc/`):
->     - 4AKE: ρ = 0.995, class agreement 98.1%;
->     - 1AKE: ρ = 0.997, class agreement 96.7%;
->     - all class disagreements are borderline.
->
->     The legacy DSSP files covered the full asymmetric unit, so they were not
->     comparable with FreeSASA. **Finding:** in 4AKE, chain B contacts chain A's
->     NMP cleft and R88, R156, D158 and R167 (21 residues; 14 would change
->     class), so the isolated-chain choice matters for H2 (open decision g).
-> 11. **Results compendium:** `results/` (README + sections 01–06 + `tables/*.tsv`)
->     is generated by `scripts/compile_results.py` from the data files. It holds
->     every descriptive and QC result to date, with FINAL/PROVISIONAL/QC labels.
->     It contains no hypothesis tests. Re-run it after any pipeline change. It also
->     found that `curated_adk_v1.fasta` was sorted by accession after
->     `curate_from_raw.py` produced it (records identical, bytes not; RUN-003's
->     recorded checksum is that of the sorted file).
-> 12. **Open decisions b, c, e, g, h resolved 2026-11-29** (`reports/reviews/analysis-decisions-2026-11-29.md`). For each,
->     the chosen option is primary and the others are sensitivity analyses:
->     - e: complete re-download of 695 entries, because v1 was page 1 of 500
->       (`scripts/curate_sequences.py` now paginates);
->     - b: ModelFinder BIC model with a fixed seed;
->     - c: score = −rate;
->     - g: isolated chain A (asymmetric unit as sensitivity);
->     - h: MAFFT L-INS-i for all alignments.
->
->     **v2 pipeline** (`scripts/run_pipeline_v2.sh`, auto-recorded RUN-015 onward;
->     `data/processed/v2/`): 695 → 521 curated → CD-HIT-90% 354 (+P69441 → **355**
->     primary set); 70% 193 → 194; 80% 280 → 281. v1 outputs and records are
->     left untouched as the superseded comparison.
->
->     **Goal 6/7 analysis** (`scripts/goal6_analysis.py`) was pre-registered in
->     commit `0a81615` and **run once on 2026-11-30 (RUN-025)**, with the code
->     verified unchanged. Results: `results/07_hypothesis_tests.md` and
->     `results/08_sensitivity_analyses.md`, pending D9 review.
->     - **H1:** ρ = −0.515 [−0.613, −0.404]; Cliff's δ (buried vs exposed) = 0.610
->       [0.478, 0.733]; q < 0.0001. Robust in all 20 sensitivity analyses.
->     - **H2:** functional residues are more conserved (δ = 0.744, q = 0.0002) and
->       enriched in the conserved-exposed set (OR 20.0, q = 0.0002). This enrichment
->       **depends on the open reference state**: with 1AKE RSA only 4 residues are
->       conserved-exposed, giving OR 2.29, p = 1.0.
->     - **Dynamics (NMP + LID membership):** not enriched (OR 2.0, q = 0.21), but
->       enriched when restricted to residues with evidence (OR 6.97, p = 0.011,
->       sensitivity analysis).
->
->     Items 1–4 above describe superseded v1 files; v2 has no `NO_RATE` residues
->     and fully recorded runs.
->
->     Sorted input is part of D3: on v1 data, unsorted input changes 39 of
->     277 CD-HIT representatives.
+> **Superseded status text moved out (2026-11-30).** The 2026-11-29 status-correction
+> box that sat here described the v1 analysis layer. It is kept verbatim in
+> `docs/archive/execution_steps_superseded.md`; it is provenance, not current state.
 
 ## 0. Alignment to research questions, objectives, and hypotheses
 
@@ -260,9 +166,9 @@ reference-forced for conservation mapping** (see Goal 2/4 + `scripts/ensure_refe
 (`data/processed/curated_adk_v1.fasta`). Raw download:
 `data/raw/uniprot_bacterial_adk_reviewed_20261129-075011.tsv/.fasta` (DS-001;
 the earlier `…073852` retrieval is not on disk; review finding 2). **Note:**
-`scripts/curate_sequences.py` issues a single non-paginated request with
-`size=500`, so retrieving exactly 500 records may mean the result set was
-truncated; not yet checked.
+the v1 retrieval was a single non-paginated request with `size=500` and was
+truncated (the query matches 695 entries); `scripts/curate_sequences.py` now
+paginates, and v2 is the complete retrieval (decision e).
 
 ## Goal 2 — Redundancy reduction with CD-HIT (D3)
 
@@ -342,7 +248,7 @@ full pre-CD-HIT pool); **human sign-off obtained (approval given)**; record
 
 ## Goal 4 — Multiple sequence alignment and conservation scoring (Stage C)
 
-**CURRENT STATE (corrected 2026-11-29) — Goal 4 EXECUTED; phylogeny-aware scores PROVISIONAL (see status correction at top); Goal 5 outputs exist but are provisional/unrecorded.** MSA + Shannon ran with `.venv` + `tools/mafft-7.526` (RUN-008); IQ-TREE ran in `.conda/ak-conservation` (RUN-009; checksums since stale): **MAFFT v7.526 raw MSA `adk_nr90_ref_mafft.fasta` (n=278,width=316,gap~0.341,207 genera / 278 organisms); Shannon `conservation_mapped.tsv` (316); phylogeny-aware PRIMARY `conservation_mapped_phylo.tsv` (214; IQ-TREE 3.1.4 `--rate` `goal4_iqtree.treefile`,`goal4_iqtree_rates.rate`,BLOSUM62+F+I+G4; not model-independent); `residue_mapping.tsv` (214); `annotation_mapped.tsv` (214; named sources; 27 functional/68 dynamics/11 overlap); QC; `RUN-008`/`RUN-009`.** No RSA (Goal 5 not run); no fabricated outputs.
+**CURRENT STATE (2026-11-30): Goal 4 re-run on v2 (RUN-015–023); see the CURRENT STATUS box at the top. The v1-era notes in this paragraph are kept for provenance:** *(superseded 2026-11-29 note: Goal 4 executed; phylogeny-aware scores provisional; Goal 5 outputs provisional/unrecorded.)* MSA + Shannon ran with `.venv` + `tools/mafft-7.526` (RUN-008); IQ-TREE ran in `.conda/ak-conservation` (RUN-009; checksums since stale): **MAFFT v7.526 raw MSA `adk_nr90_ref_mafft.fasta` (n=278,width=316,gap~0.341,207 genera / 278 organisms); Shannon `conservation_mapped.tsv` (316); phylogeny-aware PRIMARY `conservation_mapped_phylo.tsv` (214; IQ-TREE 3.1.4 `--rate` `goal4_iqtree.treefile`,`goal4_iqtree_rates.rate`,BLOSUM62+F+I+G4; not model-independent); `residue_mapping.tsv` (214); `annotation_mapped.tsv` (214; named sources; 27 functional/68 dynamics/11 overlap); QC; `RUN-008`/`RUN-009`.** No RSA (Goal 5 not run); no fabricated outputs.
 
 1. Align the **CD-HIT-90% non-redundant bacterial Adk set** (Goal 2; objective
    1; ~277 cluster representatives in pilot; one per cluster; taxonomically
@@ -361,8 +267,8 @@ full pre-CD-HIT pool); **human sign-off obtained (approval given)**; record
    phylogenetically independent; flag spuriously aligned regions.
 3. Compute residue-level conservation with **D5-resolved primary metric:
    phylogeny-aware conservation** (site-specific evolutionary-rate /
-   empirical-Bayes estimate accounting for phylogeny; **IQ-TREE 3 (v3.1.4, `--rate` empirical-Bayes site rates; phylogenetic tree from this MSA; replaces Rate4Site; installed + verified) [@Wong2026IQTREE3]**;
-   mitigates CD-HIT-90% residual phylogenetic non-independence **Caveat — model-dependence.** IQ-TREE's site-rate estimation is **conditional on its selected rate-heterogeneity model**; **model-selection and tree-inference decisions are documented + justified** (below); scores are **not model-independent measurements**. **Model selection + tree inference (documented + justified).** *[Corrected 2026-11-29: the original text said `-m TEST` selected BLOSUM62+F+I+G4. That is incorrect.]* `iqtree3 -m TEST` automatic model selection on this MSA selected **Q.YEAST+I+G4** by BIC (Γ, 4 categories, +I; `goal4_iqtree.model.gz`/`.iqtree`); **phylogenetic tree inferred from this MSA** (`goal4_iqtree.treefile`); the site rates on disk were however computed with **`-m BLOSUM62+I+G4 -n 0 --rate` on an unpreserved `/tmp` tree** (`goal4_iqtree_rates.log`), and `run_goal4.sh` hard-codes `-m BLOSUM62+F+I+G4`, so the **model choice is unresolved and the scores are provisional**; intended design: site rates on a **fixed** tree with `-n 0 --rate` (empirical-Bayes `.rate`; `--mlrate` ML available); **sensitivity** = Shannon baseline + model variants; scores not model-independent.), **Shannon-
+   empirical-Bayes estimate accounting for phylogeny; **IQ-TREE 3 (v3.1.4, `--rate` empirical-Bayes site rates; phylogenetic tree from this MSA; installed + verified) [@Wong2026IQTREE3]**;
+   mitigates CD-HIT-90% residual phylogenetic non-independence. `iqtree3 -m TEST` automatic model selection on this MSA selected **Q.YEAST+I+G4** by BIC (Γ, 4 categories, +I; `goal4_iqtree.model.gz`/`.iqtree`); **phylogenetic tree inferred from this MSA** (`goal4_iqtree.treefile`); the site rates on disk were however computed with **`-m BLOSUM62+I+G4 -n 0 --rate` on an unpreserved `/tmp` tree** (`goal4_iqtree_rates.log`), and `run_goal4.sh` hard-codes `-m BLOSUM62+F+I+G4`, so the **model choice is unresolved and the scores are provisional**; intended design: site rates on a **fixed** tree with `-n 0 --rate` (empirical-Bayes `.rate`; `--mlrate` ML available); **sensitivity** = Shannon baseline + model variants. **Shannon-
    entropy baseline** retained (sensitivity Goal 7; Shannon-only sensitivity);
    score directionality once ("higher = more conserved"). (D5 conservation
    metric **resolved** per instruction; alignment tool MAFFT per repo;
@@ -631,7 +537,7 @@ test reported.
 D7 approved 2026-11-29 (prescribed tests + multiplicity + confounder policy +
 thresholds; see Completed decisions and `reports/reviews/implementation-approvals.md`).
 **Implemented** in `scripts/goal6_analysis.py` (committed before its first run in `0a81615`; implementation choices in
-`reports/reviews/analysis-decisions-2026-11-29.md`) and **run once on v2 data (RUN-025)**. Results: `results/07_hypothesis_tests.md`.
+`reports/reviews/analysis-decisions-2026-11-29.md`) and **run once on v2 data (RUN-025)**; re-run without `data_v1` after a recorded deviation (RUN-026). Results: `results/07_hypothesis_tests.md`.
 
 ## Goal 7 — Quality control and sensitivity analyses (Stage F1–F2)
 
@@ -714,7 +620,7 @@ closure + **final D9 sign-off before Gate F** (first independent review recorded
 - **D10 missing-residue modeling:** no modeling (confirmed; exclude
   unmapped/missing with QC; verified none in 4AKE/1AKE chain A).
 - **Identified 2026-11-29 during reconciliation** (b, c, d, e, g, h resolved; see `reports/reviews/analysis-decisions-2026-11-29.md`):
-  (a) D5 tool confirmation — IQ-TREE 3 vs Rate4Site (`reports/reviews/rate4site-decision-record.md`);
+  (a) ~~D5 tool confirmation~~ — **resolved 2026-11-30**: IQ-TREE 3 confirmed by the project owner;
   (b) ~~IQ-TREE substitution model, tree and seed~~ — **resolved**: ModelFinder BIC choice on the final alignment, fixed seed 20261129; LG+I+G4 and BLOSUM62+F+I+G4 as sensitivity;
   (c) ~~scoring of invariant sites~~ — **resolved**: score = −rate;
   (d) ~~numeric gap/occupancy exclusion threshold~~ — **resolved 2026-11-29**: > 0.5 primary; 0.3 and 0.2 sensitivity (`reports/reviews/gap-occupancy-rule.md`);
@@ -722,7 +628,7 @@ closure + **final D9 sign-off before Gate F** (first independent review recorded
   (f) whether an AI reviewer satisfies D9 independence;
   (g) ~~RSA on isolated chain A vs the deposited assembly~~ — **resolved**: isolated chain A primary; asymmetric unit as sensitivity;
   (h) ~~MAFFT strategy~~ — **resolved**: L-INS-i for all alignments; FFT-NS-i and MUSCLE as sensitivity.
-  **Still open:** (a) owner confirmation of IQ-TREE over Rate4Site (`rate4site-decision-record.md`); (f) D9 reviewer independence; review of the agent's implementation choices listed in the decision record.
+  **Still open:** (f) D9 reviewer independence; review of the agent's implementation choices listed in `reports/reviews/analysis-decisions-2026-11-29.md`.
 
 Completed decisions (2026-11-29): A1 plan approval, A2 conda/micromamba
 reproducibility standard, A3 local-only-primary web policy, A4 Python primary

@@ -4,4 +4,3 @@ same set, FFT-NS-i	data/processed/v2/msa/primary_fftnsi.fasta	FFT-NS-i	355	315	0
 same set, MUSCLE 5.3	data/processed/v2/msa/primary_muscle.fasta	MUSCLE5 PPP	355	343	0.393	129	5	18	32
 CD-HIT-70% + P69441, L-INS-i	data/processed/v2/msa/nr70_linsi.fasta	L-INS-i	194	314	0.338	99	5	25	33
 full curated pool, L-INS-i	data/processed/v2/msa/pool_linsi.fasta	L-INS-i	521	306	0.318	92	5	9	29
-v1 CD-HIT-90% set, L-INS-i	data/processed/v2/msa/v1set_linsi.fasta	L-INS-i	278	305	0.317	90	5	15	32

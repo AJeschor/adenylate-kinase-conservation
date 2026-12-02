@@ -1,5 +1,17 @@
 # Taxonomic diversity — CD-HIT-90% analysis set (objective 1, finding 8)
 
+> **SUPERSEDED (2026-11-30) — this page describes the v1 dataset.** Every count
+> below (389 curated, 277 CD-HIT-90% representatives, analysis set n = 278, 207
+> genera) belongs to the withdrawn v1 analysis layer. The reported study uses the
+> v2 layer: 521 curated, 354 representatives, **analysis set n = 355**, 253
+> genera. For the current figures read `results/01_sequence_dataset.md` and
+> `results/tables/taxonomic_diversity.tsv`, which also tabulate the CD-HIT-80%
+> and CD-HIT-70% sensitivity sets.
+>
+> The page is retained unchanged because `reports/reviews/d3-cdhit90-signoff.md`
+> cites it as the evidence that closed D9 review item 8, and that sign-off is part
+> of the record. Do not quote its numbers in the manuscript.
+
 **Date:** 2026-11-29. Computed from `data/processed/curated_adk_v1_nr90_ref.fasta`
 (analysis set) + raw UniProt TSV `data/raw/uniprot_bacterial_adk_reviewed_20261129-075011.tsv`.
 **Reproducible** (organism name + `Organism (ID)` from UniProt; no lineage table).

@@ -12,7 +12,7 @@ rate-heterogeneity model, not model-independent** (Wong et al. 2026, MBE 43(5);
 [@Wong2026IQTREE3]). PRIMARY output is produced by `scripts/goal4_iqtree_conservation.py`
 (called in `scripts/run_goal4.sh` Step 3b) from IQ-TREE `.rate`. This script produces
 the Shannon baseline + mapping; if `--method phylogeny-aware`, it does not invent
-scores. Replaces Rate4Site.
+scores.
 Score directionality once: 'higher = more conserved'.
 
 Outputs per reference column: conservation_entropy (baseline), conservation_raw

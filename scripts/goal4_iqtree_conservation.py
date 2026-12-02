@@ -19,9 +19,9 @@ excluded; no modeling). No additional structural metric; no predictive modelling
 CITATION: Wong et al. (2026), IQ-TREE 3, Molecular Biology and Evolution 43(5);
 [@Wong2026IQTREE3].
 CAVEAT: site-rate estimation is CONDITIONAL on the selected rate-heterogeneity
-model; model selection (`-m TEST` -> BLOSUM62+F+I+G4) + tree inference (tree
-from this MSA; `-n 0` fixed for rate estimation) are documented + justified;
-scores are NOT model-independent measurements. Replaces Rate4Site.
+model; model selection (`-m TEST`, BIC; Q.YEAST+I+G4 on the v2 primary alignment)
++ tree inference (tree from this MSA) are documented in the run records;
+scores are NOT model-independent measurements.
 """
 import argparse
 import math

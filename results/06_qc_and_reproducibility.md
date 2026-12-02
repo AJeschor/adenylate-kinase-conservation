@@ -7,57 +7,27 @@
 | Test | Result | Record |
 |---|---|---|
 | UniProt retrieval complete: records = `x-total-results` (695) | pass | RUN-014 (asserted in `curate_sequences.py`) |
-| v1 raw = first page of v2 raw, identical sequences | pass | this script |
-| `curate_from_raw.py` (with accession sort) reproduces the stored v1 `curated_adk_v1.fasta` byte-identically | pass | 2026-11-29 check; corrects RUN-003 |
-| CD-HIT input-order sensitivity (v1 data, 90%): unsorted vs sorted input | differs: 276 vs 277 clusters; 39 representatives differ → sorted order is part of the method | `reports/reviews/analysis-decisions-2026-11-29.md` |
-| CD-HIT 90% re-run reproduces RUN-004 outputs byte-identically (`-d 0`) | pass | RUN-010 |
-| MAFFT re-run reproduces the v1 primary alignment | pass | RUN-011 |
-| v2 isolated-chain RSA identical to v1 RSA | pass | this script |
-| v2 annotation table identical to v1 | pass | this script |
-| All 214 v2 primary conservation scores finite | pass | this script |
+| Curated set re-derived from the raw TSV equals the stored curated FASTA | pass | this script |
+| All 214 primary conservation scores finite and equal to −rate | pass | this script |
 | Regenerated full-AU DSSP files equal the legacy DSSP files | pass | RUN-013 |
+| Re-run of `goal6_analysis.py` without `data_v1` reproduces every other RUN-025 value exactly | pass | RUN-026 |
 | Explicit lock and pinned spec dry-run create (181 packages) | pass | `manifests/software-versions.md` |
 | MUSCLE / IQ-TREE determinism (second run) | not tested | — |
 
-## Checksum verification of recorded run outputs
+## Checksum verification of recorded run outputs (RUN-013 onward)
 
-105 output files recorded in `manifests/runs.tsv`: **102 match**, 3 do not.
+86 output entries recorded in `manifests/runs.tsv`: **76 match**, 10 were overwritten by a later recorded run (that run's checksums are checked instead), 0 do not match.
 
-| Run | File | Recorded | Current | Match |
-|---|---|---|---|---|
-| RUN-009 | data/processed/conservation_mapped_phylo.tsv | 551556e1125e | 4e71c48f1be1 | NO |
-| RUN-009 | data/processed/goal4_iqtree.treefile | 04300dbc95a2 | dc11b8eb80f6 | NO |
-| RUN-009 | data/processed/goal4_iqtree_rates.rate | 136a5fa97d55 | f4eea5ffac99 | NO |
+No mismatches.
 
-The RUN-009 mismatches are superseded v1 IQ-TREE outputs, regenerated in `/tmp` after RUN-009 was recorded. They are not used for any result.
 Full table: `results/tables/checksum_verification.tsv`.
 
-## Dataset manifest verification
+## Dataset manifest verification (DS-009 onward)
 
 | Dataset | File | SHA-256 matches |
 |---|---|---|
-| DS-001 | data/raw/uniprot_bacterial_adk_reviewed_20261129-075011.fasta | yes |
-| DS-002 | data/processed/curated_adk_v1.fasta | yes |
-| DS-003 | data/processed/curated_adk_v1_nr90.fasta | yes |
-| DS-004 | data/processed/curated_adk_v1_nr90_ref.fasta | yes |
-| REF-001 | data/reference/curated_adk_389.fasta | yes |
-| REF-002 | data/reference/curated_adk_nr90.fasta | yes |
-| REF-003 | data/reference/cdhit_90_clusters.clstr | yes |
-| REF-004 | data/reference/uniprot_bacterial_adk_reviewed_raw.fasta | yes |
-| REF-005 | data/reference/P69441_uniprot.json | yes |
-| DS-005 | data/processed/sensitivity/curated_adk_v1_cdhit70 | yes |
-| DS-006 | data/processed/sensitivity/curated_adk_v1_nr70_ref.fasta | yes |
-| DS-007 | data/processed/sensitivity/curated_adk_v1_cdhit80 | yes |
-| DS-008 | data/processed/sensitivity/curated_adk_v1_nr80_ref.fasta | yes |
 | DS-009 | data/raw/uniprot_bacterial_adk_reviewed_20261130-040612.fasta | yes |
 | DS-010 | data/processed/v2/curated/curated_adk_v2.fasta | yes |
 | DS-011 | data/processed/v2/curated/nr90_ref.fasta | yes |
 | DS-012 | data/processed/v2/curated/nr70_ref.fasta | yes |
 | DS-013 | data/processed/v2/curated/nr80_ref.fasta | yes |
-
-## Known gaps in the record (v1, superseded)
-
-- v1 Goal 5 RSA run unrecorded (values since reproduced exactly).
-- v1 IQ-TREE site rates came from an interactive `/tmp` run (superseded by v2 RUN records).
-- `curated_adk_v1_nr90.fasta` header truncation (v1 only; v2 uses CD-HIT output directly).
-- The v1 curated-file sort was manual (now scripted).

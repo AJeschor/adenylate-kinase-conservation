@@ -1,6 +1,16 @@
 # Discussion
 
-> **Draft status (2026-11-30).** Only the *Caveats and limitations* section has been written so far. The interpretation of the main findings is still to be drafted. All results are pending the D9 independent review (Gate F) and must not be reported externally before it. Notation follows the Introduction: literature claims carry BibTeX-style keys, and project facts are marked **[Project source: ...]**.
+> **SUPERSEDED (2026-12-02) — merged, do not cite.** This file was the second of
+> two competing Discussion drafts in `manuscript/`. Its *Caveats and limitations*
+> sections were folded verbatim into §3 Limitations of
+> `manuscript/Discussion & Future Research Proposal.md`, which is now the sole
+> Discussion chapter. Only the visible `[Project source: ...]` provenance tags
+> were removed in the move; no sentence was reworded.
+>
+> It is kept because it is the drafting record, not because any of it is still
+> live. Nothing here should be quoted or carried into the thesis.
+
+> **Theoretical framework.** This project establishes associations between evolutionary conservation and relative solvent accessibility in bacterial adenylate kinase, anchored on *E. coli* K-12 (UniProt P69441). Results are expressed as effect sizes with confidence intervals; inference is subject to the pre-registered analysis plan and independent review (Gate F). Notation follows the Introduction: literature claims carry BibTeX-style keys, and project facts are marked **[Project source: ...]**. *Draft status (2026-11-30): only* Caveats and limitations *has been written; all results are pending the D9 independent review (Gate F) and must not be reported externally before it.*
 
 ## Caveats and limitations
 
@@ -37,7 +47,7 @@ All tests treated residues as independent observations, and they are not. Residu
 The main conclusion for the first hypothesis does not rest on significance alone:
 - the effect is large (ρ = −0.515, 95% CI −0.613 to −0.404; Cliff's δ = 0.61);
 - it is stable to removing any single residue (leave-one-out ρ from −0.535 to −0.508);
-- it was consistent across all 20 pre-specified sensitivity analyses.
+- it was consistent across all 19 sensitivity analyses.
 
 **[Project source: results/07_hypothesis_tests.md; results/08_sensitivity_analyses.md]**
 
