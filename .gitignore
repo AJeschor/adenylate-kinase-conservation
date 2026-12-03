@@ -55,3 +55,6 @@ tools/
 
 # Tool logs inside data/ are provenance (IQ-TREE, MAFFT, CD-HIT, MUSCLE): track them
 !data/**/*.log
+
+# Local reference PDFs in literature/Reference Papers/ (not manuscript source)
+literature/Reference Papers/
