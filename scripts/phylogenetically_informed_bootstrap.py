@@ -1,8 +1,26 @@
 #!/usr/bin/env python3
 """
-Phylogenetically-informed parametric bootstrap for conservation–RSA correlation.
+Random-score (gamma) null for the conservation–RSA Spearman correlation.
 
-Generates a null distribution for Spearman rho by:
+CORRECTION (2026-12-08): despite the file name, this is NOT a phylogenetic
+null. The tree (TREE_FILE) is defined but never read, and the simulated scores
+are i.i.d. gamma draws that are independent of RSA by construction. The null
+therefore only reflects sampling variation of Spearman rho for n = 209
+unrelated values (null SD ~ 1/sqrt(n - 1) ~ 0.07). It says nothing about
+non-independence from shared ancestry among the 355 sequences, and it must not
+be reported as a phylogenetic or tree-aware test. A tree-aware null would
+simulate alignments on the tree (e.g. IQ-TREE AliSim under Q.YEAST+I+G4),
+re-estimate site rates with the primary pipeline, and correlate those with RSA.
+Not used in the sixth draft. File name kept so that existing provenance
+records referring to it still resolve.
+
+Known input issue (irrelevant to this null because the draws are random, but
+relevant if the code is reused): RSA is taken for residues 1-209, whereas the
+209 analysed residues are 1-214 excluding the gap-excluded 186-190. OBS_RHO is
+hard-coded rather than recomputed. TREE_FILE points to a path that does not
+exist; the primary tree is data/processed/v2/iqtree/primary.treefile.
+
+Original description, kept for the record. It generates a null distribution for Spearman rho by:
   1. Fitting a gamma distribution to the absolute observed conservation scores
      (these are empirical-Bayes posterior mean site rates from IQ-TREE under Q.YEAST+I+G4).
      A tiny epsilon (1e-6) is added to avoid zeros when fitting.
@@ -102,7 +120,7 @@ ci_95 = np.percentile(sim_rho, [2.5, 97.5])
 mean_null = sim_rho.mean()
 sd_null   = sim_rho.std()
 
-print("\n=== Phylogenetic bootstrap results ===")
+print("\n=== Random-score (gamma) null results — not a phylogenetic null ===")
 print(f"Observed rho        = {OBS_RHO:.3f}")
 print(f"Mean null rho       = {mean_null:.3f}")
 print(f"SD of null rho      = {sd_null:.3f}")

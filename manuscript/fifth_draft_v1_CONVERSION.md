@@ -226,6 +226,25 @@ never inside it.
 
 ### Phylogenetic parametric bootstrap simulation
 
+> **Correction (2026-12-08).** This section is inaccurate, and nothing in it
+> should be reported:
+> 1. **It isn't a phylogenetic null.** `scripts/phylogenetically_informed_bootstrap.py`
+>    never reads the tree. It correlates i.i.d. gamma draws with RSA, so the null
+>    (mean 0, SD 0.070) is just chance variation of Spearman rho for 209
+>    unrelated values. It does not test or bound phylogenetic non-independence,
+>    and the "exceeds that expected from phylogeny" conclusion below is not
+>    supported.
+> 2. **The paragraphs were never added.** The "caveat incorporated" and
+>    "Dependence caveat paragraph" entries below describe text that is in neither
+>    `fifth_draft_v1.tex` nor `sixth_draft/sixth_draft.tex`. It was left out on
+>    purpose because of point 1.
+> 3. **The tree paths are wrong.** Neither `manifests/primary.treefile` (below) nor
+>    the script's `data/processed/iqtree/primary.treefile` exists. The primary
+>    tree is `data/processed/v2/iqtree/primary.treefile`.
+>
+> The sixth draft reports only the moving-block bootstrap and lists tree-aware
+> and spatial resampling as future work.
+
 A phylogenetically-informed parametric bootstrap was implemented to test whether
 phylogenetic non-independence inflates apparent precision for the key conservation–RSA
 correlation estimate.
