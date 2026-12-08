@@ -351,7 +351,7 @@ def make_figure(out: dict, work: Path) -> None:
 
     # (a) tie resolution
     ax = axes[0, 0]
-    order = [("primary_IG4_pre", "Q.YEAST+I+G4\n(pre-registered)"),
+    order = [("primary_IG4_pre", "Q.YEAST+I+G4\n(primary)"),
              ("fixedtree_R4", "Q.YEAST+R4"), ("fixedtree_R6", "Q.YEAST+R6")]
     vals = [A[k] for k, _ in order if k in A]
     xs = np.arange(len(vals))
@@ -376,7 +376,7 @@ def make_figure(out: dict, work: Path) -> None:
     lo = np.array([r["ci_low"] for r in blk])
     hi = np.array([r["ci_high"] for r in blk])
     ax.axhspan(iid["ci_low"], iid["ci_high"], color=COMP, alpha=0.3, zorder=0,
-               label="pre-registered i.i.d. 95% CI")
+               label="primary i.i.d. 95% CI")
     ax.errorbar(L, rho, yerr=[rho - lo, hi - rho], fmt="o", color=FOCAL, ms=3.5,
                 lw=1.1, capsize=2, zorder=3, label="moving-block 95% CI")
     ax.axhline(0, color="#b03a2e", lw=0.8, ls=":", zorder=1)
@@ -404,13 +404,13 @@ def make_figure(out: dict, work: Path) -> None:
                  f"{p/10**exp:.1f}\u00d710$^{{{exp}}}$")
     ax.set_ylim(0, max(vals_c) * 1.20)
     ax.text(0.02, 0.97, f"{C['n_ce_open']} conserved-exposed when open\n"
-                        f"{C['n_ce_closed']} when closed\n{t['neither']} exposed in neither",
+                        f"{C['n_ce_closed']} when closed\n{t['neither']} in neither set",
             transform=ax.transAxes, ha="left", va="top", fontsize=6, color="#444")
     letter(ax, "c")
 
     # (d) MaxASA scales
     ax = axes[1, 1]
-    short = {"Wilke": "Tien 2013\n(pre-registered)", "Miller": "Miller 1987",
+    short = {"Wilke": "Tien 2013\n(primary)", "Miller": "Miller 1987",
              "Sander": "Sander & Rost 1994", "Ahmad": "Ahmad 2003"}
     ys = np.arange(len(D))[::-1]
     for yi, row in zip(ys, D):

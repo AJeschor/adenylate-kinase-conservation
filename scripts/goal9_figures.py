@@ -143,7 +143,7 @@ def fig1(d, ce, h1, out):
             transform=ax.transAxes, ha="left", va="top", fontsize=7,
             color="#444444", linespacing=1.4)
 
-    ax.text(0.015, 0.045,
+    ax.text(0.015, 0.355,
             f"Spearman $\\rho$ = {overall.estimate:+.3f}  [{lo:.3f}, {hi:.3f}],  "
             f"{fmt_q(overall.q)},  n = {int(overall.n)}",
             transform=ax.transAxes, fontsize=7, va="bottom")
