@@ -1,0 +1,840 @@
+IQ-TREE 3.1.4 built Sep 29 2026
+
+Input file name: /home/alx/Projects/adenylate-kinase-conservation/data/processed/v2/msa/primary_linsi.fasta
+Type of analysis: tree reconstruction
+Random seed number: 20261129
+
+REFERENCES
+----------
+
+To cite IQ-TREE 3 please use:
+
+Thomas K.F. Wong, Nhan Ly-Trong, Huaiyan Ren, Piyumal Demotte, Hector Banos,
+Andrew J. Roger, Edward Susko, Chris Bielow, Nicola De Maio, Nick Goldman,
+Matthew W. Hahn, Mario dos Reis, Le Sy Vinh, Gavin Huttley, Robert Lanfear, Bui Quang Minh (2026)
+IQ-TREE 3: Phylogenomic Inference Software using Complex Evolutionary Models.
+Molecular Biology and Evolution, msag117.
+https://doi.org/10.1093/molbev/msag117
+
+Since you used tests of symmetry please also cite: 
+
+Suha Naser-Khdour, Bui Quang Minh, Wenqi Zhang, Eric A Stone, Robert Lanfear (2019)
+The Prevalence and Impact of Model Violations in Phylogenetic Analysis.
+Genome Biology and Evolution, 11:3341-3352.
+https://doi.org/10.1093/gbe/evz193
+
+SEQUENCE ALIGNMENT
+------------------
+
+Input data: 355 sequences with 308 amino-acid sites
+Number of constant sites: 50 (= 16.2338% of all sites)
+Number of invariant (constant or ambiguous constant) sites: 50 (= 16.2338% of all sites)
+Number of parsimony informative sites: 227
+Number of distinct site patterns: 295
+
+SUBSTITUTION PROCESS
+--------------------
+
+Model of substitution: LG+I+R9
+
+State frequencies: (model)
+
+Model of rate heterogeneity: Invar+FreeRate with 9 categories
+Proportion of invariable sites: 0.0462
+Site proportion and rates:  (0.0309,0.0094) (0.0535,0.0799) (0.1329,0.2137) (0.1509,0.4095) (0.1177,0.6876) (0.1568,1.0888) (0.1325,1.4934) (0.0662,1.9476) (0.1126,2.9045)
+
+ Category  Relative_rate  Proportion
+  0         0              0.0462
+  1         0.0094         0.0309
+  2         0.0799         0.0535
+  3         0.2137         0.1329
+  4         0.4095         0.1509
+  5         0.6876         0.1177
+  6         1.0888         0.1568
+  7         1.4934         0.1325
+  8         1.9476         0.0662
+  9         2.9045         0.1126
+
+MAXIMUM LIKELIHOOD TREE
+-----------------------
+
+Log-likelihood of the tree: -80464.3906 (s.e. 4278.3430)
+Unconstrained log-likelihood (without tree): -1741.9141
+Number of free parameters (#branches + #model parameters): 724
+Akaike information criterion (AIC) score: 162376.7812
+Corrected Akaike information criterion (AICc) score: 1212176.7812
+Bayesian information criterion (BIC) score: 165077.3734
+
+**************************** WARNING ****************************
+Number of parameters (K, model parameters and branch lengths): 724
+Sample size (n, alignment length): 308
+
+Given that K>=n, the parameter estimates might be inaccurate.
+Thus, phylogenetic estimates should be interpreted with caution.
+
+Ideally, it is desirable that n >> K. When selecting optimal models,
+1. use AIC or BIC if n > 40K;
+2. use AICc or BIC if 40K >= n > K;
+3. be extremely cautious if n <= K
+
+To improve the situation (3), consider the following options:
+  1. Increase the sample size (n)
+  2. Decrease the number of parameters (K) to be estimated. If
+     possible:
+     a. Remove the least important sequences from the alignment
+     b. Specify some of the parameter values for the substitution
+        model (e.g., the nucleotide or amino acid frequencies)
+     c. Specify some of the parameter values for the rates-across-
+        sites model (e.g., the shape parameter for the discrete
+        Gamma distribution, the proportion of invariable sites, or
+        the rates of change for different rate categories under
+        the FreeRate model)
+
+Reference:
+Burnham KR, Anderson DR (2002). Model Selection and Multimodel
+Inference: A Practical Information-Theoretic Approach. Springer,
+New York.
+************************ END OF WARNING ***********************
+
+Total tree length (sum of branch lengths): 173.2952
+Sum of internal branch lengths: 55.1703 (31.8360% of tree length)
+
+NOTE: Tree is UNROOTED although outgroup taxon 'A0ALU7|KAD_LISW6|Listeria' is drawn at root
+
++---A0ALU7|KAD_LISW6|Listeria
+|
+|                 +--A4IJK9|KAD_GEOTN|Geobacillus
+|              +--|
+|              |  +--C5D3T8|KAD_GEOSW|Geobacillus
+|           +--|
+|           |  |     +--A7Z0Q9|KAD_BACVZ|Bacillus
+|           |  |  +--|
+|           |  |  |  |  +--A8F9A6|KAD_BACP2|Bacillus
+|           |  |  |  +--|
+|           |  |  |     +--P35140|KAD_BACLD|Bacillus
+|           |  +--|
+|           |     +---A7GK41|KAD_BACCN|Bacillus
+|        +--|
+|        |  |  +--B1HMV9|KAD_LYSSC|Lysinibacillus
+|        |  +--|
+|        |     +--P84139|KAD_SPOGL|Sporosarcina
+|     +--|
+|     |  +-----C0ZIK1|KAD_BREBN|Brevibacillus
+|  +--|
+|  |  |     +--P38372|KAD_HALH5|Halalkalibacterium
+|  |  |  +--|
+|  |  |  |  +--Q5WLP1|KAD_SHOC1|Shouchella
+|  |  +--|
+|  |     |     +--B1YGX1|KAD_EXIA2|Exiguobacterium
+|  |     |  +--|
+|  |     |  |  +--C4KZM5|KAD_EXISA|Exiguobacterium
+|  |     +--|
+|  |        +----Q8ETW3|KAD_OCEIH|Oceanobacillus
++--|
+|  |  +-----Q5HM20|KAD_STAEQ|Staphylococcus
+|  +--|
+|     |              +---A4J592|KAD_DESRM|Desulforamulus
+|     |           +--|
+|     |           |  +----B1I3R5|KAD_DESAP|Desulforudis
+|     |        +--|
+|     |        |  +----Q3ACG0|KAD_CARHZ|Carboxydothermus
+|     |     +--|
+|     |     |  |                                +--A0PXW7|KAD_CLONN|Clostridium
+|     |     |  |                             +--|
+|     |     |  |                             |  |     +--A6LPT2|KAD_CLOB8|Clostridium
+|     |     |  |                             |  |  +--|
+|     |     |  |                             |  |  |  +--B2TIJ6|KAD_CLOBB|Clostridium
+|     |     |  |                             |  +--|
+|     |     |  |                             |     +--Q8XHU4|KAD_CLOPE|Clostridium
+|     |     |  |                          +--|
+|     |     |  |                          |  +---A7GJ53|KAD_CLOBL|Clostridium
+|     |     |  |                       +--|
+|     |     |  |                       |  +----A5N4R8|KAD_CLOK5|Clostridium
+|     |     |  |                    +--|
+|     |     |  |                    |  +--Q890Q5|KAD_CLOTE|Clostridium
+|     |     |  |                 +--|
+|     |     |  |                 |  +---Q97EJ9|KAD_CLOAB|Clostridium
+|     |     |  |              +--|
+|     |     |  |              |  |        +---A3DJJ3|KAD_ACET2|Acetivibrio
+|     |     |  |              |  |     +--|
+|     |     |  |              |  |     |  +----B8I800|KAD_RUMCH|Ruminiclostridium
+|     |     |  |              |  |  +--|
+|     |     |  |              |  |  |  |   +--A4XLR0|KAD_CALS8|Caldicellulosiruptor
+|     |     |  |              |  |  |  +---|
+|     |     |  |              |  |  |      +--B9MKG1|KAD_CALBD|Caldicellulosiruptor
+|     |     |  |              |  +--|
+|     |     |  |              |     |   +--A9KJH3|KAD_LACP7|Lachnoclostridium
+|     |     |  |              |     +---|
+|     |     |  |              |         |  +--C4Z2V1|KAD_LACE2|Lachnospira
+|     |     |  |              |         +--|
+|     |     |  |              |            +--C4ZBT9|KAD_AGARV|Agathobacter
+|     |     |  |           +--|
+|     |     |  |           |  |        +----A8MLG1|KAD_ALKOO|Alkaliphilus
+|     |     |  |           |  |     +--|
+|     |     |  |           |  |     |  +---Q18CH9|KAD_CLOD6|Clostridioides
+|     |     |  |           |  |  +--|
+|     |     |  |           |  |  |  +--------B0RZT0|KAD_FINM2|Finegoldia
+|     |     |  |           |  +--|
+|     |     |  |           |     |    +--B0KCM0|KAD_THEP3|Thermoanaerobacter
+|     |     |  |           |     +----|
+|     |     |  |           |          +--Q8R7X4|KAD_CALS4|Caldanaerobacter
+|     |     |  |        +--|
+|     |     |  |        |  |                    +--------A5IMA4|KAD_THEP1|Thermotoga
+|     |     |  |        |  |                 +--|
+|     |     |  |        |  |                 |  |        +--A6LLN4|KAD_THEM4|Thermosipho
+|     |     |  |        |  |                 |  |     +--|
+|     |     |  |        |  |                 |  |     |  +--B7IHW7|KAD_THEAB|Thermosipho
+|     |     |  |        |  |                 |  |  +--|
+|     |     |  |        |  |                 |  |  |  +----------A8F4T2|KAD_PSELT|Pseudothermotoga
+|     |     |  |        |  |                 |  +--|
+|     |     |  |        |  |                 |     +----A7HM31|KAD_FERNB|Fervidobacterium
+|     |     |  |        |  |              +--|
+|     |     |  |        |  |              |  |  +-------A9BFZ7|KAD_PETMO|Petrotoga
+|     |     |  |        |  |              |  +--|
+|     |     |  |        |  |              |     +------C5CGI1|KAD_KOSOT|Kosmotoga
+|     |     |  |        |  |           +--|
+|     |     |  |        |  |           |  |           +--A7HBN9|KAD_ANADF|Anaeromyxobacter
+|     |     |  |        |  |           |  +-----------|
+|     |     |  |        |  |           |              +--B4UBC0|KAD_ANASK|Anaeromyxobacter
+|     |     |  |        |  |        +--|
+|     |     |  |        |  |        |  |       +-------A9NEF4|KAD_ACHLI|Acholeplasma
+|     |     |  |        |  |        |  |  +----|
+|     |     |  |        |  |        |  |  |    |          +--B1VAC7|KAD_PHYAS|Phytoplasma
+|     |     |  |        |  |        |  |  |    +----------|
+|     |     |  |        |  |        |  |  |               +--Q2NIX5|KAD_AYWBP|Aster
+|     |     |  |        |  |        |  +--|
+|     |     |  |        |  |        |     |                     +--A1QZK3|KAD_BORT9|Borrelia
+|     |     |  |        |  |        |     |                  +--|
+|     |     |  |        |  |        |     |                  |  +--B5RRM3|KAD_BORRA|Borrelia
+|     |     |  |        |  |        |     |        +---------|
+|     |     |  |        |  |        |     |        |         +----O51378|KAD_BORBU|Borreliella
+|     |     |  |        |  |        |     |     +--|
+|     |     |  |        |  |        |     |     |  +---------------B5ZB60|KAD_UREU1|Ureaplasma
+|     |     |  |        |  |        |     |  +--|
+|     |     |  |        |  |        |     |  |  |                      +-------P10251|KAD_MYCCT|Mycoplasma
+|     |     |  |        |  |        |     |  |  |                 +----|
+|     |     |  |        |  |        |     |  |  |                 |    +-------Q6F1X3|KAD_MESFL|Mesoplasma
+|     |     |  |        |  |        |     |  |  |           +-----|
+|     |     |  |        |  |        |     |  |  |           |     +----------------------Q4FLN8|KAD_PELUB|Pelagibacter
+|     |     |  |        |  |        |     |  |  |        +--|
+|     |     |  |        |  |        |     |  |  |        |  +----------------O52352|KAD_MYCGA|Mycoplasmoides
+|     |     |  |        |  |        |     |  |  |     +--|
+|     |     |  |        |  |        |     |  |  |     |  |       +--------------------Q4A8J1|KAD_MESH7|Mesomycoplasma
+|     |     |  |        |  |        |     |  |  |     |  +-------|
+|     |     |  |        |  |        |     |  |  |     |          |     +------------P47417|KAD_MYCGE|Mycoplasmoides
+|     |     |  |        |  |        |     |  |  |     |          +-----|
+|     |     |  |        |  |        |     |  |  |     |                +-------------Q50299|KAD_MYCPN|Mycoplasmoides
+|     |     |  |        |  |        |     |  |  |  +--|
+|     |     |  |        |  |        |     |  |  |  |  |     +--------------Q6KI35|KAD_MYCM1|Mycoplasma
+|     |     |  |        |  |        |     |  |  |  |  +-----|
+|     |     |  |        |  |        |     |  |  |  |        +-------------Q98Q02|KAD_MYCPU|Mycoplasmopsis
+|     |     |  |        |  |        |     |  |  +--|
+|     |     |  |        |  |        |     |  |     +-------------------Q8EUD3|KAD_MALP2|Malacoplasma
+|     |     |  |        |  |        |     +--|
+|     |     |  |        |  |        |        |                    +--A8EZJ5|KAD_RICCK|Rickettsia
+|     |     |  |        |  |        |        |                 +--|
+|     |     |  |        |  |        |        |                 |  +--Q68W99|KAD_RICTY|Rickettsia
+|     |     |  |        |  |        |        |      +----------|
+|     |     |  |        |  |        |        |      |          +--Q1RHP2|KAD_RICBR|Rickettsia
+|     |     |  |        |  |        |        +------|
+|     |     |  |        |  |        |               +--------------B3CT26|KAD_ORITI|Orientia
+|     |     |  |        |  |     +--|
+|     |     |  |        |  |     |  |  +-----------P61115|KAD_BDEBA|Bdellovibrio
+|     |     |  |        |  |     |  +--|
+|     |     |  |        |  |     |     |  +------------B4U765|KAD_HYDS0|Hydrogenobaculum
+|     |     |  |        |  |     |     +--|
+|     |     |  |        |  |     |        +----O66490|KAD_AQUAE|Aquifex
+|     |     |  |        |  |  +--|
+|     |     |  |        |  |  |  |      +--------------O83604|KAD_TREPA|Treponema
+|     |     |  |        |  |  |  +------|
+|     |     |  |        |  |  |         +------Q73NP0|KAD_TREDE|Treponema
+|     |     |  |        |  +--|
+|     |     |  |        |     |  +----------------A5FRW5|KAD_DEHMB|Dehalococcoides
+|     |     |  |        |     +--|
+|     |     |  |        |        |                       +--A8ZTL5|KAD_DESOH|Desulfosudis
+|     |     |  |        |        |                    +--|
+|     |     |  |        |        |                    |  |  +--B8FMP4|KAD_DESAL|Desulfatibacillum
+|     |     |  |        |        |                    |  +--|
+|     |     |  |        |        |                    |     +--C0QB12|KAD_DESAH|Desulforapulum
+|     |     |  |        |        |                 +--|
+|     |     |  |        |        |                 |  |        +--B8DPG3|KAD_NITV9|Nitratidesulfovibrio
+|     |     |  |        |        |                 |  |     +--|
+|     |     |  |        |        |                 |  |     |  |  +--B8J2T3|KAD_DESDA|Desulfovibrio
+|     |     |  |        |        |                 |  |     |  +--|
+|     |     |  |        |        |                 |  |     |     +------Q1MRK3|KAD_LAWIP|Lawsonia
+|     |     |  |        |        |                 |  |  +--|
+|     |     |  |        |        |                 |  |  |  +--C6BV58|KAD_MARSD|Maridesulfovibrio
+|     |     |  |        |        |                 |  +--|
+|     |     |  |        |        |                 |     +--C4XPE9|KAD_SOLM1|Solidesulfovibrio
+|     |     |  |        |        +-----------------|
+|     |     |  |        |                          +--Q6AMG3|KAD_DESPS|Desulfotalea
+|     |     |  |     +--|
+|     |     |  |     |  |           +----------Q8RE31|KAD_FUSNN|Fusobacterium
+|     |     |  |     |  |        +--|
+|     |     |  |     |  |        |  +--------B3QS41|KAD_CHLT3|Chloroherpeton
+|     |     |  |     |  |     +--|
+|     |     |  |     |  |     |  |                                   +--A0K9X1|KAD_BURCH|Burkholderia
+|     |     |  |     |  |     |  |                                +--|
+|     |     |  |     |  |     |  |                                |  +--B2JDV1|KAD_PARP8|Paraburkholderia
+|     |     |  |     |  |     |  |                             +--|
+|     |     |  |     |  |     |  |                             |  |                          +--A1TQ96|KAD_PARC0|Paracidovorax
+|     |     |  |     |  |     |  |                             |  |                       +--|
+|     |     |  |     |  |     |  |                             |  |                       |  +--C5CKV9|KAD_VARPS|Variovorax
+|     |     |  |     |  |     |  |                             |  |                    +--|
+|     |     |  |     |  |     |  |                             |  |                    |  +--A9BWI1|KAD_DELAS|Delftia
+|     |     |  |     |  |     |  |                             |  |                 +--|
+|     |     |  |     |  |     |  |                             |  |                 |  +--A1WSH6|KAD_VEREI|Verminephrobacter
+|     |     |  |     |  |     |  |                             |  |              +--|
+|     |     |  |     |  |     |  |                             |  |              |  +--A1VNK2|KAD_POLNA|Polaromonas
+|     |     |  |     |  |     |  |                             |  |           +--|
+|     |     |  |     |  |     |  |                             |  |           |  +--Q21TN6|KAD_ALBFT|Albidiferax
+|     |     |  |     |  |     |  |                             |  |        +--|
+|     |     |  |     |  |     |  |                             |  |        |  |  +--A2SIQ4|KAD_METPP|Methylibium
+|     |     |  |     |  |     |  |                             |  |        |  +--|
+|     |     |  |     |  |     |  |                             |  |        |     +--B1Y6I7|KAD_LEPCP|Leptothrix
+|     |     |  |     |  |     |  |                             |  |     +--|
+|     |     |  |     |  |     |  |                             |  |     |  |     +--A9IQ39|KAD_BORPD|Bordetella
+|     |     |  |     |  |     |  |                             |  |     |  |  +--|
+|     |     |  |     |  |     |  |                             |  |     |  |  |  +--P0DKX8|KAD_BORPE|Bordetella
+|     |     |  |     |  |     |  |                             |  |     |  +--|
+|     |     |  |     |  |     |  |                             |  |     |     +--Q2KZE4|KAD_BORA1|Bordetella
+|     |     |  |     |  |     |  |                             |  |  +--|
+|     |     |  |     |  |     |  |                             |  |  |  +--A4SVI8|KAD_POLAQ|Polynucleobacter
+|     |     |  |     |  |     |  |                             |  +--|
+|     |     |  |     |  |     |  |                             |     |  +--B2UB85|KAD_RALPJ|Ralstonia
+|     |     |  |     |  |     |  |                             |     +--|
+|     |     |  |     |  |     |  |                             |        +--Q1LR08|KAD_CUPMC|Cupriavidus
+|     |     |  |     |  |     |  |                          +--|
+|     |     |  |     |  |     |  |                          |  |  +--A1K5I5|KAD_AZOOL|Azoarcus
+|     |     |  |     |  |     |  |                          |  +--|
+|     |     |  |     |  |     |  |                          |     +--Q47B46|KAD_DECAR|Dechloromonas
+|     |     |  |     |  |     |  |                       +--|
+|     |     |  |     |  |     |  |                       |  +--A4G7X8|KAD_HERAR|Herminiimonas
+|     |     |  |     |  |     |  |                    +--|
+|     |     |  |     |  |     |  |                    |  +--Q3SIR8|KAD_THIDA|Thiobacillus
+|     |     |  |     |  |     |  |                 +--|
+|     |     |  |     |  |     |  |                 |  +--Q1GZB7|KAD_METFK|Methylobacillus
+|     |     |  |     |  |     |  |              +--|
+|     |     |  |     |  |     |  |              |  |  +--C1D6J0|KAD_LARHH|Laribacter
+|     |     |  |     |  |     |  |              |  +--|
+|     |     |  |     |  |     |  |              |     |  +--Q7NSS7|KAD_CHRVO|Chromobacterium
+|     |     |  |     |  |     |  |              |     +--|
+|     |     |  |     |  |     |  |              |        +--P0A0U7|KAD_NEIMB|Neisseria
+|     |     |  |     |  |     |  |           +--|
+|     |     |  |     |  |     |  |           |  |              +--B3QNN0|KAD_CHLP8|Chlorobaculum
+|     |     |  |     |  |     |  |           |  |           +--|
+|     |     |  |     |  |     |  |           |  |           |  +--Q8KD69|KAD_CHLTE|Chlorobaculum
+|     |     |  |     |  |     |  |           |  |        +--|
+|     |     |  |     |  |     |  |           |  |        |  |     +--A1BGN6|KAD_CHLPD|Chlorobium
+|     |     |  |     |  |     |  |           |  |        |  |  +--|
+|     |     |  |     |  |     |  |           |  |        |  |  |  |  +--B3EJF7|KAD_CHLPB|Chlorobium
+|     |     |  |     |  |     |  |           |  |        |  |  |  +--|
+|     |     |  |     |  |     |  |           |  |        |  |  |     +--B4S810|KAD_PROA2|Prosthecochloris
+|     |     |  |     |  |     |  |           |  |        |  +--|
+|     |     |  |     |  |     |  |           |  |        |     |  +--B3ED51|KAD_CHLL2|Chlorobium
+|     |     |  |     |  |     |  |           |  |        |     +--|
+|     |     |  |     |  |     |  |           |  |        |        |     +--A4SEQ7|KAD_CHLPM|Chlorobium
+|     |     |  |     |  |     |  |           |  |        |        |  +--|
+|     |     |  |     |  |     |  |           |  |        |        |  |  +--Q3B4C0|KAD_CHLL3|Chlorobium
+|     |     |  |     |  |     |  |           |  |        |        +--|
+|     |     |  |     |  |     |  |           |  |        |           |  +---B4SA64|KAD_PELPB|Pelodictyon
+|     |     |  |     |  |     |  |           |  |        |           +--|
+|     |     |  |     |  |     |  |           |  |        |              +----Q3ASD2|KAD_CHLCH|Chlorobium
+|     |     |  |     |  |     |  |           |  |     +--|
+|     |     |  |     |  |     |  |           |  |     |  |     +--A1WXY6|KAD_HALHL|Halorhodospira
+|     |     |  |     |  |     |  |           |  |     |  |  +--|
+|     |     |  |     |  |     |  |           |  |     |  |  |  +--Q0A982|KAD_ALKEH|Alkalilimnicola
+|     |     |  |     |  |     |  |           |  |     |  +--|
+|     |     |  |     |  |     |  |           |  |     |     |    +--A1AVD5|KAD_RUTMC|Ruthia
+|     |     |  |     |  |     |  |           |  |     |     +----|
+|     |     |  |     |  |     |  |           |  |     |          +--A5CXT4|KAD_VESOH|Vesicomyosocius
+|     |     |  |     |  |     |  |           |  |  +--|
+|     |     |  |     |  |     |  |           |  |  |  +--------A9NBU5|KAD_COXBR|Coxiella
+|     |     |  |     |  |     |  |           |  +--|
+|     |     |  |     |  |     |  |           |     |                 +---A1U2U2|KAD_MARN8|Marinobacter
+|     |     |  |     |  |     |  |           |     |              +--|
+|     |     |  |     |  |     |  |           |     |              |  +--Q1QZ94|KAD_CHRI1|Chromohalobacter
+|     |     |  |     |  |     |  |           |     |           +--|
+|     |     |  |     |  |     |  |           |     |           |  +--Q2SL21|KAD_HAHCH|Hahella
+|     |     |  |     |  |     |  |           |     |        +--|
+|     |     |  |     |  |     |  |           |     |        |  |  +---B3PIE4|KAD_CELJU|Cellvibrio
+|     |     |  |     |  |     |  |           |     |        |  +--|
+|     |     |  |     |  |     |  |           |     |        |     |  +--C5BRP4|KAD_TERTT|Teredinibacter
+|     |     |  |     |  |     |  |           |     |        |     +--|
+|     |     |  |     |  |     |  |           |     |        |        +--Q21II4|KAD_SACD2|Saccharophagus
+|     |     |  |     |  |     |  |           |     |     +--|
+|     |     |  |     |  |     |  |           |     |     |  |     +--A4XXP5|KAD_ECTM1|Ectopseudomonas
+|     |     |  |     |  |     |  |           |     |     |  |  +--|
+|     |     |  |     |  |     |  |           |     |     |  |  |  |     +--A6V1A1|KAD_PSEP7|Pseudomonas
+|     |     |  |     |  |     |  |           |     |     |  |  |  |  +--|
+|     |     |  |     |  |     |  |           |     |     |  |  |  |  |  +--C1DSX5|KAD_AZOVD|Azotobacter
+|     |     |  |     |  |     |  |           |     |     |  |  |  +--|
+|     |     |  |     |  |     |  |           |     |     |  |  |     |        +--C3KEC6|KAD_PSEFS|Pseudomonas
+|     |     |  |     |  |     |  |           |     |     |  |  |     |     +--|
+|     |     |  |     |  |     |  |           |     |     |  |  |     |     |  +--Q3KHE3|KAD_PSEPF|Pseudomonas
+|     |     |  |     |  |     |  |           |     |     |  |  |     |  +--|
+|     |     |  |     |  |     |  |           |     |     |  |  |     |  |  +--Q48F36|KAD_PSE14|Pseudomonas
+|     |     |  |     |  |     |  |           |     |     |  |  |     +--|
+|     |     |  |     |  |     |  |           |     |     |  |  |        +--B0KS64|KAD_PSEPG|Pseudomonas
+|     |     |  |     |  |     |  |           |     |     |  +--|
+|     |     |  |     |  |     |  |           |     |     |     +-----Q6FD71|KAD_ACIAD|Acinetobacter
+|     |     |  |     |  |     |  |           |     |  +--|
+|     |     |  |     |  |     |  |           |     |  |  |  +---Q606F1|KAD_METCA|Methylococcus
+|     |     |  |     |  |     |  |           |     |  |  +--|
+|     |     |  |     |  |     |  |           |     |  |     +------A5IBQ3|KAD_LEGPC|Legionella
+|     |     |  |     |  |     |  |           |     +--|
+|     |     |  |     |  |     |  |           |        +--Q0VRB0|KAD_ALCBS|Alcanivorax
+|     |     |  |     |  |     |  |        +--|
+|     |     |  |     |  |     |  |        |  +---A6VUQ6|KAD_MARMS|Marinomonas
+|     |     |  |     |  |     |  |     +--|
+|     |     |  |     |  |     |  |     |  +-----Q31DX5|KAD_HYDCU|Hydrogenovibrio
+|     |     |  |     |  |     |  |  +--|
+|     |     |  |     |  |     |  |  |  |                 +--A0KL52|KAD_AERHH|Aeromonas
+|     |     |  |     |  |     |  |  |  |              +--|
+|     |     |  |     |  |     |  |  |  |              |  +--C4L8U2|KAD_TOLAT|Tolumonas
+|     |     |  |     |  |     |  |  |  |           +--|
+|     |     |  |     |  |     |  |  |  |           |  |  +--A1STI3|KAD_PSYIN|Psychromonas
+|     |     |  |     |  |     |  |  |  |           |  +--|
+|     |     |  |     |  |     |  |  |  |           |     |  +--A0KY01|KAD_SHESA|Shewanella
+|     |     |  |     |  |     |  |  |  |           |     +--|
+|     |     |  |     |  |     |  |  |  |           |        |  +--A3QF48|KAD_SHELP|Shewanella
+|     |     |  |     |  |     |  |  |  |           |        +--|
+|     |     |  |     |  |     |  |  |  |           |           +--B1KNK5|KAD_SHEWM|Shewanella
+|     |     |  |     |  |     |  |  |  |        +--|
+|     |     |  |     |  |     |  |  |  |        |  |           +--B4RU55|KAD_ALTMD|Alteromonas
+|     |     |  |     |  |     |  |  |  |        |  |        +--|
+|     |     |  |     |  |     |  |  |  |        |  |        |  +--Q3IKQ1|KAD_PSET1|Pseudoalteromonas
+|     |     |  |     |  |     |  |  |  |        |  |     +--|
+|     |     |  |     |  |     |  |  |  |        |  |     |  +--Q15RT7|KAD_PSEA6|Pseudoalteromonas
+|     |     |  |     |  |     |  |  |  |        |  |  +--|
+|     |     |  |     |  |     |  |  |  |        |  |  |  +--Q47XA8|KAD_COLP3|Colwellia
+|     |     |  |     |  |     |  |  |  |        |  +--|
+|     |     |  |     |  |     |  |  |  |        |     +---Q5QWR3|KAD_IDILO|Idiomarina
+|     |     |  |     |  |     |  |  |  |     +--|
+|     |     |  |     |  |     |  |  |  |     |  |           +--A1JNB1|KAD_YERE8|Yersinia
+|     |     |  |     |  |     |  |  |  |     |  |        +--|
+|     |     |  |     |  |     |  |  |  |     |  |        |  +--B2VHX2|KAD_ERWT9|Erwinia
+|     |     |  |     |  |     |  |  |  |     |  |     +--|
+|     |     |  |     |  |     |  |  |  |     |  |     |  |  +--Q7N0P5|KAD_PHOLL|Photorhabdus
+|     |     |  |     |  |     |  |  |  |     |  |     |  +--|
+|     |     |  |     |  |     |  |  |  |     |  |     |     +--B4F1Q2|KAD_PROMH|Proteus
+|     |     |  |     |  |     |  |  |  |     |  |  +--|
+|     |     |  |     |  |     |  |  |  |     |  |  |  |  +--Q2NV57|KAD_SODGM|Sodalis
+|     |     |  |     |  |     |  |  |  |     |  |  |  +--|
+|     |     |  |     |  |     |  |  |  |     |  |  |     |  +---C4K7W8|KAD_HAMD5|Hamiltonella
+|     |     |  |     |  |     |  |  |  |     |  |  |     +--|
+|     |     |  |     |  |     |  |  |  |     |  |  |        |  +---------Q1LTX5|KAD_BAUCH|Baumannia
+|     |     |  |     |  |     |  |  |  |     |  |  |        +--|
+|     |     |  |     |  |     |  |  |  |     |  |  |           |        +----P57556|KAD_BUCAI|Buchnera
+|     |     |  |     |  |     |  |  |  |     |  |  |           |     +--|
+|     |     |  |     |  |     |  |  |  |     |  |  |           |     |  +---------Q8K980|KAD_BUCAP|Buchnera
+|     |     |  |     |  |     |  |  |  |     |  |  |           |  +--|
+|     |     |  |     |  |     |  |  |  |     |  |  |           |  |  |        +-----------------P59429|KAD_BUCBP|Buchnera
+|     |     |  |     |  |     |  |  |  |     |  |  |           |  |  |   +----|
+|     |     |  |     |  |     |  |  |  |     |  |  |           |  |  |   |    +----------------Q8D227|KAD_WIGBR|Wigglesworthia
+|     |     |  |     |  |     |  |  |  |     |  |  |           |  |  +---|
+|     |     |  |     |  |     |  |  |  |     |  |  |           |  |      +---------------Q057D8|KAD_BUCCC|Buchnera
+|     |     |  |     |  |     |  |  |  |     |  |  |           +--|
+|     |     |  |     |  |     |  |  |  |     |  |  |              |    +-----Q493A3|KAD_BLOPB|Blochmanniella
+|     |     |  |     |  |     |  |  |  |     |  |  |              +----|
+|     |     |  |     |  |     |  |  |  |     |  |  |                   +--------Q7VRB6|KAD_BLOFL|Blochmanniella
+|     |     |  |     |  |     |  |  |  |     |  +--|
+|     |     |  |     |  |     |  |  |  |     |     |  +--C6DB87|KAD_PECCP|Pectobacterium
+|     |     |  |     |  |     |  |  |  |     |     +--|
+|     |     |  |     |  |     |  |  |  |     |        |     +--A4W7F8|KAD_ENT38|Enterobacter
+|     |     |  |     |  |     |  |  |  |     |        |  +--|
+|     |     |  |     |  |     |  |  |  |     |        |  |  +--P69441|KAD_ECOLI|Escherichia
+|     |     |  |     |  |     |  |  |  |     |        +--|
+|     |     |  |     |  |     |  |  |  |     |           +--C5BD16|KAD_EDWI9|Edwardsiella
+|     |     |  |     |  |     |  |  |  |  +--|
+|     |     |  |     |  |     |  |  |  |  |  |     +--A6VQC3|KAD_ACTSZ|Actinobacillus
+|     |     |  |     |  |     |  |  |  |  |  |  +--|
+|     |     |  |     |  |     |  |  |  |  |  |  |  +--Q0I2Y5|KAD_HISS1|Histophilus
+|     |     |  |     |  |     |  |  |  |  |  +--|
+|     |     |  |     |  |     |  |  |  |  |     |  +--Q65UF7|KAD_MANSM|Mannheimia
+|     |     |  |     |  |     |  |  |  |  |     +--|
+|     |     |  |     |  |     |  |  |  |  |        +--Q7VMY0|KAD_HAEDU|Haemophilus
+|     |     |  |     |  |     |  |  |  +--|
+|     |     |  |     |  |     |  |  |     |  +--A7MT47|KAD_VIBC1|Vibrio
+|     |     |  |     |  |     |  |  |     +--|
+|     |     |  |     |  |     |  |  |        +--B6EHK0|KAD_ALISL|Aliivibrio
+|     |     |  |     |  |     |  +--|
+|     |     |  |     |  |     |     |      +--A7NBG3|KAD_FRATF|Francisella
+|     |     |  |     |  |     |     +------|
+|     |     |  |     |  |     |            +--B0TXR2|KAD_FRAP2|Francisella
+|     |     |  |     |  |  +--|
+|     |     |  |     |  |  |  |        +------------B2KEK1|KAD_ELUMP|Elusimicrobium
+|     |     |  |     |  |  |  |  +-----|
+|     |     |  |     |  |  |  |  |     |                             +--B3CN46|KAD_WOLPP|Wolbachia
+|     |     |  |     |  |  |  |  |     |                          +--|
+|     |     |  |     |  |  |  |  |     |                          |  +--Q5GSW4|KAD_WOLTR|Wolbachia
+|     |     |  |     |  |  |  |  |     +--------------------------|
+|     |     |  |     |  |  |  |  |                                +--C0R2Y9|KAD_WOLWR|Wolbachia
+|     |     |  |     |  |  |  +--|
+|     |     |  |     |  |  |     +-----------------------------------Q2GEB9|KAD_EHRS3|Ehrlichia
+|     |     |  |     |  +--|
+|     |     |  |     |     +-----------------B1GZA3|KAD_ENDTX|Endomicrobium
+|     |     |  |  +--|
+|     |     |  |  |  |  +--------Q2RFR8|KAD_MOOTA|Moorella
+|     |     |  |  |  +--|
+|     |     |  |  |     |           +------A0LIL1|KAD_SYNFM|Syntrophobacter
+|     |     |  |  |     |        +--|
+|     |     |  |  |     |        |  |           +--A5GAW3|KAD_GEOUR|Geotalea
+|     |     |  |  |     |        |  |        +--|
+|     |     |  |  |     |        |  |        |  |  +--B9M6F7|KAD_GEODF|Geotalea
+|     |     |  |  |     |        |  |        |  +--|
+|     |     |  |  |     |        |  |        |     +------Q749A8|KAD_GEOSL|Geobacter
+|     |     |  |  |     |        |  |     +--|
+|     |     |  |  |     |        |  |     |  +----B5EFS1|KAD_CITBB|Citrifermentans
+|     |     |  |  |     |        |  |  +--|
+|     |     |  |  |     |        |  |  |  |    +------A1ALW2|KAD_PELPD|Pelobacter
+|     |     |  |  |     |        |  |  |  +----|
+|     |     |  |  |     |        |  |  |       +----B3E851|KAD_TRIL1|Trichlorobacter
+|     |     |  |  |     |        |  +--|
+|     |     |  |  |     |        |     +-----Q3A6M6|KAD_SYNC1|Syntrophotalea
+|     |     |  |  |     |     +--|
+|     |     |  |  |     |     |  |  +--B5YHP1|KAD_THEYD|Thermodesulfovibrio
+|     |     |  |  |     |     |  +--|
+|     |     |  |  |     |     |     +---------Q3J7A3|KAD_NITOC|Nitrosococcus
+|     |     |  |  |     |  +--|
+|     |     |  |  |     |  |  |               +--B0RP52|KAD_XANCB|Xanthomonas
+|     |     |  |  |     |  |  |            +--|
+|     |     |  |  |     |  |  |            |  +---B0U1U0|KAD_XYLFM|Xylella
+|     |     |  |  |     |  |  |     +------|
+|     |     |  |  |     |  |  |     |      +--B2FT48|KAD_STRMK|Stenotrophomonas
+|     |     |  |  |     |  |  |  +--|
+|     |     |  |  |     |  |  |  |  |  +-------A0L8G8|KAD_MAGMM|Magnetococcus
+|     |     |  |  |     |  |  |  |  +--|
+|     |     |  |  |     |  |  |  |     |                          +---A1USR5|KAD_BARBK|Bartonella
+|     |     |  |  |     |  |  |  |     |                    +-----|
+|     |     |  |  |     |  |  |  |     |                    |     |  +--A9IVZ9|KAD_BART1|Bartonella
+|     |     |  |  |     |  |  |  |     |                    |     +--|
+|     |     |  |  |     |  |  |  |     |                    |        |  +--Q6FZE3|KAD_BARQU|Bartonella
+|     |     |  |  |     |  |  |  |     |                    |        +--|
+|     |     |  |  |     |  |  |  |     |                    |           +--Q6G2Y6|KAD_BARHE|Bartonella
+|     |     |  |  |     |  |  |  |     |                 +--|
+|     |     |  |  |     |  |  |  |     |                 |  +--A5VQY5|KAD_BRUO2|Brucella
+|     |     |  |  |     |  |  |  |     |              +--|
+|     |     |  |  |     |  |  |  |     |              |  +--A6U880|KAD_SINMW|Sinorhizobium
+|     |     |  |  |     |  |  |  |     |           +--|
+|     |     |  |  |     |  |  |  |     |           |  +--Q8UE38|KAD_AGRFC|Agrobacterium
+|     |     |  |  |     |  |  |  |     |        +--|
+|     |     |  |  |     |  |  |  |     |        |  |   +--Q11HS3|KAD_CHESB|Chelativorans
+|     |     |  |  |     |  |  |  |     |        |  +---|
+|     |     |  |  |     |  |  |  |     |        |      +--Q98N36|KAD_RHILO|Mesorhizobium
+|     |     |  |  |     |  |  |  |     |     +--|
+|     |     |  |  |     |  |  |  |     |     |  |        +--A7IPP9|KAD_XANVE|Xanthobacter
+|     |     |  |  |     |  |  |  |     |     |  |     +--|
+|     |     |  |  |     |  |  |  |     |     |  |     |  +--A8IAP0|KAD_AZOC5|Azorhizobium
+|     |     |  |  |     |  |  |  |     |     |  |  +--|
+|     |     |  |  |     |  |  |  |     |     |  |  |  |     +--Q1QN09|KAD_NITHX|Nitrobacter
+|     |     |  |  |     |  |  |  |     |     |  |  |  +-----|
+|     |     |  |  |     |  |  |  |     |     |  |  |        +--Q3SSU5|KAD_NITWN|Nitrobacter
+|     |     |  |  |     |  |  |  |     |     |  +--|
+|     |     |  |  |     |  |  |  |     |     |     |        +--A9W4R9|KAD_METEP|Methylorubrum
+|     |     |  |  |     |  |  |  |     |     |     |     +--|
+|     |     |  |  |     |  |  |  |     |     |     |     |  +--B8IT32|KAD_METNO|Methylobacterium
+|     |     |  |  |     |  |  |  |     |     |     |  +--|
+|     |     |  |  |     |  |  |  |     |     |     |  |  +--B1LWQ5|KAD_METRJ|Methylobacterium
+|     |     |  |  |     |  |  |  |     |     |     +--|
+|     |     |  |  |     |  |  |  |     |     |        |  +--B2IK83|KAD_BEII9|Beijerinckia
+|     |     |  |  |     |  |  |  |     |     |        +--|
+|     |     |  |  |     |  |  |  |     |     |           +--B8ELE2|KAD_METSB|Methylocella
+|     |     |  |  |     |  |  |  |     |  +--|
+|     |     |  |  |     |  |  |  |     |  |  +-------A7HWT2|KAD_PARL1|Parvibaculum
+|     |     |  |  |     |  |  |  |     +--|
+|     |     |  |  |     |  |  |  |        |     +--B3PWU2|KAD_RHIE6|Rhizobium
+|     |     |  |  |     |  |  |  |        |  +--|
+|     |     |  |  |     |  |  |  |        |  |  |  +--B9JDU9|KAD_RHIR8|Rhizobium
+|     |     |  |  |     |  |  |  |        |  |  +--|
+|     |     |  |  |     |  |  |  |        |  |     +--B9JVQ8|KAD_GILA4|Gillisella
+|     |     |  |  |     |  |  |  |        +--|
+|     |     |  |  |     |  |  |  |           |     +-----B6IRS7|KAD_RHOCS|Rhodospirillum
+|     |     |  |  |     |  |  |  |           |  +--|
+|     |     |  |  |     |  |  |  |           |  |  |  +-------A9H3J9|KAD_GLUDA|Gluconacetobacter
+|     |     |  |  |     |  |  |  |           |  |  +--|
+|     |     |  |  |     |  |  |  |           |  |     +-----A5FZU4|KAD_ACICJ|Acidiphilium
+|     |     |  |  |     |  |  |  |           +--|
+|     |     |  |  |     |  |  |  |              |  +-----Q2W2L1|KAD_PARM1|Paramagnetospirillum
+|     |     |  |  |     |  |  |  |              +--|
+|     |     |  |  |     |  |  |  |                 |           +--A5V5Y1|KAD_RHIWR|Rhizorhabdus
+|     |     |  |  |     |  |  |  |                 |        +--|
+|     |     |  |  |     |  |  |  |                 |        |  +---Q1GPC0|KAD_SPHAL|Sphingopyxis
+|     |     |  |  |     |  |  |  |                 |     +--|
+|     |     |  |  |     |  |  |  |                 |     |  |  +--Q2G8V9|KAD_NOVAD|Novosphingobium
+|     |     |  |  |     |  |  |  |                 |     |  +--|
+|     |     |  |  |     |  |  |  |                 |     |     +---Q2N9D3|KAD_ERYLH|Erythrobacter
+|     |     |  |  |     |  |  |  |                 |  +--|
+|     |     |  |  |     |  |  |  |                 |  |  +-------Q5NQ43|KAD_ZYMMO|Zymomonas
+|     |     |  |  |     |  |  |  |                 +--|
+|     |     |  |  |     |  |  |  |                    |              +--B0T2E3|KAD_CAUSK|Caulobacter
+|     |     |  |  |     |  |  |  |                    |           +--|
+|     |     |  |  |     |  |  |  |                    |           |  +--Q9A8T2|KAD_CAUVC|Caulobacter
+|     |     |  |  |     |  |  |  |                    |        +--|
+|     |     |  |  |     |  |  |  |                    |        |  +--B4R8N8|KAD_PHEZH|Phenylobacterium
+|     |     |  |  |     |  |  |  |                    |     +--|
+|     |     |  |  |     |  |  |  |                    |     |  +------Q0BYD5|KAD_HYPNA|Hyphomonas
+|     |     |  |  |     |  |  |  |                    |  +--|
+|     |     |  |  |     |  |  |  |                    |  |  +------Q0ANS1|KAD_MARMM|Maricaulis
+|     |     |  |  |     |  |  |  |                    +--|
+|     |     |  |  |     |  |  |  |                       |    +--P10772|KAD_PARDE|Paracoccus
+|     |     |  |  |     |  |  |  |                       +----|
+|     |     |  |  |     |  |  |  |                            +------Q28UT2|KAD_JANSC|Jannaschia
+|     |     |  |  |     |  |  +--|
+|     |     |  |  |     |  |     |           +--------Q7NKT5|KAD_GLOVI|Gloeobacter
+|     |     |  |  |     |  |     |        +--|
+|     |     |  |  |     |  |     |        |  |            +----------P72641|KAD2_SYNY3|Synechocystis
+|     |     |  |  |     |  |     |        |  +------------|
+|     |     |  |  |     |  |     |        |               +------Q8Z0M3|KAD2_NOSS1|Nostoc
+|     |     |  |  |     |  |     |     +--|
+|     |     |  |  |     |  |     |     |  |                    +--C1CXE5|KAD_DEIDV|Deinococcus
+|     |     |  |  |     |  |     |     |  |                 +--|
+|     |     |  |  |     |  |     |     |  |                 |  +--Q1IX93|KAD_DEIGD|Deinococcus
+|     |     |  |  |     |  |     |     |  |          +------|
+|     |     |  |  |     |  |     |     |  |          |      +--Q9RSK7|KAD_DEIRA|Deinococcus
+|     |     |  |  |     |  |     |     |  |  +-------|
+|     |     |  |  |     |  |     |     |  |  |       +-----Q5SHQ9|KAD_THET8|Thermus
+|     |     |  |  |     |  |     |     |  +--|
+|     |     |  |  |     |  |     |     |     |  +-------------C1A6S6|KAD_GEMAT|Gemmatimonas
+|     |     |  |  |     |  |     |     |     +--|
+|     |     |  |  |     |  |     |     |        |                  +--------------B0B9N6|KAD_CHLT2|Chlamydia
+|     |     |  |  |     |  |     |     |        |               +--|
+|     |     |  |  |     |  |     |     |        |               |  |  +--Q254P2|KAD_CHLFF|Chlamydia
+|     |     |  |  |     |  |     |     |        |               |  +--|
+|     |     |  |  |     |  |     |     |        |               |     |  +--Q5L5W0|KAD_CHLAB|Chlamydia
+|     |     |  |  |     |  |     |     |        |               |     +--|
+|     |     |  |  |     |  |     |     |        |               |        +--Q822Z1|KAD_CHLCV|Chlamydia
+|     |     |  |  |     |  |     |     |        +---------------|
+|     |     |  |  |     |  |     |     |                        +-------Q9Z8U0|KAD_CHLPN|Chlamydia
+|     |     |  |  |     |  |     |  +--|
+|     |     |  |  |     |  |     |  |  +-------------A9FGE0|KAD_SORC5|Sorangium
+|     |     |  |  |     |  |     +--|
+|     |     |  |  |     |  |        +-------------------Q2S1E4|KAD_SALRD|Salinibacter
+|     |     |  |  |     +--|
+|     |     |  |  |        |              +--A0LRP1|KAD_ACIC1|Acidothermus
+|     |     |  |  |        |           +--|
+|     |     |  |  |        |           |  +-----A4XBM5|KAD_SALTO|Salinispora
+|     |     |  |  |        |        +--|
+|     |     |  |  |        |        |  +----Q47LL4|KAD_THEFY|Thermobifida
+|     |     |  |  |        |     +--|
+|     |     |  |  |        |     |  |  +--B1W3Y6|KAD_STRGG|Streptomyces
+|     |     |  |  |        |     |  +--|
+|     |     |  |  |        |     |     |  +--P43414|KAD_STRCO|Streptomyces
+|     |     |  |  |        |     |     +--|
+|     |     |  |  |        |     |        +--Q82DM5|KAD_STRAW|Streptomyces
+|     |     |  |  |        |  +--|
+|     |     |  |  |        |  |  |              +--A0PM98|KAD_MYCUA|Mycobacterium
+|     |     |  |  |        |  |  |           +--|
+|     |     |  |  |        |  |  |           |  |  +--P9WKF5|KAD_MYCTU|Mycobacterium
+|     |     |  |  |        |  |  |           |  +--|
+|     |     |  |  |        |  |  |           |     +--B8ZS96|KAD_MYCLB|Mycobacterium
+|     |     |  |  |        |  |  |        +--|
+|     |     |  |  |        |  |  |        |  +--Q73S77|KAD_MYCPA|Mycolicibacterium
+|     |     |  |  |        |  |  |     +--|
+|     |     |  |  |        |  |  |     |  |  +--A0QSH8|KAD_MYCS2|Mycolicibacterium
+|     |     |  |  |        |  |  |     |  +--|
+|     |     |  |  |        |  |  |     |     |  +--A1T4T2|KAD_MYCVP|Mycolicibacterium
+|     |     |  |  |        |  |  |     |     +--|
+|     |     |  |  |        |  |  |     |        +--A1UBR9|KAD_MYCSK|Mycobacterium
+|     |     |  |  |        |  |  |  +--|
+|     |     |  |  |        |  |  |  |  +--B1MGB3|KAD_MYCA9|Mycobacteroides
+|     |     |  |  |        |  |  +--|
+|     |     |  |  |        |  |     |              +--A4QBP4|KAD_CORGB|Corynebacterium
+|     |     |  |  |        |  |     |           +--|
+|     |     |  |  |        |  |     |           |  +--C3PL31|KAD_CORA7|Corynebacterium
+|     |     |  |  |        |  |     |        +--|
+|     |     |  |  |        |  |     |        |  +--Q6NJ71|KAD_CORDI|Corynebacterium
+|     |     |  |  |        |  |     |     +--|
+|     |     |  |  |        |  |     |     |  |  +--B1VEX6|KAD_CORU7|Corynebacterium
+|     |     |  |  |        |  |     |     |  +--|
+|     |     |  |  |        |  |     |     |     +--Q4JTB5|KAD_CORJK|Corynebacterium
+|     |     |  |  |        |  |     |  +--|
+|     |     |  |  |        |  |     |  |  +--C4LL05|KAD_CORK4|Corynebacterium
+|     |     |  |  |        |  |     +--|
+|     |     |  |  |        |  |        |  +--C0ZW47|KAD_RHOE4|Rhodococcus
+|     |     |  |  |        |  |        +--|
+|     |     |  |  |        |  |           +---Q5Z1Q1|KAD_NOCFA|Nocardia
+|     |     |  |  |        +--|
+|     |     |  |  |           |                 +------A1SNJ7|KAD_NOCSJ|Nocardioides
+|     |     |  |  |           |              +--|
+|     |     |  |  |           |              |  |        +--A9WST7|KAD_RENSM|Renibacterium
+|     |     |  |  |           |              |  |     +--|
+|     |     |  |  |           |              |  |     |  |  +--B8HCY6|KAD_PSECP|Pseudarthrobacter
+|     |     |  |  |           |              |  |     |  +--|
+|     |     |  |  |           |              |  |     |     +---------P33107|KAD_MICLU|Micrococcus
+|     |     |  |  |           |              |  |  +--|
+|     |     |  |  |           |              |  |  |  +--B2GJ13|KAD_KOCRD|Kocuria
+|     |     |  |  |           |              |  +--|
+|     |     |  |  |           |              |     |      +--A5CU93|KAD_CLAM3|Clavibacter
+|     |     |  |  |           |              |     +------|
+|     |     |  |  |           |              |            +--Q6AD15|KAD_LEIXX|Leifsonia
+|     |     |  |  |           |           +--|
+|     |     |  |  |           |           |  +-----------------------Q83I60|KAD_TROW8|Tropheryma
+|     |     |  |  |           |        +--|
+|     |     |  |  |           |        |  +----------Q8G3Z8|KAD_BIFLO|Bifidobacterium
+|     |     |  |  |           |     +--|
+|     |     |  |  |           |     |  +------Q6A6Q4|KAD_CUTAK|Cutibacterium
+|     |     |  |  |           |  +--|
+|     |     |  |  |           |  |  |             +--B1MVZ4|KAD_LEUCK|Leuconostoc
+|     |     |  |  |           |  |  |       +-----|
+|     |     |  |  |           |  |  |       |     +--Q03ZM5|KAD_LEUMM|Leuconostoc
+|     |     |  |  |           |  |  +-------|
+|     |     |  |  |           |  |          +----------Q04G65|KAD_OENOB|Oenococcus
+|     |     |  |  |           +--|
+|     |     |  |  |              |         +--B0SA26|KAD_LEPBA|Leptospira
+|     |     |  |  |              |  +------|
+|     |     |  |  |              |  |      +-----Q04PV9|KAD_LEPBJ|Leptospira
+|     |     |  |  |              +--|
+|     |     |  |  |                 |                                    +--A2BTB8|KAD_PROMS|Prochlorococcus
+|     |     |  |  |                 |                        +-----------|
+|     |     |  |  |                 |                        |           +--Q7UZW3|KAD_PROMP|Prochlorococcus
+|     |     |  |  |                 |                     +--|
+|     |     |  |  |                 |                     |  +----Q7V9Y1|KAD_PROMA|Prochlorococcus
+|     |     |  |  |                 |                  +--|
+|     |     |  |  |                 |                  |  +-------A2C4Y0|KAD_PROM1|Prochlorococcus
+|     |     |  |  |                 |               +--|
+|     |     |  |  |                 |               |  +-----A9BCM8|KAD_PROM4|Prochlorococcus
+|     |     |  |  |                 |           +---|
+|     |     |  |  |                 |           |   |           +---A2CC47|KAD_PROM3|Prochlorococcus
+|     |     |  |  |                 |           |   |        +--|
+|     |     |  |  |                 |           |   |        |  |  +--Q3AW74|KAD_SYNS9|Synechococcus
+|     |     |  |  |                 |           |   |        |  +--|
+|     |     |  |  |                 |           |   |        |     +--Q7U4I1|KAD_PARMW|Parasynechococcus
+|     |     |  |  |                 |           |   |     +--|
+|     |     |  |  |                 |           |   |     |  +--Q0ID24|KAD_SYNS3|Synechococcus
+|     |     |  |  |                 |           |   |  +--|
+|     |     |  |  |                 |           |   |  |  +--A5GIS6|KAD_SYNPW|Synechococcus
+|     |     |  |  |                 |           |   +--|
+|     |     |  |  |                 |           |      +----A5GVX9|KAD_SYNR3|Synechococcus
+|     |     |  |  |                 |        +--|
+|     |     |  |  |                 |        |  |                                           +--A0RQ72|KAD_CAMFF|Campylobacter
+|     |     |  |  |                 |        |  |                                        +--|
+|     |     |  |  |                 |        |  |                                        |  |  +--A7GXF6|KAD_CAMC5|Campylobacter
+|     |     |  |  |                 |        |  |                                        |  +--|
+|     |     |  |  |                 |        |  |                                        |     +--A7ZEH4|KAD_CAMC1|Campylobacter
+|     |     |  |  |                 |        |  |                                     +--|
+|     |     |  |  |                 |        |  |                                     |  +-----A7I057|KAD_CAMHC|Campylobacter
+|     |     |  |  |                 |        |  |                                  +--|
+|     |     |  |  |                 |        |  |                                  |  |  +---A7H4H3|KAD_CAMJD|Campylobacter
+|     |     |  |  |                 |        |  |                                  |  +--|
+|     |     |  |  |                 |        |  |                                  |     +--B9KFZ2|KAD_CAMLR|Campylobacter
+|     |     |  |  |                 |        |  |                               +--|
+|     |     |  |  |                 |        |  |                               |  +-----A6QAE9|KAD_SULNB|Sulfurovum
+|     |     |  |  |                 |        |  |                            +--|
+|     |     |  |  |                 |        |  |                            |  |  +--Q7M8A5|KAD_WOLSU|Wolinella
+|     |     |  |  |                 |        |  |                            |  +--|
+|     |     |  |  |                 |        |  |                            |     +------B2UTK9|KAD_HELPS|Helicobacter
+|     |     |  |  |                 |        |  |                         +--|
+|     |     |  |  |                 |        |  |                         |  +--Q7VFA6|KAD_HELHP|Helicobacter
+|     |     |  |  |                 |        |  |                      +--|
+|     |     |  |  |                 |        |  |                      |  +--B9L9Y8|KAD_NAUPA|Nautilia
+|     |     |  |  |                 |        |  +----------------------|
+|     |     |  |  |                 |        |                         +--A6Q322|KAD_NITSB|Nitratiruptor
+|     |     |  |  |                 |     +--|
+|     |     |  |  |                 |     |  |              +---------B8HMS3|KAD_CYAP4|Cyanothece
+|     |     |  |  |                 |     |  |           +--|
+|     |     |  |  |                 |     |  |           |  +-----Q8YPJ8|KAD1_NOSS1|Nostoc
+|     |     |  |  |                 |     |  |        +--|
+|     |     |  |  |                 |     |  |        |  +------Q31L26|KAD_SYNE7|Synechococcus
+|     |     |  |  |                 |     |  |     +--|
+|     |     |  |  |                 |     |  |     |  +-------Q2JIK8|KAD_SYNJB|Synechococcus
+|     |     |  |  |                 |     |  |  +--|
+|     |     |  |  |                 |     |  |  |  +----------Q110C6|KAD_TRIEI|Trichodesmium
+|     |     |  |  |                 |     |  +--|
+|     |     |  |  |                 |     |     |  +---------P73302|KAD1_SYNY3|Synechocystis
+|     |     |  |  |                 |     |     +--|
+|     |     |  |  |                 |     |        +---------------Q8DML4|KAD_THEVB|Thermosynechococcus
+|     |     |  |  |                 |  +--|
+|     |     |  |  |                 |  |  +---------------------Q7UN00|KAD_RHOBA|Rhodopirellula
+|     |     |  |  |                 +--|
+|     |     |  |  |                    |  +----------C0R000|KAD_BRAHW|Brachyspira
+|     |     |  |  |                    +--|
+|     |     |  |  |                       |           +--A5FMV7|KAD_FLAJ1|Flavobacterium
+|     |     |  |  |                       |  +--------|
+|     |     |  |  |                       |  |        +--A6GZB9|KAD_FLAPJ|Flavobacterium
+|     |     |  |  |                       +--|
+|     |     |  |  |                          |                +--A6L0Z9|KAD_PHOV8|Phocaeicola
+|     |     |  |  |                          |             +--|
+|     |     |  |  |                          |             |  +--Q89ZJ0|KAD_BACTN|Bacteroides
+|     |     |  |  |                          |         +---|
+|     |     |  |  |                          |         |   +--Q64XA6|KAD_BACFR|Bacteroides
+|     |     |  |  |                          |      +--|
+|     |     |  |  |                          |      |  +---A6LD69|KAD_PARD8|Parabacteroides
+|     |     |  |  |                          |   +--|
+|     |     |  |  |                          |   |  +----------B2RIY8|KAD_PORG3|Porphyromonas
+|     |     |  |  |                          +---|
+|     |     |  |  |                              +----------B6YRA7|KAD_AZOPC|Azobacteroides
+|     |     |  +--|
+|     |     |     |  +------Q67JW4|KAD_SYMTH|Symbiobacterium
+|     |     |     +--|
+|     |     |        +---------Q0AUK1|KAD_SYNWW|Syntrophomonas
+|     |  +--|
+|     |  |  |  +----B0TC77|KAD_HELMI|Heliobacterium
+|     |  |  +--|
+|     |  |     +----Q250L1|KAD_DESHY|Desulfitobacterium
+|     +--|
+|        +--------B2A4G2|KAD_NATTJ|Natranaerobius
+|
+|           +--A2RC35|KAD_STRPG|Streptococcus
+|        +--|
+|        |  |           +--A3CK85|KAD_STRSV|Streptococcus
+|        |  |        +--|
+|        |  |        |  +--A8AZK4|KAD_STRGC|Streptococcus
+|        |  |     +--|
+|        |  |     |  +--A4VYR4|KAD_STRS2|Streptococcus
+|        |  |  +--|
+|        |  |  |  |  +--B9DSX1|KAD_STRU0|Streptococcus
+|        |  |  |  +--|
+|        |  |  |     +--C0M6X3|KAD_STRE4|Streptococcus
+|        |  +--|
+|        |     +--Q8DS33|KAD_STRMU|Streptococcus
+|     +--|
+|     |  +--Q03IH2|KAD_STRTD|Streptococcus
+|  +--|
+|  |  +--P27143|KAD_LACLC|Lactococcus
++--|
+   |        +--B2G8V7|KAD_LIMRJ|Limosilactobacillus
+   |     +--|
+   |     |  +--B2GDU8|KAD_LIMF3|Limosilactobacillus
+   |  +--|
+   |  |  +--Q88XW5|KAD_LACPL|Lactiplantibacillus
+   +--|
+      |  +--Q839E3|KAD_ENTFA|Enterococcus
+      +--|
+         |     +--B3WAJ7|KAD_LACCB|Lacticaseibacillus
+         |  +--|
+         |  |  +--Q38UT2|KAD_LATSS|Latilactobacillus
+         +--|
+            |         +--A8YXM6|KAD_LACH4|Lactobacillus
+            |      +--|
+            |      |  +--Q04BZ4|KAD_LACDB|Lactobacillus
+            +------|
+                   +--Q046A5|KAD_LACGA|Lactobacillus
+
+Tree in newick format:
+
+(A0ALU7|KAD_LISW6|Listeria:0.3105060822,((((((A4IJK9|KAD_GEOTN|Geobacillus:0.1765093932,C5D3T8|KAD_GEOSW|Geobacillus:0.0324100266):0.1151287007,((A7Z0Q9|KAD_BACVZ|Bacillus:0.1669779790,(A8F9A6|KAD_BACP2|Bacillus:0.0895689627,P35140|KAD_BACLD|Bacillus:0.0861559178):0.0455586177):0.0871772789,A7GK41|KAD_BACCN|Bacillus:0.2740938425):0.0138468626):0.0628746677,(B1HMV9|KAD_LYSSC|Lysinibacillus:0.0699695626,P84139|KAD_SPOGL|Sporosarcina:0.2537605113):0.2301968391):0.1154329961,C0ZIK1|KAD_BREBN|Brevibacillus:0.4511282082):0.0444845267,((P38372|KAD_HALH5|Halalkalibacterium:0.1434142655,Q5WLP1|KAD_SHOC1|Shouchella:0.2530286741):0.0971428028,((B1YGX1|KAD_EXIA2|Exiguobacterium:0.1833761615,C4KZM5|KAD_EXISA|Exiguobacterium:0.1298945992):0.1567301865,Q8ETW3|KAD_OCEIH|Oceanobacillus:0.3811215149):0.1012190289):0.0366148448):0.0822257800,(Q5HM20|KAD_STAEQ|Staphylococcus:0.4450962235,(((((A4J592|KAD_DESRM|Desulforamulus:0.3188116443,B1I3R5|KAD_DESAP|Desulforudis:0.3563957684):0.1000952509,Q3ACG0|KAD_CARHZ|Carboxydothermus:0.3438858860):0.1065187732,(((((((((((A0PXW7|KAD_CLONN|Clostridium:0.2648988310,((A6LPT2|KAD_CLOB8|Clostridium:0.1357364013,B2TIJ6|KAD_CLOBB|Clostridium:0.2098417498):0.0569243509,Q8XHU4|KAD_CLOPE|Clostridium:0.0684820584):0.1618733729):0.0341506223,A7GJ53|KAD_CLOBL|Clostridium:0.2704839187):0.0597771652,A5N4R8|KAD_CLOK5|Clostridium:0.3718283808):0.0565921087,Q890Q5|KAD_CLOTE|Clostridium:0.2426487830):0.0786267493,Q97EJ9|KAD_CLOAB|Clostridium:0.3145321207):0.2165457153,(((A3DJJ3|KAD_ACET2|Acetivibrio:0.3085063075,B8I800|KAD_RUMCH|Ruminiclostridium:0.3998904201):0.1375235192,(A4XLR0|KAD_CALS8|Caldicellulosiruptor:0.0949645777,B9MKG1|KAD_CALBD|Caldicellulosiruptor:0.0530371635):0.3248671154):0.0951301455,(A9KJH3|KAD_LACP7|Lachnoclostridium:0.2329899397,(C4Z2V1|KAD_LACE2|Lachnospira:0.1900633729,C4ZBT9|KAD_AGARV|Agathobacter:0.1980004123):0.1190652050):0.2910659107):0.0400662880):0.0825309343,(((A8MLG1|KAD_ALKOO|Alkaliphilus:0.3806886004,Q18CH9|KAD_CLOD6|Clostridioides:0.2753661901):0.1689762854,B0RZT0|KAD_FINM2|Finegoldia:0.6640673045):0.0748373602,(B0KCM0|KAD_THEP3|Thermoanaerobacter:0.1223021883,Q8R7X4|KAD_CALS4|Caldanaerobacter:0.1423920468):0.3896921899):0.1455591408):0.1238049744,(((((((A5IMA4|KAD_THEP1|Thermotoga:0.6202424843,(((A6LLN4|KAD_THEM4|Thermosipho:0.1488725185,B7IHW7|KAD_THEAB|Thermosipho:0.1393636558):0.2093530681,A8F4T2|KAD_PSELT|Pseudothermotoga:0.7792550415):0.0980300461,A7HM31|KAD_FERNB|Fervidobacterium:0.3791993938):0.1060815030):0.0238180245,(A9BFZ7|KAD_PETMO|Petrotoga:0.5393639438,C5CGI1|KAD_KOSOT|Kosmotoga:0.5031155961):0.1349098967):0.2106523170,(A7HBN9|KAD_ANADF|Anaeromyxobacter:0.2183241497,B4UBC0|KAD_ANASK|Anaeromyxobacter:0.1175345813):0.8641491403):0.2029133956,((A9NEF4|KAD_ACHLI|Acholeplasma:0.5713182654,(B1VAC7|KAD_PHYAS|Phytoplasma:0.2521963980,Q2NIX5|KAD_AYWBP|Aster:0.2126207168):0.7791076837):0.3601190660,(((((A1QZK3|KAD_BORT9|Borrelia:0.1225754565,B5RRM3|KAD_BORRA|Borrelia:0.1718929388):0.1144181168,O51378|KAD_BORBU|Borreliella:0.3909792206):0.7208100140,B5ZB60|KAD_UREU1|Ureaplasma:1.1131537685):0.2449574406,((((((P10251|KAD_MYCCT|Mycoplasma:0.6017855914,Q6F1X3|KAD_MESFL|Mesoplasma:0.5513376405):0.3623411651,Q4FLN8|KAD_PELUB|Pelagibacter:1.5763436601):0.4120577882,O52352|KAD_MYCGA|Mycoplasmoides:1.1619681793):0.1078334999,(Q4A8J1|KAD_MESH7|Mesomycoplasma:1.4169814189,(P47417|KAD_MYCGE|Mycoplasmoides:0.9341361497,Q50299|KAD_MYCPN|Mycoplasmoides:0.9553374280):0.4323746847):0.5628778781):0.0606698698,(Q6KI35|KAD_MYCM1|Mycoplasma:1.0181976598,Q98Q02|KAD_MYCPU|Mycoplasmopsis:1.0052560670):0.4259468572):0.0362312619,Q8EUD3|KAD_MALP2|Malacoplasma:1.3949174465):0.0483753827):0.0936847071,(((A8EZJ5|KAD_RICCK|Rickettsia:0.0548773255,Q68W99|KAD_RICTY|Rickettsia:0.1101535424):0.1401291439,Q1RHP2|KAD_RICBR|Rickettsia:0.2231862113):0.7643760597,B3CT26|KAD_ORITI|Orientia:1.0385463447):0.4925838777):0.1847237428):0.1413516729):0.0543568946,(P61115|KAD_BDEBA|Bdellovibrio:0.8618606864,(B4U765|KAD_HYDS0|Hydrogenobaculum:0.9263649249,O66490|KAD_AQUAE|Aquifex:0.3995252252):0.2486863160):0.0821051931):0.1129585296,(O83604|KAD_TREPA|Treponema:1.0180361982,Q73NP0|KAD_TREDE|Treponema:0.4742705257):0.5382259293):0.0279784494,(A5FRW5|KAD_DEHMB|Dehalococcoides:1.1930281049,(((A8ZTL5|KAD_DESOH|Desulfosudis:0.1185288969,(B8FMP4|KAD_DESAL|Desulfatibacillum:0.1654468185,C0QB12|KAD_DESAH|Desulforapulum:0.2519086254):0.0691477238):0.1013110146,(((B8DPG3|KAD_NITV9|Nitratidesulfovibrio:0.1145223679,(B8J2T3|KAD_DESDA|Desulfovibrio:0.0808095858,Q1MRK3|KAD_LAWIP|Lawsonia:0.5354201849):0.0728330958):0.0393261117,C6BV58|KAD_MARSD|Maridesulfovibrio:0.2347916974):0.0613403662,C4XPE9|KAD_SOLM1|Solidesulfovibrio:0.0970283398):0.2226848836):0.2064326487,Q6AMG3|KAD_DESPS|Desulfotalea:0.1971240668):1.2606530969):0.2123169233):0.0798321958):0.0289387316,((((Q8RE31|KAD_FUSNN|Fusobacterium:0.7522539516,B3QS41|KAD_CHLT3|Chloroherpeton:0.6424628700):0.1129762978,((((((((((((A0K9X1|KAD_BURCH|Burkholderia:0.1501932402,B2JDV1|KAD_PARP8|Paraburkholderia:0.0744720183):0.1159882958,(((((((((A1TQ96|KAD_PARC0|Paracidovorax:0.0658503569,C5CKV9|KAD_VARPS|Variovorax:0.0957833922):0.0142616712,A9BWI1|KAD_DELAS|Delftia:0.0947535440):0.0270507630,A1WSH6|KAD_VEREI|Verminephrobacter:0.1754922377):0.0397033823,A1VNK2|KAD_POLNA|Polaromonas:0.1404159153):0.0064486856,Q21TN6|KAD_ALBFT|Albidiferax:0.0404359885):0.0780954839,(A2SIQ4|KAD_METPP|Methylibium:0.0804132551,B1Y6I7|KAD_LEPCP|Leptothrix:0.1255021244):0.0408026794):0.0539917052,((A9IQ39|KAD_BORPD|Bordetella:0.1364410070,P0DKX8|KAD_BORPE|Bordetella:0.0640837089):0.0685903417,Q2KZE4|KAD_BORA1|Bordetella:0.2152936693):0.1108977756):0.0524877417,A4SVI8|KAD_POLAQ|Polynucleobacter:0.2477420195):0.0191643295,(B2UB85|KAD_RALPJ|Ralstonia:0.0787900781,Q1LR08|KAD_CUPMC|Cupriavidus:0.0999593508):0.0348309721):0.0524037902):0.0395353108,(A1K5I5|KAD_AZOOL|Azoarcus:0.0718256998,Q47B46|KAD_DECAR|Dechloromonas:0.2315486171):0.0714609940):0.0611009134,A4G7X8|KAD_HERAR|Herminiimonas:0.2198983558):0.0527657740,Q3SIR8|KAD_THIDA|Thiobacillus:0.2288590682):0.0619884407,Q1GZB7|KAD_METFK|Methylobacillus:0.2509697400):0.0251617056,(C1D6J0|KAD_LARHH|Laribacter:0.1484782515,(Q7NSS7|KAD_CHRVO|Chromobacterium:0.0917622822,P0A0U7|KAD_NEIMB|Neisseria:0.2440936421):0.1015162642):0.0567556793):0.0612314251,(((((B3QNN0|KAD_CHLP8|Chlorobaculum:0.1652474955,Q8KD69|KAD_CHLTE|Chlorobaculum:0.1513760527):0.1538208784,((A1BGN6|KAD_CHLPD|Chlorobium:0.2403596356,(B3EJF7|KAD_CHLPB|Chlorobium:0.2393936251,B4S810|KAD_PROA2|Prosthecochloris:0.2167790866):0.0772947642):0.0876531638,(B3ED51|KAD_CHLL2|Chlorobium:0.2109944244,((A4SEQ7|KAD_CHLPM|Chlorobium:0.2322859851,Q3B4C0|KAD_CHLL3|Chlorobium:0.1644981745):0.1948779971,(B4SA64|KAD_PELPB|Pelodictyon:0.2897167533,Q3ASD2|KAD_CHLCH|Chlorobium:0.3667186352):0.0374069114):0.0461825746):0.0620606408):0.1744428803):0.0739766865,((A1WXY6|KAD_HALHL|Halorhodospira:0.2689910639,Q0A982|KAD_ALKEH|Alkalilimnicola:0.1707548955):0.1379928909,(A1AVD5|KAD_RUTMC|Ruthia:0.1296518150,A5CXT4|KAD_VESOH|Vesicomyosocius:0.2011852674):0.3611281690):0.0549115859):0.0199942658,A9NBU5|KAD_COXBR|Coxiella:0.6297028159):0.0329183530,((((((A1U2U2|KAD_MARN8|Marinobacter:0.2718083453,Q1QZ94|KAD_CHRI1|Chromohalobacter:0.2617095503):0.0549678203,Q2SL21|KAD_HAHCH|Hahella:0.2017772291):0.0418807454,(B3PIE4|KAD_CELJU|Cellvibrio:0.2776734446,(C5BRP4|KAD_TERTT|Teredinibacter:0.2214551311,Q21II4|KAD_SACD2|Saccharophagus:0.2146145822):0.0606836996):0.0871185664):0.0668898763,((A4XXP5|KAD_ECTM1|Ectopseudomonas:0.0663044150,((A6V1A1|KAD_PSEP7|Pseudomonas:0.0845305560,C1DSX5|KAD_AZOVD|Azotobacter:0.1684060985):0.0738187271,(((C3KEC6|KAD_PSEFS|Pseudomonas:0.0466220786,Q3KHE3|KAD_PSEPF|Pseudomonas:0.0976366797):0.0356096376,Q48F36|KAD_PSE14|Pseudomonas:0.2081933213):0.0483038083,B0KS64|KAD_PSEPG|Pseudomonas:0.1348669876):0.0520149615):0.0246363727):0.1523774063,Q6FD71|KAD_ACIAD|Acinetobacter:0.4524974113):0.0795382830):0.0317351115,(Q606F1|KAD_METCA|Methylococcus:0.2974176052,A5IBQ3|KAD_LEGPC|Legionella:0.5329848109):0.1181995670):0.0229902903,Q0VRB0|KAD_ALCBS|Alcanivorax:0.2552550249):0.0316259707):0.0382353777):0.0805056224,A6VUQ6|KAD_MARMS|Marinomonas:0.2727177511):0.1142928259,Q31DX5|KAD_HYDCU|Hydrogenovibrio:0.4655210531):0.0054058401,((((((A0KL52|KAD_AERHH|Aeromonas:0.1288583769,C4L8U2|KAD_TOLAT|Tolumonas:0.1451647203):0.0366406036,(A1STI3|KAD_PSYIN|Psychromonas:0.2367059590,(A0KY01|KAD_SHESA|Shewanella:0.0500643959,(A3QF48|KAD_SHELP|Shewanella:0.0754412913,B1KNK5|KAD_SHEWM|Shewanella:0.1085859468):0.0603612187):0.1091366778):0.0790869822):0.0713665003,((((B4RU55|KAD_ALTMD|Alteromonas:0.1308567864,Q3IKQ1|KAD_PSET1|Pseudoalteromonas:0.1967569883):0.0640482122,Q15RT7|KAD_PSEA6|Pseudoalteromonas:0.1547037290):0.0303725378,Q47XA8|KAD_COLP3|Colwellia:0.2586946262):0.0569817477,Q5QWR3|KAD_IDILO|Idiomarina:0.2999192535):0.0362149773):0.0397397972,((((A1JNB1|KAD_YERE8|Yersinia:0.0569317994,B2VHX2|KAD_ERWT9|Erwinia:0.0967125208):0.0318661492,(Q7N0P5|KAD_PHOLL|Photorhabdus:0.1240086603,B4F1Q2|KAD_PROMH|Proteus:0.1231084971):0.0438158609):0.0323774516,(Q2NV57|KAD_SODGM|Sodalis:0.1476856482,(C4K7W8|KAD_HAMD5|Hamiltonella:0.3126168450,(Q1LTX5|KAD_BAUCH|Baumannia:0.6938726278,(((P57556|KAD_BUCAI|Buchnera:0.3719917801,Q8K980|KAD_BUCAP|Buchnera:0.6764733812):0.2678313856,((P59429|KAD_BUCBP|Buchnera:1.2625676397,Q8D227|KAD_WIGBR|Wigglesworthia:1.1873217660):0.3407924032,Q057D8|KAD_BUCCC|Buchnera:1.1185232855):0.2739292886):0.1627045103,(Q493A3|KAD_BLOPB|Blochmanniella:0.4136497579,Q7VRB6|KAD_BLOFL|Blochmanniella:0.6713749873):0.3936822835):0.1824776818):0.1871941239):0.0698064972):0.0074282225):0.0266149249,(C6DB87|KAD_PECCP|Pectobacterium:0.0732345782,((A4W7F8|KAD_ENT38|Enterobacter:0.0293792134,P69441|KAD_ECOLI|Escherichia:0.0269071090):0.0603422269,C5BD16|KAD_EDWI9|Edwardsiella:0.0837355609):0.0565533258):0.0174294852):0.1726937002):0.0383322538,((A6VQC3|KAD_ACTSZ|Actinobacillus:0.0588117513,Q0I2Y5|KAD_HISS1|Histophilus:0.1507319339):0.0867084817,(Q65UF7|KAD_MANSM|Mannheimia:0.0317599996,Q7VMY0|KAD_HAEDU|Haemophilus:0.2282827365):0.0690151841):0.1537983173):0.0501456826,(A7MT47|KAD_VIBC1|Vibrio:0.0828257081,B6EHK0|KAD_ALISL|Aliivibrio:0.1324300339):0.1437622330):0.1070492682):0.1053133882,(A7NBG3|KAD_FRATF|Francisella:0.1231570937,B0TXR2|KAD_FRAP2|Francisella:0.0363940913):0.4955308616):0.2328951090):0.1198789526,((B2KEK1|KAD_ELUMP|Elusimicrobium:0.8769501000,((B3CN46|KAD_WOLPP|Wolbachia:0.1463539074,Q5GSW4|KAD_WOLTR|Wolbachia:0.2107667759):0.0171981086,C0R2Y9|KAD_WOLWR|Wolbachia:0.0505916732):1.8217390984):0.4526070981,Q2GEB9|KAD_EHRS3|Ehrlichia:2.4858064309):0.1254742699):0.0322920626,B1GZA3|KAD_ENDTX|Endomicrobium:1.2601110477):0.0159946797):0.0962361015,(Q2RFR8|KAD_MOOTA|Moorella:0.6189133367,((((A0LIL1|KAD_SYNFM|Syntrophobacter:0.4749948300,((((A5GAW3|KAD_GEOUR|Geotalea:0.2421470971,(B9M6F7|KAD_GEODF|Geotalea:0.2514070309,Q749A8|KAD_GEOSL|Geobacter:0.5216867292):0.0328345673):0.1178078241,B5EFS1|KAD_CITBB|Citrifermentans:0.3442409003):0.0934516556,(A1ALW2|KAD_PELPD|Pelobacter:0.4752285096,B3E851|KAD_TRIL1|Trichlorobacter:0.3438174023):0.3389442346):0.0457084161,Q3A6M6|KAD_SYNC1|Syntrophotalea:0.4465685746):0.2205973206):0.1098591596,(B5YHP1|KAD_THEYD|Thermodesulfovibrio:0.2133326798,Q3J7A3|KAD_NITOC|Nitrosococcus:0.6969689868):0.1992617425):0.0699510055,((((B0RP52|KAD_XANCB|Xanthomonas:0.1476659620,B0U1U0|KAD_XYLFM|Xylella:0.2799280588):0.1282191863,B2FT48|KAD_STRMK|Stenotrophomonas:0.2116065636):0.4850987914,(A0L8G8|KAD_MAGMM|Magnetococcus:0.6021203917,((((((((A1USR5|KAD_BARBK|Bartonella:0.2891600028,(A9IVZ9|KAD_BART1|Bartonella:0.1252976566,(Q6FZE3|KAD_BARQU|Bartonella:0.0941266050,Q6G2Y6|KAD_BARHE|Bartonella:0.1285302483):0.0724666695):0.1020663331):0.4308131898,A5VQY5|KAD_BRUO2|Brucella:0.1691624633):0.0595839446,A6U880|KAD_SINMW|Sinorhizobium:0.1415372690):0.0460440079,Q8UE38|KAD_AGRFC|Agrobacterium:0.2445960848):0.1951973281,(Q11HS3|KAD_CHESB|Chelativorans:0.1306185849,Q98N36|KAD_RHILO|Mesorhizobium:0.1318640238):0.2708144205):0.0571345423,(((A7IPP9|KAD_XANVE|Xanthobacter:0.0772590337,A8IAP0|KAD_AZOC5|Azorhizobium:0.1229039752):0.2084572939,(Q1QN09|KAD_NITHX|Nitrobacter:0.1334628319,Q3SSU5|KAD_NITWN|Nitrobacter:0.1694210182):0.4089638366):0.0459782812,(((A9W4R9|KAD_METEP|Methylorubrum:0.1942187648,B8IT32|KAD_METNO|Methylobacterium:0.1907188397):0.1674363676,B1LWQ5|KAD_METRJ|Methylobacterium:0.1229822571):0.1568151417,(B2IK83|KAD_BEII9|Beijerinckia:0.2532692838,B8ELE2|KAD_METSB|Methylocella:0.2531159864):0.1657860631):0.1047524666):0.1540851824):0.0688865592,A7HWT2|KAD_PARL1|Parvibaculum:0.5499193999):0.1194019950,((B3PWU2|KAD_RHIE6|Rhizobium:0.1520949436,(B9JDU9|KAD_RHIR8|Rhizobium:0.0745068795,B9JVQ8|KAD_GILA4|Gillisella:0.1561864488):0.0572329994):0.2469956603,((B6IRS7|KAD_RHOCS|Rhodospirillum:0.4142037563,(A9H3J9|KAD_GLUDA|Gluconacetobacter:0.5900122777,A5FZU4|KAD_ACICJ|Acidiphilium:0.4159380591):0.1531201876):0.0552167427,(Q2W2L1|KAD_PARM1|Paramagnetospirillum:0.4199643661,((((A5V5Y1|KAD_RHIWR|Rhizorhabdus:0.1288551072,Q1GPC0|KAD_SPHAL|Sphingopyxis:0.2886710236):0.0357519279,(Q2G8V9|KAD_NOVAD|Novosphingobium:0.1421159693,Q2N9D3|KAD_ERYLH|Erythrobacter:0.2894722771):0.0753221383):0.1678454017,Q5NQ43|KAD_ZYMMO|Zymomonas:0.5822898794):0.1606667831,(((((B0T2E3|KAD_CAUSK|Caulobacter:0.1043202369,Q9A8T2|KAD_CAUVC|Caulobacter:0.0509309048):0.1567247693,B4R8N8|KAD_PHEZH|Phenylobacterium:0.1940936082):0.0394003275,Q0BYD5|KAD_HYPNA|Hyphomonas:0.4820819222):0.1377566225,Q0ANS1|KAD_MARMM|Maricaulis:0.4788900080):0.1526137142,(P10772|KAD_PARDE|Paracoccus:0.2349343308,Q28UT2|KAD_JANSC|Jannaschia:0.4981375214):0.3871285466):0.1881896364):0.0381174288):0.0649730106):0.0705125504):0.0249545201):0.0791133401):0.2465388307):0.1402648846,((((Q7NKT5|KAD_GLOVI|Gloeobacter:0.6215292230,(P72641|KAD2_SYNY3|Synechocystis:0.7629008709,Q8Z0M3|KAD2_NOSS1|Nostoc:0.5273914830):0.9295463911):0.1886167537,((((C1CXE5|KAD_DEIDV|Deinococcus:0.1291729024,Q1IX93|KAD_DEIGD|Deinococcus:0.1469522002):0.1051392030,Q9RSK7|KAD_DEIRA|Deinococcus:0.1146408980):0.5034228131,Q5SHQ9|KAD_THET8|Thermus:0.4374678938):0.5635471332,(C1A6S6|KAD_GEMAT|Gemmatimonas:0.9638344425,((B0B9N6|KAD_CHLT2|Chlamydia:1.0177126926,(Q254P2|KAD_CHLFF|Chlamydia:0.1919793567,(Q5L5W0|KAD_CHLAB|Chlamydia:0.2644085986,Q822Z1|KAD_CHLCV|Chlamydia:0.1412749887):0.0854418484):0.2665373262):0.1740832102,Q9Z8U0|KAD_CHLPN|Chlamydia:0.5703577427):1.0911834742):0.0897075619):0.0682751738):0.1991649742,A9FGE0|KAD_SORC5|Sorangium:0.9943228647):0.0350834055,Q2S1E4|KAD_SALRD|Salinibacter:1.3729738273):0.0467594953):0.0453522514):0.1188083519,(((((A0LRP1|KAD_ACIC1|Acidothermus:0.2584411786,A4XBM5|KAD_SALTO|Salinispora:0.4499059229):0.1621042014,Q47LL4|KAD_THEFY|Thermobifida:0.3643230106):0.1987080226,(B1W3Y6|KAD_STRGG|Streptomyces:0.1381599831,(P43414|KAD_STRCO|Streptomyces:0.1807089881,Q82DM5|KAD_STRAW|Streptomyces:0.0546039634):0.0714826953):0.2495651011):0.1109538069,(((((A0PM98|KAD_MYCUA|Mycobacterium:0.1112731107,(P9WKF5|KAD_MYCTU|Mycobacterium:0.0545923378,B8ZS96|KAD_MYCLB|Mycobacterium:0.2038036604):0.0571551655):0.0389651702,Q73S77|KAD_MYCPA|Mycolicibacterium:0.0894386533):0.1129974929,(A0QSH8|KAD_MYCS2|Mycolicibacterium:0.1900072216,(A1T4T2|KAD_MYCVP|Mycolicibacterium:0.2012831127,A1UBR9|KAD_MYCSK|Mycobacterium:0.1548325217):0.0897763360):0.0295763311):0.1814556156,B1MGB3|KAD_MYCA9|Mycobacteroides:0.2428986164):0.2273301160,(((((A4QBP4|KAD_CORGB|Corynebacterium:0.1838425256,C3PL31|KAD_CORA7|Corynebacterium:0.1684814170):0.0573945106,Q6NJ71|KAD_CORDI|Corynebacterium:0.2075977675):0.0776021993,(B1VEX6|KAD_CORU7|Corynebacterium:0.1774981019,Q4JTB5|KAD_CORJK|Corynebacterium:0.1669643396):0.2182537574):0.0839378432,C4LL05|KAD_CORK4|Corynebacterium:0.2618017086):0.1427691564,(C0ZW47|KAD_RHOE4|Rhodococcus:0.2026624169,Q5Z1Q1|KAD_NOCFA|Nocardia:0.3222539164):0.1373040233):0.1250510646):0.2253693059):0.1566979460,((((((A1SNJ7|KAD_NOCSJ|Nocardioides:0.5116758304,(((A9WST7|KAD_RENSM|Renibacterium:0.1712501552,(B8HCY6|KAD_PSECP|Pseudarthrobacter:0.1108243104,P33107|KAD_MICLU|Micrococcus:0.6753008365):0.0617539352):0.2579347275,B2GJ13|KAD_KOCRD|Kocuria:0.2457472455):0.1813814822,(A5CU93|KAD_CLAM3|Clavibacter:0.2492901785,Q6AD15|KAD_LEIXX|Leifsonia:0.1860094292):0.5119928506):0.1373764494):0.0666220150,Q83I60|KAD_TROW8|Tropheryma:1.6632091430):0.0694601435,Q8G3Z8|KAD_BIFLO|Bifidobacterium:0.7908024343):0.0698213533,Q6A6Q4|KAD_CUTAK|Cutibacterium:0.5258824016):0.1219207996,((B1MVZ4|KAD_LEUCK|Leuconostoc:0.1222733047,Q03ZM5|KAD_LEUMM|Leuconostoc:0.1123989327):0.4326617737,Q04G65|KAD_OENOB|Oenococcus:0.7513298091):0.5477243357):0.0813390554,((B0SA26|KAD_LEPBA|Leptospira:0.2476326107,Q04PV9|KAD_LEPBJ|Leptospira:0.4676886102):0.4769088513,(((((((((A2BTB8|KAD_PROMS|Prochlorococcus:0.2647658769,Q7UZW3|KAD_PROMP|Prochlorococcus:0.0936993842):0.8284720673,Q7V9Y1|KAD_PROMA|Prochlorococcus:0.3686397225):0.0732640419,A2C4Y0|KAD_PROM1|Prochlorococcus:0.5517862100):0.1932793285,A9BCM8|KAD_PROM4|Prochlorococcus:0.4680202869):0.1752060709,((((A2CC47|KAD_PROM3|Prochlorococcus:0.2830146009,(Q3AW74|KAD_SYNS9|Synechococcus:0.1538870072,Q7U4I1|KAD_PARMW|Parasynechococcus:0.1262344474):0.1303116680):0.0808316366,Q0ID24|KAD_SYNS3|Synechococcus:0.1571414907):0.0640086668,A5GIS6|KAD_SYNPW|Synechococcus:0.1673719187):0.1752180229,A5GVX9|KAD_SYNR3|Synechococcus:0.3567017172):0.1115658758):0.2709039656,((((((((A0RQ72|KAD_CAMFF|Campylobacter:0.1310855245,(A7GXF6|KAD_CAMC5|Campylobacter:0.1042553252,A7ZEH4|KAD_CAMC1|Campylobacter:0.1410498898):0.0762796581):0.0516110375,A7I057|KAD_CAMHC|Campylobacter:0.4207974159):0.0920053832,(A7H4H3|KAD_CAMJD|Campylobacter:0.2836529956,B9KFZ2|KAD_CAMLR|Campylobacter:0.0649802076):0.1278086906):0.1393418751,A6QAE9|KAD_SULNB|Sulfurovum:0.4636108369):0.0542310793,(Q7M8A5|KAD_WOLSU|Wolinella:0.1927956638,B2UTK9|KAD_HELPS|Helicobacter:0.5265890174):0.0550125429):0.0263007492,Q7VFA6|KAD_HELHP|Helicobacter:0.2254379804):0.0800361698,B9L9Y8|KAD_NAUPA|Nautilia:0.2260830484):0.1177578266,A6Q322|KAD_NITSB|Nitratiruptor:0.2650084516):1.6082981227):0.2227593993,(((((B8HMS3|KAD_CYAP4|Cyanothece:0.6786345070,Q8YPJ8|KAD1_NOSS1|Nostoc:0.4595547266):0.0945919507,Q31L26|KAD_SYNE7|Synechococcus:0.5216476359):0.0934497499,Q2JIK8|KAD_SYNJB|Synechococcus:0.5622204565):0.0807223737,Q110C6|KAD_TRIEI|Trichodesmium:0.7851332023):0.0868639876,(P73302|KAD1_SYNY3|Synechocystis:0.7137184404,Q8DML4|KAD_THEVB|Thermosynechococcus:1.0815186943):0.1214855422):0.1081794955):0.0179296796,Q7UN00|KAD_RHOBA|Rhodopirellula:1.5493350100):0.1024470316,(C0R000|KAD_BRAHW|Brachyspira:0.7926416365,((A5FMV7|KAD_FLAJ1|Flavobacterium:0.2315513720,A6GZB9|KAD_FLAPJ|Flavobacterium:0.1502286778):0.6190012940,(((((A6L0Z9|KAD_PHOV8|Phocaeicola:0.1073145532,Q89ZJ0|KAD_BACTN|Bacteroides:0.0418778284):0.0508377205,Q64XA6|KAD_BACFR|Bacteroides:0.0648510859):0.2736880053,A6LD69|KAD_PARD8|Parabacteroides:0.3048099018):0.0933636573,B2RIY8|KAD_PORG3|Porphyromonas:0.7698233843):0.1382320968,B6YRA7|KAD_AZOPC|Azobacteroides:0.8048611149):0.2882020777):0.1848053094):0.2221061451):0.0489183614):0.0524511574):0.0731648341):0.1153819333):0.0655011282):0.0517794582):0.0370004219,(Q67JW4|KAD_SYMTH|Symbiobacterium:0.4968236284,Q0AUK1|KAD_SYNWW|Syntrophomonas:0.7392852371):0.1661487732):0.0829617538):0.0433095125,(B0TC77|KAD_HELMI|Heliobacterium:0.3429594445,Q250L1|KAD_DESHY|Desulfitobacterium:0.3853538436):0.1019774069):0.0592424844,B2A4G2|KAD_NATTJ|Natranaerobius:0.6677997093):0.1626757447):0.0850162508):0.0897207150,((((A2RC35|KAD_STRPG|Streptococcus:0.1015688321,((((A3CK85|KAD_STRSV|Streptococcus:0.0772841516,A8AZK4|KAD_STRGC|Streptococcus:0.1244712831):0.0293462364,A4VYR4|KAD_STRS2|Streptococcus:0.1817706644):0.0279224395,(B9DSX1|KAD_STRU0|Streptococcus:0.1111765937,C0M6X3|KAD_STRE4|Streptococcus:0.1390563361):0.0710046128):0.0390395876,Q8DS33|KAD_STRMU|Streptococcus:0.1718773608):0.0486411249):0.1542847072,Q03IH2|KAD_STRTD|Streptococcus:0.1149694890):0.1802085640,P27143|KAD_LACLC|Lactococcus:0.2222607492):0.1682013768,(((B2G8V7|KAD_LIMRJ|Limosilactobacillus:0.0657022754,B2GDU8|KAD_LIMF3|Limosilactobacillus:0.1887611142):0.1184263708,Q88XW5|KAD_LACPL|Lactiplantibacillus:0.2402753570):0.1146881249,(Q839E3|KAD_ENTFA|Enterococcus:0.2447698642,((B3WAJ7|KAD_LACCB|Lacticaseibacillus:0.2309674841,Q38UT2|KAD_LATSS|Latilactobacillus:0.2674707552):0.0581411283,((A8YXM6|KAD_LACH4|Lactobacillus:0.1049062780,Q04BZ4|KAD_LACDB|Lactobacillus:0.1411807873):0.0912390273,Q046A5|KAD_LACGA|Lactobacillus:0.0370244587):0.5014789976):0.0952351895):0.0828895939):0.0719366320):0.1380125432);
+
+ALISIM COMMAND
+--------------
+To simulate an alignment of the same length as the original alignment, using the tree and model parameters estimated from this analysis, you can use the following command:
+
+--alisim simulated_MSA -t /home/alx/Projects/adenylate-kinase-conservation/revised-model-selection/model-adequacy/iqtree/fixed_LG_I_R9__symtest.treefile -m "LG+I{0.0462053}+R9{0.0308934,0.00937029,0.0534729,0.0798576,0.132875,0.213692,0.150891,0.409514,0.117684,0.687579,0.156758,1.08876,0.132502,1.49342,0.066158,1.94756,0.112561,2.90455}" --length 308
+
+To mimic the alignment used to produce this analysis, i.e. simulate an alignment of the same length as the original alignment, using the tree and model parameters estimated from this analysis *and* copying the same gap positions as the original alignment, you can use the following command:
+
+iqtree -s /home/alx/Projects/adenylate-kinase-conservation/data/processed/v2/msa/primary_linsi.fasta --alisim mimicked_MSA
+
+To simulate any number of alignments in either of the two commandlines above, use the --num-alignments options, for example mimic 100 alignments you would use the command line:
+
+iqtree -s /home/alx/Projects/adenylate-kinase-conservation/data/processed/v2/msa/primary_linsi.fasta --alisim mimicked_MSA --num-alignments 100
+
+For more information on using AliSim, please visit: www.iqtree.org/doc/AliSim
+
+TIME STAMP
+----------
+
+Date and time: Sat Dec  5 04:47:32 2026
+Total CPU time used: 13445.9 seconds (3h:44m:5s)
+Total wall-clock time used: 1711.75 seconds (0h:28m:31s)
+

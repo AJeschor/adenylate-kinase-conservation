@@ -1,0 +1,97 @@
+{
+  "label": "#4 extended sensitivity grid; read-only; reproducible; NOT a multiplicity addition; cells unadjusted across the sweep; no timing statements.",
+  "n_cells": 23,
+  "rho_range": [
+    -0.5323591901704277,
+    -0.4439470020502367
+  ],
+  "any_cell_breaks_no_ci_includes_zero": false,
+  "cells_breaking_no_ci_includes_zero": [],
+  "baseline_rho": -0.5145854458649615,
+  "baseline_OR": 20.0,
+  "baseline_EF": 8.0,
+  "baseline_n": 209,
+  "baseline_n_highly_conserved": 57,
+  "baseline_n_conserved_exposed": 19,
+  "gap_T_base": 0.5,
+  "hc_P_base": 75.0,
+  "gap_threshold_T_load_bearing": false,
+  "hc_percentile_P_load_bearing": false,
+  "conserved_exposed_set_size_varies": true,
+  "n_varies": true,
+  "current_conserved_exposed_n19_reproduced_at_baseline": true,
+  "honest_scope": "Sensitivity sweep of stated boundaries only; cells unadjusted; NOT added to multiplicity families; NOT independent review; conservation/RSA constructs unchanged; residues not independent; no new claim; current paper not modified; no timing statements.",
+  "any_material_OR_EF_change_vs_baseline": true,
+  "or_ef_note": "OR/EF magnitude is recomputed per cell; conserved-exposed set size and remainder change with T/P, so per-cell OR/EF differ from baseline mechanically. 'load-bearing' here = break no-CI-includes-zero, loss of conserved-exposed enrichment significance, or conclusion change; current OR 20.00 EF 8.00 (functional) and dynamics OR~2.00 EF~1.53 reproduced at baseline.",
+  "conclusion_unchanged_everywhere": true,
+  "conclusion_definition": "no-CI-includes-zero for primary rho; reproduced OR/EF conserved-exposed; no new claim",
+  "functional_CE_enrichment_significant_everywhere": true,
+  "current_conserved_exposed_n19_OR20_EF8_reproduced_at_baseline": true,
+  "dynamics_limb_baseline_null": true,
+  "dynamics_limb_significant_in_cells": [
+    {
+      "dimension": "A_gap_threshold_T",
+      "value": 0.3,
+      "cliffs_delta": 0.21618071972681907,
+      "q": 0.0238642802386428,
+      "OR_note": 2.2782608695652176
+    },
+    {
+      "dimension": "A_gap_threshold_T",
+      "value": 0.25,
+      "cliffs_delta": 0.22202923722680556,
+      "q": 0.025997400259974004,
+      "OR_note": 2.55609756097561
+    },
+    {
+      "dimension": "A_gap_threshold_T",
+      "value": 0.2,
+      "cliffs_delta": 0.2346872985170858,
+      "q": 0.021331200213312,
+      "OR_note": 2.4783783783783786
+    },
+    {
+      "dimension": "A_gap_threshold_T",
+      "value": 0.1,
+      "cliffs_delta": 0.28966032101530415,
+      "q": 0.0071992800719928,
+      "OR_note": 2.958064516129032
+    },
+    {
+      "dimension": "A_gap_threshold_T",
+      "value": 0.0,
+      "cliffs_delta": 0.42266571632216676,
+      "q": 0.0017331600173316,
+      "OR_note": 4.431372549019608
+    }
+  ],
+  "dynamics_CE_significant_in_cells": [
+    {
+      "dimension": "A_gap_threshold_T",
+      "value": 0.0,
+      "OR": 4.431372549019608,
+      "EF": 3.0588235294117645,
+      "q": 0.014298570142985701
+    },
+    {
+      "dimension": "B_highly_conserved_percentile_P",
+      "value": 50.0,
+      "OR": 2.6041666666666665,
+      "EF": 1.7777777777777777,
+      "q": 0.019998000199980003
+    },
+    {
+      "dimension": "B_highly_conserved_percentile_P",
+      "value": 60.0,
+      "OR": 2.6041666666666665,
+      "EF": 1.7777777777777777,
+      "q": 0.019598040195980403
+    }
+  ],
+  "dynamics_note": "baseline dynamics limb null (OR~2.00 EF~1.53; q); reproduced at baseline; in this extended sweep, stricter gap T (and lower hc P in two cells) can make the dynamics contrast significant; UNADJUSTED sensitivity, NOT a global multiplicity addition; does not rescue residue-level dynamics from domain-membership caveat.",
+  "q_convention": "output p + per-cell BH q; sensitivity across cells unadjusted; not added to paper multiplicity families; per-cell q family size = number of testable tests in cell (NOT paper BH-20); OR+EF together + proportions + CI + p + q; OR never shown alone.",
+  "gap_threshold_T_load_bearing_including_dynamics": true,
+  "hc_percentile_P_load_bearing_including_dynamics": false,
+  "any_break_of_no_ci_includes_zero": false,
+  "any_loss_of_conserved_exposed_enrichment_significance": false
+}

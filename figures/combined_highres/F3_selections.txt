@@ -1,0 +1,12 @@
+# Selections for the F3 structure panels (PyMOL syntax; chain A).
+# Both panels must use the same explicit scale: the two files have different
+# data ranges (conservation 0-100, RSA 0-81.8), so an unbounded spectrum would
+# silently put them on different scales.
+# conserved & exposed (n = 19)
+select conserved_exposed, chain A and resi 9+10+12+14+15+28+33+36+53+56+58+61+88+119+129+149+156+158+167
+# invariant sites, rate = 0 (n = 14)
+select invariant, chain A and resi 7+12+13+32+56+85+88+92+119+123+156+158+159+167
+# gap-rule exclusions carry a negative B-factor
+select excluded, chain A and b < -0.5
+spectrum b, white_blue, polymer and not excluded, minimum=0, maximum=100
+color grey70, excluded

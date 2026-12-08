@@ -1,0 +1,2 @@
+table	n_ce_open	n_ce_closed	mcnemar_b	mcnemar_c	mcnemar_exact_p	or_open	or_closed	or_open_ci	or_closed_ci	ef_open	ef_closed	annotated_open	annotated_closed	bg_annotated_open	bg_annotated_closed	log_or_difference	log_or_diff_ci	n_bootstrap_usable
+{'both': 3, 'open_only': 16, 'closed_only': 1, 'neither': 189}	19	4	16	1	0.000274658203125	20.0	2.2948717948717947	[6.853470385583299, 58.364591585808064]	[0.2300137514265446, 22.896181303229348]	8.0	1.971153846153846	12/19	1/4	15/190	26/205	2.1650552944028276	[0.018501292016159743, 3.8972399221642777]	10000

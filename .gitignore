@@ -58,3 +58,23 @@ tools/
 
 # Local reference PDFs in literature/Reference Papers/ (not manuscript source)
 literature/Reference Papers/
+
+# LaTeX build output (rebuild with latexmk)
+*.aux
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.blg
+*.bbl
+*.synctex.gz
+
+# Large regenerable IQ-TREE intermediates in the model-revision work
+# (bootstrap tree sets, checkpoints, ML distance matrices); data/ keeps its own
+revised-model-selection/**/*.ufboot
+revised-model-selection/**/*.ckp.gz
+revised-model-selection/**/*.mldist
+revised-model-selection/**/*.bionj
+
+# Upstream CSE BibTeX style repo (own git clone; styles used are copied into manuscript/)
+literature/CSE-BibTeX-bibliography-styles/

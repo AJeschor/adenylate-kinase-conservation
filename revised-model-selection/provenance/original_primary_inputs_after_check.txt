@@ -1,0 +1,4 @@
+data/processed/v2/msa/primary_linsi.fasta: OK
+data/processed/v2/iqtree/primary.treefile: OK
+data/processed/v2/iqtree/primary.rate: OK
+data/processed/v2/iqtree/primary.iqtree: OK

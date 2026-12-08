@@ -1,0 +1,14 @@
+PATH=/home/alx/.opencode/bin:/home/alx/.bun/bin:/home/alx/.local/bin:/home/alx/.nvm/versions/node/v26.13.1/bin:/home/alx/.local/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/var/lib/snapd/snap/bin
+PWD=/home/alx/Projects/adenylate-kinase-conservation
+SHELL=/bin/zsh
+HOSTNAME=Hal9000
+LC_ALL=<unset>
+LANG=en_CA.UTF-8
+KMP_AFFINITY=<unset>
+OMP_NUM_THREADS=<unset>
+OMP_DYNAMIC=<unset>
+OMP_SCHEDULE=<unset>
+OMP_PROC_BIND=<unset>
+OMP_PLACES=<unset>
+Linux Hal9000 7.3.6-300.fc45.x86_64 #1 SMP PREEMPT_DYNAMIC Mon Nov 23 18:24:22 UTC 2026 x86_64 GNU/Linux
+12

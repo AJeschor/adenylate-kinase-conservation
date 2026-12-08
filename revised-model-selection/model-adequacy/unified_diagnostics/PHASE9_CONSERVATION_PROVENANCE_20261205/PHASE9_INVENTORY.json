@@ -1,0 +1,476 @@
+{
+  "task": "Phase 9 read-only conservation provenance audit and Step 2 preparation",
+  "mode": "READ_ONLY; no modify/delete/rename/overwrite/move/regenerate; no inference; no conservation; no stats; no manuscript",
+  "phase8_decision": {
+    "original_model_retained": "Q.YEAST+I+G4",
+    "provisional_and_retained": "Q.YEAST+I+G4",
+    "LG+I+R7": "numerical sensitivity only",
+    "no_revised_model_promotion": true,
+    "no_revised_conservation_recalculation": true,
+    "no_revised_H1_H2_H3": true,
+    "no_manuscript_modification": true
+  },
+  "observed_evidence_vs_interpretation_vs_recommendation": "labels used in report",
+  "retained_original_model_analysis": {
+    "model_used_for_parameter_estimation": "Q.YEAST+I+G4",
+    "model_selection": "iqtree3 -m TEST, ModelFinder BIC; Best-fit model according to BIC = Q.YEAST+I+G4",
+    "command": "iqtree3 -s data/processed/v2/msa/primary_linsi.fasta -m TEST --rate -seed 20261129 -T 8 -pre data/processed/v2/iqtree/primary",
+    "exact_command_variant_recorded": "scripts/run_pipeline_v2.sh line 105 uses pre data/processed/v2/iqtree/primary; logs/RUN-021 command uses -pre v2/iqtree/primary relative to data/processed; no --redo recorded",
+    "tree_used_for_rate_estimation": "data/processed/v2/iqtree/primary.treefile (ML tree inferred from same MSA; not -te for original primary)",
+    "site_rate_used_for_conservation": "data/processed/v2/iqtree/primary.rate",
+    "site_rate_type": "IQ-TREE --rate empirical-Bayes posterior mean site rate; Site,Rate,Cat,C_Rate; only Rate parsed; Cat/C_Rate not used",
+    "conservation_mapping_used": "data/processed/v2/conservation/primary_mapping.tsv",
+    "shannon_baseline_used_for_optional_merge": "data/processed/v2/conservation/primary_shannon.tsv",
+    "alignment": "data/processed/v2/msa/primary_linsi.fasta",
+    "conservation_output": "data/processed/v2/conservation/primary_phylo.tsv",
+    "seed": "20261129",
+    "threads": "-T 8",
+    "software": "IQ-TREE 3.1.4",
+    "python": "3.11.16",
+    "not_documented": [
+      "random seed internal SPRNG not explicit",
+      "epsilon not explicit",
+      "KMP/OMP/AVX+FMA not explicit",
+      "duration_seconds empty",
+      "RUN-023 input_files empty",
+      "parent_run_id empty",
+      "RUN-023 random_seed empty",
+      "no checkpoint reuse explicitly recorded",
+      "no bitwise reproducibility claim"
+    ],
+    "separate_from_phase8_fixed_re_run": "revised-model-selection/fixed_model_comparison/iqtree/fixed_QYEAST_I_G4/* uses -m Q.YEAST+I+G4 not -m TEST; numeric differences; NOT the conservation input"
+  },
+  "conservation_transformation": {
+    "conservation_score": "conservation_score = -rate (negated empirical-Bayes posterior mean site rate); higher=more conserved; invariant rate=0 -> score=0 maximum",
+    "conservation_raw": "raw IQ-TREE Rate preserved",
+    "site_rate_raw": "raw IQ-TREE Rate preserved",
+    "normalization_scaling_ranking": "No normalization/scaling/ranking for conservation_score; conservation_norm is SEPARATE min-max normalization of conservation_score over reference residues; span=(hi-lo) or 1; NaN excluded; no primary score threshold; no rank output",
+    "conservation_entropy": "separate Shannon baseline merged; not used in -rate score; Shannon unweighted gaps excluded",
+    "gap_rule": "gap_occupancy from Shannon; gap_excluded = gap_occupancy > 0.5; excluded residues retained in tables; default threshold .5; script sensitivity .3/.2 exists but not applied in v2 pipeline; downstream n=209 excludes five gap-rule residues; NOT DOCUMENTED exhaustive application downstream beyond recorded scripts",
+    "rate_missing": "rate missing -> NaN conservation_score, empty output, qc_flag=NO_RATE; no fabrication; no Rate=0 created; invariant Rate=0 retained finite",
+    "Cat_C_Rate": "Cat integer highest-posterior category (0 invariant,1 slow...); C_Rate corresponding rate; NOT used by goal4_iqtree_conservation.py; distinct from Rate; no conservation classification in Phase9",
+    "gaps_insertions_missing_ambiguous": "alignment gaps/non-standard excluded from Shannon; reference gaps not emitted to mapping; unmapped/missing excluded QC; P69441->4AKE-A->1AKE-A 1:1; insertion_code blank; no modeling; NOT DOCUMENTED exhaustive original insertion handling beyond recorded fields"
+  },
+  "reference_mapping": {
+    "reference_accession": "P69441",
+    "reference_name": "E. coli K-12 adenylate kinase",
+    "reference_sequence_record": "data/reference/P69441_uniprot.json",
+    "reference_length_alignment_reference": "214 residues (P69441 1-214); 308 aligned columns; 355 sequences",
+    "reference_structures": "P69441 == 4AKE chain A == 1AKE chain A; 214 residues 1-214 identical; data/reference/structures/4AKE.pdb; data/reference/structures/1AKE.pdb",
+    "mapping_columns": "column_id, alignment_column, pdb_chain=A, pdb_resseq, insertion_code=blank, aa, reference_resnum, reference_aa",
+    "mapping_rows": "primary_mapping.tsv 214 data rows + header; primary_phylo.tsv 214 data rows + header; no duplicates documented; complete mapping claimed in recorded outputs; NOT revalidated in Phase9; NOT DOCUMENTED if all original runtime QC retained",
+    "alignment_site_vs_reference_residue": "alignment_column 1..308 distinct from reference_resnum/pdb_resseq 1..214; reference gaps not mapped; non-reference columns not emitted",
+    "gap_excluded_reference_residues": "A186,E187,A188,G189,N190 (A186-N190); gap fraction >0.5; retained in conservation table; excluded downstream; n=209",
+    "analyzed_reference_residues": "n=214 conservation; n=209 downstream after gap rule; n=14 invariant/rate0; NOT conservation calculation in Phase9",
+    "muscle/v1_note": "v2 uses MAFFT L-INS-i; v1/stale scripts may differ; NOT silently corrected"
+  },
+  "software_provenance": {
+    "IQ-TREE": "3.1.4 built Sep 29 2026",
+    "Python": "3.11.16",
+    "MAFFT": "7.526 L-INS-i localpair maxiterate1000 thread1 reorder",
+    "CD-HIT": "4.8.1",
+    "MUSCLE": "5.3 sensitivity",
+    "FreeSASA": "2.2.1 downstream not conservation",
+    "env": ".conda/ak-conservation; manifests/conda-linux-64.explicit.txt; manifests/software-versions*",
+    "runs": "RUN-019 mapping/Shannon; RUN-021 IQ-TREE Q.YEAST+I+G4; RUN-023 conservation_score=-rate; RUN-024/030 downstream not Phase9 conservation; scripts/run_pipeline_v2.sh",
+    "command_conservation": "goal4_iqtree_conservation.py --rate-file V.rate --mapping A_mapping.tsv --conservation-in A_shannon.tsv --out V_phylo.tsv",
+    "command_mapping_shannon": "goal4_conservation.py MSA --ref P69441 --out-conservation V_shannon.tsv --out-mapping V_mapping.tsv"
+  },
+  "files": [
+    {
+      "path": "data/processed/v2/msa/primary_linsi.fasta",
+      "role": "alignment",
+      "exists": true,
+      "size_bytes": 144803,
+      "sha256": "210b824acf7a0f4988d0e54441d9b2a40183fef5008f6320f5f5110d0536d07f",
+      "evidence": "sha256 210b824a...; 355x308",
+      "notes": "355 sequences 308 aa columns"
+    },
+    {
+      "path": "data/processed/v2/curated/nr90_ref.fasta",
+      "role": "curated CD-HIT90 reference-forced input",
+      "exists": true,
+      "size_bytes": 108665,
+      "sha256": "d183bb65fd58c59a04099d4f38c342f470351c874831c48c9ae9ef914a9617a9",
+      "evidence": "v2 primary source",
+      "notes": "P69441 forced"
+    },
+    {
+      "path": "data/processed/v2/curated/cdhit90.clstr",
+      "role": "CD-HIT90 provenance",
+      "exists": true,
+      "size_bytes": 29140,
+      "sha256": "8088dda5a8086dad76406028d542bbcc9dd8654d949218496e7dc37064e9ae59",
+      "evidence": "untouched",
+      "notes": "not modified"
+    },
+    {
+      "path": "data/processed/v2/iqtree/primary.iqtree",
+      "role": "original model/tree stats",
+      "exists": true,
+      "size_bytes": 85735,
+      "sha256": "f58dd1a38e4ad1df24714c9f35ce3ae70781a3b90e648694adc8df786546f7f4",
+      "evidence": "ModelFinder + tree reconstruction",
+      "notes": "Q.YEAST+I+G4; logL -80772.1166; k=709; n=308; BIC 165606.8739; original screening separate"
+    },
+    {
+      "path": "data/processed/v2/iqtree/primary.treefile",
+      "role": "tree used for rate estimation",
+      "exists": true,
+      "size_bytes": 20589,
+      "sha256": "d3f1c3991811324ea275fe6eaf49206d461ed4d39fa45d634562e5fa618e9d27",
+      "evidence": "primary.treefile",
+      "notes": "unrooted; no support in original"
+    },
+    {
+      "path": "data/processed/v2/iqtree/primary.rate",
+      "role": "IQ-TREE site rates",
+      "exists": true,
+      "size_bytes": 7169,
+      "sha256": "4732242297ea5ee6c48286fe6a20255b211c9a82e952ff7d5a6079a2c3dcc29e",
+      "evidence": "Site,Rate,Cat,C_Rate",
+      "notes": "308 sites; empirical Bayes; Rate only used"
+    },
+    {
+      "path": "data/processed/v2/iqtree/primary.log",
+      "role": "original IQ-TREE log",
+      "exists": true,
+      "size_bytes": 39107,
+      "sha256": "dbf629da710b0fa84b7edafe3bc4d8b1860fa86d8ebad9d8018e5af3ea501e3c",
+      "evidence": "commands/outputs",
+      "notes": "original"
+    },
+    {
+      "path": "data/processed/v2/iqtree/primary.model.gz",
+      "role": "ModelFinder model cache",
+      "exists": true,
+      "size_bytes": 24127,
+      "sha256": "f61c27053ec2a1d2fcf4352d2b2bc1a635d84a5aa2a6e2cb9e60cdcae705b1c7",
+      "evidence": "NOT conservation input",
+      "notes": "separate; no checkpoint reuse in Phase9"
+    },
+    {
+      "path": "data/processed/v2/iqtree/primary.ckp.gz",
+      "role": "IQ-TREE checkpoint",
+      "exists": true,
+      "size_bytes": 114382,
+      "sha256": "b6f97e6948e7bb1fc7bfb990608c0d1d7567b38f98a0f937ad90923e18b3800f",
+      "evidence": "not reused",
+      "notes": "NOT DOCUMENTED original checkpoint policy; Phase9 no checkpoints"
+    },
+    {
+      "path": "data/processed/v2/conservation/primary_mapping.tsv",
+      "role": "reference mapping",
+      "exists": true,
+      "size_bytes": 5259,
+      "sha256": "5ddb2ec113980f538fcf1d7b99af934998cfded5eb27f63e63bb5debb8caa5ee",
+      "evidence": "214 rows",
+      "notes": "locked"
+    },
+    {
+      "path": "data/processed/v2/conservation/primary_shannon.tsv",
+      "role": "Shannon baseline",
+      "exists": true,
+      "size_bytes": 19985,
+      "sha256": "b80df6f67b311a5efa212480af90ad732d7abc96c06884004e13fc311a5ce6ce",
+      "evidence": "308 columns",
+      "notes": "optional merge"
+    },
+    {
+      "path": "data/processed/v2/conservation/primary_phylo.tsv",
+      "role": "original conservation scores",
+      "exists": true,
+      "size_bytes": 18670,
+      "sha256": "ec66e933a48a347233c947eee9798276e838e7623d7aa2ca19f4558ae6afa2a2",
+      "evidence": "conservation_score=-rate",
+      "notes": "214 rows; no modification"
+    },
+    {
+      "path": "appendix/primary.treefile",
+      "role": "appendix copy tree",
+      "exists": true,
+      "size_bytes": 20589,
+      "sha256": "d3f1c3991811324ea275fe6eaf49206d461ed4d39fa45d634562e5fa618e9d27",
+      "evidence": "not Phase9 modified",
+      "notes": "copy"
+    },
+    {
+      "path": "appendix/primary.rate",
+      "role": "appendix copy site rates",
+      "exists": true,
+      "size_bytes": 7169,
+      "sha256": "4732242297ea5ee6c48286fe6a20255b211c9a82e952ff7d5a6079a2c3dcc29e",
+      "evidence": "not Phase9 modified",
+      "notes": "copy"
+    },
+    {
+      "path": "appendix/primary_phylo.tsv",
+      "role": "appendix copy conservation",
+      "exists": true,
+      "size_bytes": 18670,
+      "sha256": "ec66e933a48a347233c947eee9798276e838e7623d7aa2ca19f4558ae6afa2a2",
+      "evidence": "not Phase9 modified",
+      "notes": "copy"
+    },
+    {
+      "path": "appendix/primary_mapping.tsv",
+      "role": "appendix copy mapping",
+      "exists": true,
+      "size_bytes": 5259,
+      "sha256": "5ddb2ec113980f538fcf1d7b99af934998cfded5eb27f63e63bb5debb8caa5ee",
+      "evidence": "not Phase9 modified",
+      "notes": "copy"
+    },
+    {
+      "path": "appendix/primary_shannon.tsv",
+      "role": "appendix copy Shannon",
+      "exists": true,
+      "size_bytes": 19985,
+      "sha256": "b80df6f67b311a5efa212480af90ad732d7abc96c06884004e13fc311a5ce6ce",
+      "evidence": "not Phase9 modified",
+      "notes": "copy"
+    },
+    {
+      "path": "scripts/run_pipeline_v2.sh",
+      "role": "original v2 pipeline",
+      "exists": true,
+      "size_bytes": 12669,
+      "sha256": "372790a41bea353383ef8280aba03b900486cbc9db62c2544fe9fe684e077498",
+      "evidence": "lines 103-139",
+      "notes": "Q.YEAST+I+G4; no conservation re-run"
+    },
+    {
+      "path": "scripts/goal4_conservation.py",
+      "role": "mapping + Shannon",
+      "exists": true,
+      "size_bytes": 5320,
+      "sha256": "d26cc1b806145226b8b4e193adcc7305a0a2d1ddb90a5ced786206c1568c767e",
+      "evidence": "P69441; STD; gap",
+      "notes": "NOT DOCUMENTED stale model mention BLOSUM62+F+I+G4 in docstring"
+    },
+    {
+      "path": "scripts/goal4_iqtree_conservation.py",
+      "role": "conservation transformation",
+      "exists": true,
+      "size_bytes": 6228,
+      "sha256": "6467c371ec0c09337bae0831e7310347959498d52d883dffcda848fd8b75484e",
+      "evidence": "-rate; .5; minmax",
+      "notes": "Cat/C_Rate ignored"
+    },
+    {
+      "path": "scripts/run_goal4.sh",
+      "role": "older v1/goal4 pipeline",
+      "exists": true,
+      "size_bytes": 3524,
+      "sha256": "548bec38792d57a1963d31fb6e845096d34a63cddc77781103322e15baa6d95a",
+      "evidence": "conflicting BLOSUM62+F+I+G4",
+      "notes": "NOT authoritative for v2; not corrected"
+    },
+    {
+      "path": "appendix/goal4_iqtree_conservation.py",
+      "role": "appendix copy scorer",
+      "exists": true,
+      "size_bytes": 6228,
+      "sha256": "6467c371ec0c09337bae0831e7310347959498d52d883dffcda848fd8b75484e",
+      "evidence": "not modified",
+      "notes": "copy"
+    },
+    {
+      "path": "appendix/goal4_conservation.py",
+      "role": "appendix copy mapping",
+      "exists": true,
+      "size_bytes": 5320,
+      "sha256": "d26cc1b806145226b8b4e193adcc7305a0a2d1ddb90a5ced786206c1568c767e",
+      "evidence": "not modified",
+      "notes": "copy"
+    },
+    {
+      "path": "appendix/run_pipeline_v2.sh",
+      "role": "appendix copy v2 pipeline",
+      "exists": true,
+      "size_bytes": 12669,
+      "sha256": "372790a41bea353383ef8280aba03b900486cbc9db62c2544fe9fe684e077498",
+      "evidence": "not modified",
+      "notes": "copy"
+    },
+    {
+      "path": "logs/RUN-019.log",
+      "role": "mapping/Shannon run",
+      "exists": true,
+      "size_bytes": 2841,
+      "sha256": "f4d376b819a640efb0830d3d4264290c86fb536b6af88883c0ed5e6457604606",
+      "evidence": "input_files empty",
+      "notes": "duration empty"
+    },
+    {
+      "path": "logs/RUN-021.log",
+      "role": "IQ-TREE run",
+      "exists": true,
+      "size_bytes": 1506,
+      "sha256": "d6d72ad70937894773b637ff518034b89a54d32dcb8f8055606eae688b48e2e1",
+      "evidence": "Q.YEAST+I+G4 checksums",
+      "notes": "duration empty; sha recorded"
+    },
+    {
+      "path": "logs/RUN-023.log",
+      "role": "conservation tables",
+      "exists": true,
+      "size_bytes": 2161,
+      "sha256": "56c7eae91d6f7078f220e9dd5187d507a04131016195e34105f2aa0817be2865",
+      "evidence": "-rate; no inputs",
+      "notes": "input_files empty; random_seed empty; NOT DOCUMENTED"
+    },
+    {
+      "path": "logs/RUN-024.log",
+      "role": "downstream RSA",
+      "exists": true,
+      "size_bytes": 2163,
+      "sha256": "856cba93722fcf932710215de21f6460d5f2ab9fab7ddf4909d34d7e5caf804e",
+      "evidence": "not Phase9 conservation",
+      "notes": "not recalculated"
+    },
+    {
+      "path": "logs/RUN-030.log",
+      "role": "posthoc",
+      "exists": true,
+      "size_bytes": 4958,
+      "sha256": "4d552460af0ac72c82245e5bcb75900cbd71edd22bac4e1871f68556abee5ed7",
+      "evidence": "not Phase9; not modified",
+      "notes": "posthoc not model promotion"
+    },
+    {
+      "path": "results/03_conservation.md",
+      "role": "existing report",
+      "exists": true,
+      "size_bytes": 3919,
+      "sha256": "c7dc187af9512c39536d9508001c8ac61a7f7f8ba3e2ed8a64ad2e47878f211f",
+      "evidence": "score=-rate; 214; n209 downstream",
+      "notes": "top ModelFinder table vs final log discrepancy not corrected"
+    },
+    {
+      "path": "appendix/03_conservation.md",
+      "role": "appendix report copy",
+      "exists": true,
+      "size_bytes": 3919,
+      "sha256": "c7dc187af9512c39536d9508001c8ac61a7f7f8ba3e2ed8a64ad2e47878f211f",
+      "evidence": "not modified",
+      "notes": "copy"
+    },
+    {
+      "path": "appendix/software-versions.md",
+      "role": "provenance note",
+      "exists": true,
+      "size_bytes": 4921,
+      "sha256": "1071400c3cdeaefbd132ab472b05458807543c4f7731969e04ab3eacd9ccb52e",
+      "evidence": "correction says superseded v1 only; also earlier BLOSUM62+I+G4 /tmp note",
+      "notes": "not silently resolve"
+    },
+    {
+      "path": "manifests/software-versions.md",
+      "role": "software manifest",
+      "exists": true,
+      "size_bytes": 4921,
+      "sha256": "1071400c3cdeaefbd132ab472b05458807543c4f7731969e04ab3eacd9ccb52e",
+      "evidence": "Q.YEAST+I+G4; provisional v1 note",
+      "notes": "read"
+    },
+    {
+      "path": "docs/execution_steps.md",
+      "role": "historical provenance",
+      "exists": true,
+      "size_bytes": 45834,
+      "sha256": "43f091f154b0f0e4182454a923653f34f633bb7ea94c0aee7546bd8e776ffbad",
+      "evidence": "stale BLOSUM62 discrepancy recorded",
+      "notes": "not corrected"
+    },
+    {
+      "path": "PROJECT_OVERVIEW_AND_RESEARCH_STATE.md",
+      "role": "project state",
+      "exists": true,
+      "size_bytes": 38572,
+      "sha256": "311a27bbfb0514f3e982a4c0a2764d38074d68cdca709c50670e7937640bacc5",
+      "evidence": "historical discrepancies recorded",
+      "notes": "not corrected"
+    },
+    {
+      "path": "revised-model-selection/provenance/run_record.json",
+      "role": "revised provenance",
+      "exists": true,
+      "size_bytes": 8584,
+      "sha256": "6717b39a51f1a74e5436dafabb24fc2c3dba8d36972bd7cacc56b6db560c0359",
+      "evidence": "not original conservation",
+      "notes": "candidate_count issue preserved"
+    },
+    {
+      "path": "revised-model-selection/model-adequacy/unified_diagnostics/decision_gate/PHASE8_DECISION_GATE.md",
+      "role": "Phase8",
+      "exists": true,
+      "size_bytes": 4448,
+      "sha256": "5bcdfc90db8b69946a610a8686935f902813b42ce68ff8b9e044470765d40c58",
+      "evidence": "original retained; no-go",
+      "notes": "not modified"
+    },
+    {
+      "path": "data/reference/P69441_uniprot.json",
+      "role": "reference record",
+      "exists": true,
+      "size_bytes": 49105,
+      "sha256": "43e7e0ba2bf6b254752c11889687ac9a01f15e7207ad0925f595908b3f74ee82",
+      "evidence": "P69441",
+      "notes": "not modified"
+    },
+    {
+      "path": "data/reference/structures/4AKE.pdb",
+      "role": "reference structure",
+      "exists": true,
+      "size_bytes": 309339,
+      "sha256": "ff798ee8791878eb58bac1c6bed32042f51b455512ac93b50bda8fa0ff0e7f78",
+      "evidence": "4AKE-A",
+      "notes": "not modified"
+    },
+    {
+      "path": "data/reference/structures/1AKE.pdb",
+      "role": "reference structure",
+      "exists": true,
+      "size_bytes": 357777,
+      "sha256": "651e952f55f1317f50f4e82b7f0e99053397032cd8da5b2896f79d0af9f619a9",
+      "evidence": "1AKE-A",
+      "notes": "not modified"
+    },
+    {
+      "path": "data/README.md",
+      "role": "data docs",
+      "exists": true,
+      "size_bytes": 4702,
+      "sha256": "73dfb7280a706b3ea70427b098d52eab095992e9bf0c15f38ceecf8bdf1662ed",
+      "evidence": "Q.YEAST+I+G4; primary_phylo",
+      "notes": "not modified"
+    },
+    {
+      "path": "manuscript/methods.md",
+      "role": "manuscript read-only",
+      "exists": true,
+      "size_bytes": 22188,
+      "sha256": "2299ebee558b05d02b83289dd612d559f3d41976eba7cd32382b9e0c2feaf76f",
+      "evidence": "existing statements inspected; NOT EDITED",
+      "notes": "not modified"
+    }
+  ],
+  "NOT DOCUMENTED": [
+    "exact duration for RUN-019/021/023 (duration_seconds empty)",
+    "RUN-023 input_files empty",
+    "RUN-023 random_seed empty",
+    "RUN-023 parent_run_id empty",
+    "RUN-019 input_files empty",
+    "internal SPRNG recorded? no",
+    "epsilon recorded for original primary? no",
+    "KMP/OMP/AVX+FMA recorded for original primary? no",
+    "original no-checkpoint policy? no",
+    "whether original conservation input files exactly match current checksums at time of RUN-023 beyond recorded output sha",
+    "stale v1 BLOSUM62 vs Q.YEAST v2 conflict not silently resolved",
+    "no proof model adequacy",
+    "no proof numerical reproducibility",
+    "not revalidated conservation arithmetic in Phase9",
+    "no structural analysis performed"
+  ]
+}

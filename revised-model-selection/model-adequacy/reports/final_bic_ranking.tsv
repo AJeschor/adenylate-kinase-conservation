@@ -1,0 +1,7 @@
+rank	model	prefix	logL	k	n	AIC	BIC	DeltaBIC	tree_length	n_minus_k_minus_1	nearzero_lt0.0032	canonical_source
+1	LG+I+R7	fixed_LG_I_R7	-80455.4327	720	308	162350.8653	165036.5371	0	172.2005	-413	2	revised-model-selection/fixed_model_comparison/iqtree/fixed_LG_I_R7/fixed_LG_I_R7.iqtree
+2	Q.YEAST+I+R8	fixed_QYEAST_I_R8	-80468.3887	722	308	162380.7775	165073.9095	37.3724	184.2382	-415	2	revised-model-selection/fixed_model_comparison/iqtree/fixed_QYEAST_I_R8/fixed_QYEAST_I_R8.iqtree
+3	LG+I+R9	fixed_LG_I_R9	-80475.4242	724	308	162398.8483	165099.4406	62.9035	174.4419	-417	1	revised-model-selection/fixed_model_comparison/iqtree/fixed_LG_I_R9/fixed_LG_I_R9.iqtree
+4	LG+I+R8	fixed_LG_I_R8	-80484.7374	722	308	162413.4747	165106.6068	70.0697	172.8888	-415	1	revised-model-selection/fixed_model_comparison/iqtree/fixed_LG_I_R8/fixed_LG_I_R8.iqtree
+5	Q.YEAST+I+G4	fixed_QYEAST_I_G4	-80764.1671	709	308	162946.3342	165590.9750	554.4379	170.3746	-402	3	revised-model-selection/fixed_model_comparison/iqtree/fixed_QYEAST_I_G4/fixed_QYEAST_I_G4.iqtree
+6	LG+I+G4	fixed_LG_I_G4	-80794.2758	709	308	163006.5516	165651.1923	614.6552	150.1443	-402	2	revised-model-selection/fixed_model_comparison/iqtree/fixed_LG_I_G4/fixed_LG_I_G4.iqtree

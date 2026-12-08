@@ -1,0 +1,2 @@
+cd /home/alx/Projects/adenylate-kinase-conservation
+.conda/ak-conservation/bin/iqtree3 -s data/processed/v2/msa/primary_linsi.fasta -st AA -m MFP --merit BIC --cmin 2 --cmax 10 --rate -seed 20261129 -T 8 -pre revised-model-selection/independent_reproduction/iqtree/reproduced_MFP_BIC_primary --redo > revised-model-selection/independent_reproduction/logs/reproduced_MFP_BIC_primary.stdout 2>&1

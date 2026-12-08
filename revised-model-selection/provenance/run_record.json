@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0",
+  "run_id": "REVISED-MODEL-SELECTION-PHASE1-001",
+  "phase": "Phase 1 only; extended model selection and candidate tree reconstruction; no promotion",
+  "stage": "revised_model_selection_candidate",
+  "tool": "IQ-TREE",
+  "tool_version": "IQ-TREE version 3.1.4 for Linux x86_64; built Sep 29 2026",
+  "executable": ".conda/ak-conservation/bin/iqtree3",
+  "command": "cd /home/alx/Projects/adenylate-kinase-conservation\n.conda/ak-conservation/bin/iqtree3 -s data/processed/v2/msa/primary_linsi.fasta -st AA -m MFP --merit BIC --cmin 2 --cmax 10 --rate -seed 20261129 -T 8 -pre revised-model-selection/iqtree/extended_MFP_BIC_primary --redo > revised-model-selection/logs/extended_MFP_BIC_primary.stdout 2>&1",
+  "working_directory": "/home/alx/Projects/adenylate-kinase-conservation",
+  "started_at": "2026-12-04T14:31:58-05:00",
+  "finished_at": "2026-12-04T15:45:45-05:00",
+  "duration_seconds_wall_clock": 4427.24,
+  "duration_iqtree_total_wall_clock_seconds": 4427.23,
+  "duration_iqtree_total_cpu_seconds": 35071.214,
+  "exit_code": 0,
+  "parameters": {
+    "phase": "Phase 1 only: extended model selection; no primary-model promotion; no downstream reanalysis; no manuscript changes",
+    "analysis_label": "revised_model_selection_candidate",
+    "tool": "IQ-TREE",
+    "tool_version": "3.1.4 for Linux x86_64; built Sep 29 2026",
+    "executable": ".conda/ak-conservation/bin/iqtree3",
+    "input_alignment": "data/processed/v2/msa/primary_linsi.fasta",
+    "sequence_type": "AA",
+    "model_mode": "MFP",
+    "model_finder_extended": true,
+    "model_finder_reconstruct_tree": true,
+    "selection_merit": "BIC",
+    "candidate_restrictions": null,
+    "free_rate_min_categories": 2,
+    "free_rate_max_categories": 10,
+    "free_rate_models_required_by_mode": true,
+    "write_empirical_bayes_site_rates": true,
+    "random_seed": 20261129,
+    "threads": 8,
+    "redo": true,
+    "output_prefix": "revised-model-selection/iqtree/extended_MFP_BIC_primary",
+    "stdout_log": "revised-model-selection/logs/extended_MFP_BIC_primary.stdout",
+    "iqtree_log": "revised-model-selection/iqtree/extended_MFP_BIC_primary.log",
+    "original_baseline": {
+      "model": "Q.YEAST+I+G4",
+      "model_selection_mode": "TEST",
+      "candidate_count": 59,
+      "freerate_in_original_candidate_set": false,
+      "seed": 20261129,
+      "threads": 8,
+      "input_sha256": "210b824acf7a0f4988d0e54441d9b2a40183fef5008f6320f5f5110d0536d07f",
+      "primary_treefile_sha256": "d3f1c3991811324ea275fe6eaf49206d461ed4d39fa45d634562e5fa618e9d27",
+      "primary_rate_sha256": "4732242297ea5ee6c48286fe6a20255b211c9a82e952ff7d5a6079a2c3dcc29e",
+      "primary_iqtree_sha256": "f58dd1a38e4ad1df24714c9f35ce3ae70781a3b90e648694adc8df786546f7f4"
+    },
+    "original_model_screening_bic": 166321.082,
+    "original_model_screening_logL": -81129.221,
+    "original_final_tree_bic": 165606.8739,
+    "original_final_tree_logL": -80772.1166,
+    "original_k": 709,
+    "original_n_sites": 308,
+    "conservation_score_original_unchanged": "conservation_score=-rate",
+    "no_silent_method_or_threshold_changes": true,
+    "existing_posthoc_Q_YEAST_R6_not_used_as_input": true
+  },
+  "input_files": [
+    {
+      "path": "data/processed/v2/msa/primary_linsi.fasta",
+      "sha256": "210b824acf7a0f4988d0e54441d9b2a40183fef5008f6320f5f5110d0536d07f"
+    }
+  ],
+  "output_files": [
+    {
+      "path": "revised-model-selection/iqtree/extended_MFP_BIC_primary.bionj",
+      "sha256": "f9634a95f3fc68131765e501c8f722154b4c1ea4ec9af583dab5643d37fa2104"
+    },
+    {
+      "path": "revised-model-selection/iqtree/extended_MFP_BIC_primary.ckp.gz",
+      "sha256": "5c1daa02f884a6fa3aaefa7375c65c4506e2b312f66c45ecf61131522014f768"
+    },
+    {
+      "path": "revised-model-selection/iqtree/extended_MFP_BIC_primary.iqtree",
+      "sha256": "ee650e3597733957eb17d6f16039b25476f30470d11de30c0d48efcc28c565c9"
+    },
+    {
+      "path": "revised-model-selection/iqtree/extended_MFP_BIC_primary.log",
+      "sha256": "0ea75a277301eff78e1fc0cc966c63c05d36293fb40470e146e369ddfa94b471"
+    },
+    {
+      "path": "revised-model-selection/iqtree/extended_MFP_BIC_primary.mldist",
+      "sha256": "d632a7b59df3aeb1554d988706c7ebcae6664ef7350772349f15f340898ead28"
+    },
+    {
+      "path": "revised-model-selection/iqtree/extended_MFP_BIC_primary.model.gz",
+      "sha256": "e55666e1f1f3f9350b008cac285ef9a6fa86f67199c07ca8b9eb5117aea1e2e2"
+    },
+    {
+      "path": "revised-model-selection/iqtree/extended_MFP_BIC_primary.rate",
+      "sha256": "6d30084d1648ca31355146a2e99e309ba2edb8aa2ec3989862ea898b69ce4935"
+    },
+    {
+      "path": "revised-model-selection/iqtree/extended_MFP_BIC_primary.treefile",
+      "sha256": "66979e59a9947564b87a935b2b21cebde9c118cbea5bc09be9cc5398ad59c814"
+    },
+    {
+      "path": "revised-model-selection/logs/extended_MFP_BIC_primary.stdout",
+      "sha256": "0ea75a277301eff78e1fc0cc966c63c05d36293fb40470e146e369ddfa94b471"
+    }
+  ],
+  "provenance_files": [
+    "revised-model-selection/provenance/phase1_command.txt",
+    "revised-model-selection/provenance/parameters.json",
+    "revised-model-selection/provenance/iqtree_version.txt",
+    "revised-model-selection/provenance/input_manifest.sha256",
+    "revised-model-selection/provenance/output_manifest.sha256",
+    "revised-model-selection/provenance/original_working_tree_before.sha256",
+    "revised-model-selection/provenance/original_working_tree_after_check.txt",
+    "revised-model-selection/provenance/original_working_tree_after_check_exit_code.txt",
+    "revised-model-selection/provenance/original_primary_inputs_before.sha256",
+    "revised-model-selection/provenance/original_primary_inputs_after_check.txt",
+    "revised-model-selection/provenance/original_git_diff_after.txt",
+    "revised-model-selection/provenance/original_git_status_before.txt"
+  ],
+  "selected_model": "LG+I+R8",
+  "model_screening": {
+    "criterion": "BIC",
+    "candidate_count": 177,
+    "model": "LG+I+R8",
+    "logL": -80835.118,
+    "k": 722,
+    "n_sites": 308,
+    "AIC": 163114.236,
+    "BIC": 165807.368,
+    "delta_BIC_reported_by_iqtree": 0.0,
+    "note": "Separate model-screening row; not identical to final reconstructed-tree BIC."
+  },
+  "reconstructed_tree": {
+    "model": "LG+I+R8",
+    "state_frequencies": "model",
+    "rate_heterogeneity": "Invar+FreeRate with 8 categories",
+    "proportion_invariable": 0.0465,
+    "freerate_variable_categories": 8,
+    "category_relative_rates": [
+      0.0097,
+      0.0823,
+      0.2135,
+      0.4101,
+      0.6932,
+      1.1519,
+      1.7104,
+      2.8732
+    ],
+    "category_proportions": [
+      0.0311,
+      0.0535,
+      0.1308,
+      0.1527,
+      0.1237,
+      0.1938,
+      0.1495,
+      0.1183
+    ],
+    "invariant_category_proportion": 0.0465,
+    "logL": -80484.7374,
+    "k": 722,
+    "n_sites": 308,
+    "AIC": 162413.4747,
+    "AICc": 1206425.4747,
+    "BIC": 165106.6068,
+    "total_tree_length": 172.8888,
+    "tree_search_iterations": 707,
+    "treefile": "revised-model-selection/iqtree/extended_MFP_BIC_primary.treefile",
+    "warnings": [
+      "K=722 >= n=308; estimates may be inaccurate",
+      "1 near-zero internal branch <0.0032; treat with caution",
+      "tree is unrooted although drawn with outgroup at root"
+    ]
+  },
+  "site_rates": {
+    "file": "revised-model-selection/iqtree/extended_MFP_BIC_primary.rate",
+    "data_rows": 308,
+    "sites": "1-308",
+    "all_finite": true,
+    "posterior_mean_rate_min": 0.00969,
+    "posterior_mean_rate_max": 2.87317,
+    "posterior_mean_rate_exactly_zero_count": 0,
+    "category_codes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "note": "Category 0 means highest-posterior invariant category; posterior-mean Rate is not automatically zero. No conservation score has been computed."
+  },
+  "original_baseline": {
+    "model": "Q.YEAST+I+G4",
+    "unchanged": true,
+    "original_model_screening_BIC": 166321.082,
+    "original_final_tree_BIC": 165606.8739,
+    "original_treefile_byte_identical": false,
+    "working_tree_checksum_check": "original_working_tree_after_check_exit_code.txt = 0",
+    "original_primary_inputs_check": "original_primary_inputs_after_check.txt",
+    "original_git_diff_empty": true
+  },
+  "no_primary_model_change": true,
+  "no_downstream_analysis": true,
+  "no_manuscript_change": true,
+  "notes": "Candidate output only. Phase 2 evaluation, BIC comparability, reproducibility, conservation recalculation, downstream validation, and manuscript decisions remain outstanding."
+}

@@ -1,0 +1,1 @@
+.conda/ak-conservation/bin/iqtree3 -s data/processed/v2/msa/primary_linsi.fasta -st AA -m LG+I+R9 --rate -seed 20261129 -T 8 -pre revised-model-selection/fixed_model_comparison/iqtree/fixed_LG_I_R9/fixed_LG_I_R9 --redo

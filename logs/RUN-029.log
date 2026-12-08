@@ -1,0 +1,69 @@
+{
+  "command": "iqtree3 -s data/processed/v2/msa/primary_linsi.fasta -te data/processed/v2/iqtree/primary.treefile -m Q.YEAST+{R4,R6,I+G4} --rate -seed 20261129 -T 1 -redo -pre data/processed/posthoc/iqtree/posthoc_{R4,R6,IG4}",
+  "duration_seconds": "",
+  "environment_id": ".conda/ak-conservation; lock manifests/conda-linux-64.explicit.txt",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T15:56:00-05:00",
+  "input_files": [
+    {
+      "path": "data/processed/v2/msa/primary_linsi.fasta",
+      "sha256": "210b824acf7a0f4988d0e54441d9b2a40183fef5008f6320f5f5110d0536d07f"
+    },
+    {
+      "path": "data/processed/v2/iqtree/primary.treefile",
+      "sha256": "d3f1c3991811324ea275fe6eaf49206d461ed4d39fa45d634562e5fa618e9d27"
+    }
+  ],
+  "log_file": "logs/RUN-029.log",
+  "notes": "Motivated by the finding that ModelFinder's -m TEST candidate set (59 models, modelfinder_bic_ranking.tsv) contained no free-rate model. Per-model wall-clock as reported by IQ-TREE: R4 54.90 s, R6 98.38 s, I+G4 36.08 s. BIC is not printed with -te and is recomputed downstream as -2logL + k*ln(308); that convention was verified against the ModelFinder run (logL -81129.221, k=709 -> 166321.08 vs 166321.082 recorded). Does NOT supersede RUN-021/022: the pre-registered model is unchanged.",
+  "operator": "AI agent (scripted)",
+  "output_files": [
+    {
+      "path": "data/processed/posthoc/iqtree/posthoc_R4.rate",
+      "sha256": "cd0cf384dd3df60ef96f74ea0b2d89f6a0fb48976c3e47d417fb9e7a4838cabd"
+    },
+    {
+      "path": "data/processed/posthoc/iqtree/posthoc_R4.iqtree",
+      "sha256": "8f9c23ad88f5a87f5cbd6391fa957e76ee9960efa5848e8e258552945d4c68c6"
+    },
+    {
+      "path": "data/processed/posthoc/iqtree/posthoc_R4.log",
+      "sha256": "5af8eb7ee2f6ac0a06233b17ea7018874cd463f3b2dcf6aa70c2f778ba2d6f62"
+    },
+    {
+      "path": "data/processed/posthoc/iqtree/posthoc_R6.rate",
+      "sha256": "677f4b3d4bb7118a48eb8957d46dd3998e635fdc3ea8b9aaacf1dd0155ebff72"
+    },
+    {
+      "path": "data/processed/posthoc/iqtree/posthoc_R6.iqtree",
+      "sha256": "c532f8f144890ced33939dc5c01dd64e62d21c1fc432fe91cc0f1a0973da1098"
+    },
+    {
+      "path": "data/processed/posthoc/iqtree/posthoc_R6.log",
+      "sha256": "d72d89b8a34d0a1d02e2497e69ee1be79ea44d39f902a1c746ffa9d9cb6d7889"
+    },
+    {
+      "path": "data/processed/posthoc/iqtree/posthoc_IG4.rate",
+      "sha256": "15ca56fb303e42580c48bd49606ebaa25b8e839861196802c92102397769eeb7"
+    },
+    {
+      "path": "data/processed/posthoc/iqtree/posthoc_IG4.iqtree",
+      "sha256": "0ef3a9d9daf40114274d597cbd0c0e5d036297e7a9aacc35a5d35faf996c43ca"
+    },
+    {
+      "path": "data/processed/posthoc/iqtree/posthoc_IG4.log",
+      "sha256": "500ff28951dd04a2c6d4436c22f9a57c15ca79d65d699b7d0a28506eb4cbe3a1"
+    }
+  ],
+  "parameters": "POST-HOC, not pre-registered (D-POSTHOC-001). Three fixed-tree refits on the primary ML tree: Q.YEAST+R4, Q.YEAST+R6 and Q.YEAST+I+G4 (the last as a strictly comparable baseline, since IQ-TREE prints no BIC with -te). KMP_AFFINITY=disabled and -T 1 after an OpenMP affinity abort at -T 2.",
+  "parent_run_id": "RUN-022",
+  "provenance_operator": "AI agent",
+  "random_seed": "20261129",
+  "run_id": "RUN-029",
+  "schema_version": "1.0",
+  "stage": "F2",
+  "started_at": "2026-12-02T15:52:46-05:00",
+  "step": "posthoc-iqtree-freerate",
+  "tool": "IQ-TREE",
+  "tool_version": "IQ-TREE version 3.1.4 for Linux x86 64-bit built Sep 29 2026"
+}

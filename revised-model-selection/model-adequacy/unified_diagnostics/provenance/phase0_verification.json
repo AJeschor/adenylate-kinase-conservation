@@ -1,0 +1,60 @@
+{
+  "root": "/home/alx/Projects/adenylate-kinase-conservation",
+  "revision_dir": "/home/alx/Projects/adenylate-kinase-conservation/revised-model-selection/model-adequacy/unified_diagnostics",
+  "originals_preserved": true,
+  "snapshot_nothing": true,
+  "no_overwrite_delete": true,
+  "no_checkpoint_reuse": true,
+  "alignment": "/home/alx/Projects/adenylate-kinase-conservation/data/processed/v2/msa/primary_linsi.fasta",
+  "alignment_sha256": "210b824acf7a0f4988d0e54441d9b2a40183fef5008f6320f5f5110d0536d07f",
+  "expected_sha256": "210b824acf7a0f4988d0e54441d9b2a40183fef5008f6320f5f5110d0536d07f",
+  "n_sequences": 355,
+  "n_aligned_columns": 308,
+  "n_unique_lengths": [
+    308
+  ],
+  "id_examples": [
+    "A0ALU7|KAD_LISW6|Listeria welshimeri serovar 6b (strain ATCC 35897 / DSM 20650 / CCUG 15529 / CIP 8149 / NCTC 11857 / SLCC 5334 / V8)|len=215",
+    "A4IJK9|KAD_GEOTN|Geobacillus thermodenitrificans (strain NG80-2)|len=217",
+    "C5D3T8|KAD_GEOSW|Geobacillus sp. (strain WCH70)|len=216"
+  ],
+  "id_format": "ACCESSION|GENE|ORGANISM|len=N",
+  "no_KAD_YEAST_or_Saccharomyces_identifier_checked": true,
+  "Q.YEAST": "substitution-matrix source; not a taxon in alignment",
+  "no_+ASC": true,
+  "no_manuscript": true,
+  "no_conservation": true,
+  "iqtree_version": "IQ-TREE version 3.1.4 for Linux x86 64-bit built Sep 29 2026\nDeveloped by Bui Quang Minh, Thomas Wong, Nhan Ly-Trong, Huaiyan Ren\nContributed by Lam-Tung Nguyen, Dominik Schrempf, Chris Bielow,\nOlga Chernomor, Michael Woodhams, Diep Thi Hoang, Heiko Schmidt",
+  "iqtree_binary": "/home/alx/Projects/adenylate-kinase-conservation/.conda/ak-conservation/bin/iqtree3",
+  "seed": 20261129,
+  "threads": "-T 8",
+  "redo": "--redo",
+  "epsilon": 0.01,
+  "SPRNG": "IQ-TREE internal SPRNG",
+  "commands_recorded": [
+    "revised-model-selection/model-adequacy/scripts/run_batch1.sh",
+    "revised-model-selection/model-adequacy/batch2_branch_support/scripts/run_batch2.sh",
+    "Batch1 template iqtree3 -s ... -st AA -m M[+F|+FU] -seed 20261129 -T 8 --redo ...",
+    "Batch2 iqtree3 -s ... -st AA -m M -seed 20261129 -T 8 --redo -B 1000 --alrt 1000 -bnni --boot-trees -pre ..."
+  ],
+  "hardware_reported_by_user": {
+    "model": "Framework Laptop 13 AMD Ryzen 7040 Rev A5",
+    "cpu": "AMD Ryzen 5 7640U 6C/12T Zen4",
+    "gpu": "AMD Radeon 760M",
+    "ram": "32 GiB DDR5",
+    "eGPU": "Tesla P40 24GB not used by CPU IQ-TREE"
+  },
+  "uname": "Linux Hal9000 7.3.6-300.fc45.x86_64 #1 SMP PREEMPT_DYNAMIC Mon Nov 23 18:24:22 UTC 2026 x86_64 GNU/Linux",
+  "nproc": "12",
+  "known_unmodified_provenance_discrepancies": [
+    "model_screening.candidate_count=177 vs original MFP 176",
+    "original_baseline.candidate_count=59 separate",
+    "reproduction 177 + RTREV+F+I+R9",
+    "ModelFinder will test up to 1232 not emitted",
+    "MFP reproducibility not bitwise",
+    "canonical six uses --rate; Batch1 base no --rate",
+    "Batch1 base numeric drift; LG+I+R9 canonical ~ +FU not base",
+    "MarPval/IntPval nan undefined not pass/fail",
+    "K>=n; n-k-1<0; AICc invalid; no effective n; n=308 n=355 n=352 n=707 n=50 n=295 n=227 n=209 distinct"
+  ]
+}
