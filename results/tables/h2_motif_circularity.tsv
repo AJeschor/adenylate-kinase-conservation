@@ -1,0 +1,3 @@
+set	n	members	delta	delta_lo	delta_hi	delta_p	ce_in	ce_total	bg_in	bg_total	odds_ratio	or_lo	or_hi	enrichment_factor	expected_ce_in	enrich_p	haldane
+motif_defined	12	P9, G10, A11, G12, K13, G14, T15, D84, G85, F86, P87, R88	0.837	0.7427	0.9148	9.999e-05	6	13	6	181	25	6.413	97.47	13.92	0.7984	9.999e-05	False
+non_motif_functional	15	T31, R36, K57, L58, V59, Q92, R119, R123, V132, Y133, R156, D158, D159, R167, K200	0.6689	0.4	0.8824	9.999e-05	6	13	9	184	16.67	4.635	59.93	9.436	0.9877	9.999e-05	False
