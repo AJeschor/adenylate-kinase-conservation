@@ -1,0 +1,5 @@
+group	n	open_median	open_q1	open_q3	closed_median	closed_q1	closed_q3	delta_median	delta_q1	delta_q3	n_buried_on_closure	wilcoxon_W	wilcoxon_p	cliffs_delta	mwu_p
+functional	27	0.3042	0.1192	0.3901	0.1203	0.0749	0.191	0.11	0.01655	0.2188	21	32	4.093e-05		
+open_CE_functional	12	0.3571	0.3339	0.4523	0.1804	0.123	0.219	0.2188	0.1858	0.2733	12	0	0.0004883		
+non_functional	182	0.2787	0.06822	0.4337	0.268	0.06748	0.4354	-0.00305	-0.04028	0.03837	78	7254	0.4297		
+delta_functional_vs_non_functional	209													0.5751	1.459e-06

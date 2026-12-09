@@ -1,0 +1,9 @@
+cutoff	state	n_hit	func_hit	func_rest	n_rest	odds_ratio	or_lo	or_hi	enrichment_factor	fisher_p	haldane
+0.1	open	31	18	9	178	26	9.768	69.21	11.48	1.231e-11	False
+0.1	closed	22	13	14	187	17.85	6.505	48.98	7.893	3.339e-08	False
+0.15	open	27	16	11	182	22.61	8.484	60.27	9.805	2.597e-10	False
+0.15	closed	17	9	18	192	10.88	3.734	31.67	5.647	3.263e-05	False
+0.2	open	24	14	13	185	18.52	6.896	49.76	8.301	9.152e-09	False
+0.2	closed	8	4	23	201	7.739	1.811	33.07	4.37	0.01092	False
+0.25	open	19	12	15	190	20	6.853	58.36	8	4.969e-08	False
+0.25	closed	4	1	26	205	2.295	0.23	22.9	1.971	0.4274	False
