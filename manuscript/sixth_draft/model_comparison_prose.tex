@@ -1,0 +1,49 @@
+% Draft prose: primary model vs free-rate benchmark, and model adequacy (not \input).
+% Numbers: scripts/model_comparison_ig4_r6.py -> results/tables/model_comparison_ig4_r6.tsv
+
+% ===================== Methods, Conservation scoring: replaces paragraph 2
+Conservation was estimated from empirical-Bayes posterior mean site rates computed with IQ-TREE 3.1.4 \citep{Wong2026IQTREE3} under ModelFinder selection \citep{Kalyaanamoorthy2017ModelFinder} with a fixed seed. From the 59 models of the \texttt{-\allowbreak{}m TEST} candidate set, Q.YEAST+I+G4 was selected by Bayesian information criterion (BIC), ahead of LG+I+G4 by $\Delta$BIC 33.6; such names refer to the data a matrix was estimated from, not to the data analysed (Appendix C). The selection procedure was fixed before any association was computed, and Q.YEAST+I+G4 is kept as the primary model for that reason rather than because it fits best. Selection by BIC ranks the candidates but does not show that the chosen model is adequate; its limits are set out under Evolutionary-model adequacy in the Discussion. Site rates are model-conditional: LG+I+G4 and BLOSUM62+F+I+G4 re-estimated on the fixed tree agree with the primary rates at Spearman $\rho$ $\geq$ 0.98. Every conservation score reported here comes from the original Q.YEAST+I+G4 rates; alternative models are sensitivity analyses only.
+
+% ===================== Methods, Conservation scoring: replaces paragraph 4 ("Posterior means under four gamma categories ...")
+Posterior means under four gamma categories are coarse: the 209 analysed residues take 64 distinct values, 43 tying at the top-quartile cut-off, so the highly conserved set holds 57 rather than 52; invariant-only and top-tertile definitions are sensitivity analyses. The \texttt{-m TEST} candidate set held no free-rate (\texttt{+R}) model. Q.YEAST+R6, fitted afterwards on the fixed primary tree, fits better and resolves most ties, and it serves as a high-resolution benchmark: every H1 and H2 metric was recomputed under it and is reported beside the primary value (Table 3). It was not adopted as the primary model, because the model would then have been chosen after the results were known; the benchmark shows instead whether any conclusion depends on the coarser scale.
+
+% ===================== Results, Post-hoc analyses, "A finer rate model": replaces paragraph 2, followed by Table 3
+Under +R6 the ties largely dissolve: distinct values rise from 64 to 134, and the share of residues tied with at least one other falls from 72.7\% to 43.1\% (90/209); residues sitting exactly on the cut-off fall from 43 to 4 (Figure 5a), leaving 53 highly conserved. The two score sets correlate at $\rho$ = 0.990, and every primary metric is reproduced under the benchmark (Table 3). The H1 estimates move by at most 0.016 in $\rho$ and 0.015 in $\delta$, in any domain. Functional annotation separates more sharply ($\delta$ 0.796 against 0.744), and the conserved-exposed set, now 17 rather than 19, is more strongly enriched for it (OR 28.32 against 20.00). The mobile-domain contrast remains null ($\delta$ = 0.124 [\textminus{}0.039, 0.286]). A refit of Q.YEAST+I+G4 on the same fixed tree differs from the primary values by at most 0.006, so these differences reflect the rate model rather than the tree. No conclusion depends on the coarse scale. Q.YEAST+I+G4 remains the primary model, and no conservation scores were recalculated.
+
+\noindent
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}@{}}
+\multicolumn{3}{@{}p{\dimexpr\linewidth-4pt\relax}@{}}{\small \textbf{Table 3. Every primary H1 and H2 metric under the primary model and the free-rate benchmark.} Q.YEAST+I+G4 scores are the primary scores; Q.YEAST+R6 was fitted on the fixed primary tree. Intervals are 95\% bootstrap CIs; $\delta$ for H1 compares buried (RSA < 0.10) with exposed (> 0.25) residues; p-values are from 10,000 permutations, unadjusted, and 1/10,001 is the smallest attainable. Enrichment is against all remaining residues.}\\[0.6em]
+\toprule
+Metric & Q.YEAST+I+G4 (primary) & Q.YEAST+R6 (benchmark) \\
+\midrule
+Distinct scores (of 209) & 64 & 134 \\
+Residues tied with another & 72.7\% & 43.1\% \\
+Highly conserved threshold; residues on it & \textminus{}0.1650; 43 & \textminus{}0.1989; 4 \\
+Highly conserved; conserved-exposed & 57; 19 & 53; 17 \\
+\midrule
+$\rho$, all residues & \textminus{}0.515 [\textminus{}0.613, \textminus{}0.404] & \textminus{}0.512 [\textminus{}0.613, \textminus{}0.397] \\
+$\rho$, CORE & \textminus{}0.569 [\textminus{}0.675, \textminus{}0.442] & \textminus{}0.558 [\textminus{}0.669, \textminus{}0.424] \\
+$\rho$, NMP & \textminus{}0.335 [\textminus{}0.681, 0.050] & \textminus{}0.319 [\textminus{}0.679, 0.084] \\
+$\rho$, LID & \textminus{}0.627 [\textminus{}0.782, \textminus{}0.392] & \textminus{}0.627 [\textminus{}0.785, \textminus{}0.381] \\
+$\delta$ buried vs exposed, all & 0.610 [0.478, 0.733] & 0.609 [0.478, 0.734] \\
+$\delta$ buried vs exposed, CORE & 0.664 [0.503, 0.809] & 0.649 [0.477, 0.798] \\
+$\delta$ buried vs exposed, NMP & 0.583 [0.222, 0.889] & 0.569 [0.167, 0.889] \\
+$\delta$ buried vs exposed, LID & 0.615 [0.316, 0.859] & 0.607 [0.291, 0.859] \\
+\midrule
+$\delta$ functional vs rest (n = 27) & 0.744 [0.586, 0.875]; p = 0.0001 & 0.796 [0.628, 0.927]; p = 0.0001 \\
+$\delta$ mobile domain vs CORE (n = 68) & 0.147 [\textminus{}0.011, 0.304]; p = 0.081 & 0.124 [\textminus{}0.039, 0.286]; p = 0.151 \\
+Functional enrichment, conserved-exposed & 12/19 vs 15/190; OR 20.00 [6.85, 58.36]; factor 8.00; p = 0.0001 & 12/17 vs 15/192; OR 28.32 [8.80, 91.14]; factor 9.04; p = 0.0001 \\
+\bottomrule
+\end{tabular}
+}
+
+% ===================== Discussion, Resolution of the conservation score: replaces the paragraph
+Posterior mean site rates under four gamma categories plus an invariant class are coarse: the 209 analysed residues take only 64 distinct values, and 72.7\% share a value with at least one other residue. The rank-based tests handle ties correctly, but the ties reduce resolution among the most conserved positions and make the highly conserved set sensitive to its threshold, 43 residues falling exactly on the cut-off. The free-rate benchmark Q.YEAST+R6 largely removes the problem (134 distinct values; four residues on the cut-off), and every primary metric is reproduced under it (Table 3): the H1 estimates move by at most 0.016, and the functional contrast and enrichment become stronger. The coarse scale therefore costs resolution at individual residues near the threshold, not any conclusion, and those residues should not be over-interpreted. Site rates are also model-conditional; agreement between models was high ($\rho$ $\geq$ 0.98), yet the scores remain estimates rather than measurements \citep{Ashkenazy2016}.
+
+% ===================== Discussion, Evolutionary-model adequacy: replaces the paragraph (two paragraphs)
+Q.YEAST+I+G4 is retained as the primary model because it was the outcome of a selection procedure fixed before the analysis, not because it is the best available. It has been shown only to have the lowest BIC among the 59 candidates screened (screening BIC 166321.08; BIC after the final tree search 165606.87), not to be adequate. With 355 sequences the model has $k = 709$ free parameters, almost all of them branch lengths, against $n = 308$ alignment columns. Small-sample criteria such as AICc are therefore undefined ($n - k - 1 < 0$) and were not used. Neither the columns nor the sequences are independent observations. BIC values from different candidate sets, trees and runs are not directly comparable and are kept separate. A restricted six-model comparison that included free-rate models ranked LG+I+R7 lowest (BIC 165036.54, $k = 720$), and Q.YEAST+R6 improved on Q.YEAST+I+G4 by $\Delta$BIC \textminus{}261.4 ($k = 717$). Adopting either after the results were known would have made the model a product of the findings. Q.YEAST+R6 serves instead as the benchmark against which every primary metric is compared, and no conclusion changes (Table 3).
+
+The adequacy diagnostics point to one specific violation. Composition $\chi^2$ tests flag 61 of the 355 sequences ($p < 0.05$, df = 19), roughly three times the 18 expected by chance alone. The matched-pair tests agree. Overall symmetry is not rejected (p = 0.415; 3.9\% of sequence pairs significant), but 37.5\% of the pairs testable for marginal symmetry differ significantly. The aggregate marginal and internal p-values are undefined and are not counted as passes, and internal symmetry is rarely violated (0.2\% of pairs). Together these suggest a broadly reversible substitution process whose amino-acid composition differs among lineages, which a stationary model with one set of equilibrium frequencies cannot represent. Such a model averages lineage-specific shifts into a single rate per site. Sites whose composition drifts in some lineages can then appear faster, and so less conserved, than they are, while accelerations confined to a few branches are diluted. Two features of the design limit the consequences. The tests are rank-based, so a distortion that rescales rates without reordering sites leaves them unchanged. And conservation ranks are stable across models that treat composition differently: BLOSUM62+F+I+G4, which uses the alignment's own amino-acid frequencies, agrees with the primary scores at $\rho$ $\geq$ 0.98, and the model-free Shannon baseline gives an association in the same direction ($\rho$ = \textminus{}0.434). Reorderings confined to the lineages that fail the test cannot be excluded. Non-stationary and branch-heterogeneous models were not fitted, and no model terms were added on the basis of these diagnostics.

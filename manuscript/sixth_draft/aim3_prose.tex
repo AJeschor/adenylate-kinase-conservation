@@ -1,0 +1,52 @@
+% Draft prose: H3 reframed as Exploratory Aim 3 (not \input).
+% Numbers: scripts/aim3_heterogeneity.py -> results/tables/aim3_heterogeneity.tsv
+
+% ===================== Abbreviations paragraph: replaces the first sentence
+H1 and H2 denote the two hypotheses and H0\textsubscript{1} and H0\textsubscript{2} their null forms; Aim 3 is an exploratory aim with no null hypothesis.
+
+% ===================== Abstract, Methods: replaces "Three hypotheses were examined: ... (H3)."
+Two hypotheses were tested: that buried residues are more conserved than exposed ones (H1), and that highly conserved exposed residues coincide with functionally annotated positions or with the mobile domains (H2). An exploratory aim (Aim 3) described how far conservation varies beyond what accessibility accounts for.
+
+% ===================== Abstract, Results: new sentence after "...is no longer demonstrable, because the mobile domains cover the substrate cleft on closure."
+In exploratory variance partitioning, functional annotation accounted for a further 21\% of the variance in conservation ranks beyond accessibility.
+
+% ===================== Hypotheses: subsection title
+\subsection{Hypotheses and exploratory aim}
+
+% ===================== Hypotheses: replaces the H3 paragraph
+\textbf{Exploratory Aim 3 --- Heterogeneity of conservation beyond solvent accessibility.} Two formal hypotheses are tested; this third aim is descriptive, and no null hypothesis is stated for it. It asks how much of the variation in conservation accessibility leaves unaccounted for, and whether that remainder is concentrated among functionally annotated or mobile-domain residues. Several lines of work suggest it should be: interfaces can impose a constraint separable from burial \citep{Franzosa2009Structural}, population constraint complements evolutionary conservation \citep{MacGowan2024A}, and conformational heterogeneity and helix-terminal plasticity link dynamics to function in Adk \citep{Schrank2013Conformational,Mattsson2025Exploring}. The aim is addressed with three kinds of summary. The first compares the spread of conservation across the three RSA classes. The second compares the conservation--RSA correlation inside and outside the annotated sets. The third partitions the variance in conservation ranks between accessibility and functional annotation. These summaries carry intervals, and the dispersion comparison carries a nominal p-value, but none belongs to a corrected test family or supports a claim that accessibility is insufficient. They describe the data and do not test a hypothesis.
+
+% ===================== Hypotheses: replaces the rationale paragraph
+The rationale is mechanistic: H1 reflects folding and packing requirements, H2 catalytic, binding and dynamic requirements, and Aim 3 the possibility that several selective pressures act together, which one structural variable cannot separate. The hypotheses test associations and correspondence with existing annotations. They do not establish causation or show that conservation alone is sufficient evidence of functional importance, and Aim 3 is descriptive. Each is evaluated using only the conservation, accessibility and annotation data described in the Methods.
+
+% ===================== Methods, Statistical analysis: replaces the last sentence of paragraph 1 ("H3 was descriptive, with no model fitting and no test statistic.")
+Exploratory Aim 3 was descriptive. Conservation spread was compared across the three RSA classes by standard deviation, interquartile range and median absolute deviation, with Levene's test and its median-centred Brown--Forsythe form. The conservation--RSA correlation was estimated within the functional set and within residues with neither annotation. Conservation ranks were partitioned by least squares on RSA rank, functional annotation and their interaction. The dispersion tests and the variance partitioning were added at revision and were not part of the original analysis plan.
+
+% ===================== Methods, Statistical analysis paragraph 2: replace "Sensitivity analyses, H3 quantities and post-hoc analyses" with
+Sensitivity analyses, Aim 3 summaries and post-hoc analyses
+
+% ===================== Results: replaces the H3 paragraph at the end of Robustness, as a new subsection before Post-hoc analyses
+\subsection{Exploratory Aim 3: heterogeneity beyond accessibility}
+
+The quantities in this section are descriptive and lie outside both corrected test families. The Levene and Brown--Forsythe p-values are nominal and unadjusted, and residue non-independence makes them anti-conservative.
+
+Conservation is far less variable among buried residues than among exposed ones. Buried residues are almost uniformly conserved (median \textminus{}0.167; SD 0.250 [0.188, 0.304]; median absolute deviation (MAD) 0.012). Exposed residues range from invariant to fast-evolving (median \textminus{}1.075; SD 0.814 [0.719, 0.888]; MAD 0.541), and partially exposed residues fall between (SD 0.721 [0.465, 0.896]; MAD 0.369). This is the fan shape in Figure 1. The difference in spread is large by both the mean-centred Levene test (W = 16.00, df = 2, 206, p = 3.5 $\times$ 10\textsuperscript{\textminus{}7}) and the more robust Brown--Forsythe form (W = 13.27, p = 3.8 $\times$ 10\textsuperscript{\textminus{}6}).
+
+Two features of the scale qualify this. First, the primary scores are coarse, and buried residues take only 22 distinct values, most at the two lowest-rate categories. Quantile-based summaries are therefore unstable: the buried interquartile range (0.369) is simply the gap between those two categories, and its bootstrap interval is degenerate. The contrast persists on the finer Q.YEAST+R6 scale (buried SD 0.265 and MAD 0.173; exposed SD 0.765 and MAD 0.697; Brown--Forsythe W = 21.18, p = 4.3 $\times$ 10\textsuperscript{\textminus{}9}). Second, conservation is bounded above, because a site cannot evolve more slowly than not at all. A class whose median sits near that bound is compressed, so some narrowing among buried residues would arise without any difference in constraint. The fan shape is therefore best read as buried sites being consistently constrained and exposed sites varying in constraint, rather than as a separately interpretable difference in variance.
+
+The extra spread among exposed residues is partly organised by annotation. Within the 27 functionally annotated residues, conservation is essentially uncorrelated with accessibility ($\rho$ = \textminus{}0.087 [\textminus{}0.462, 0.314]). Among the 125 residues with neither functional annotation nor mobile-domain membership, the correlation is strong ($\rho$ = \textminus{}0.692 [\textminus{}0.768, \textminus{}0.592]). The two sets overlap at 11 positions, so their union is 84 of 209.
+
+Partitioning the variance in conservation ranks puts a size on this. RSA rank alone accounts for 26.5\% of rank variance (R\textsuperscript{2} = 0.265 [0.169, 0.375], the square of the primary $\rho$). Adding functional annotation raises this to 45.3\%, and adding its interaction with RSA raises it to 47.0\% [36.6, 58.5]. Annotation and interaction together therefore add 20.6 percentage points [10.8, 31.6]. Most of the gain comes from the main effect. Annotation accounts for a quarter of the rank variance that RSA leaves unexplained (partial $\eta^2$ = 0.256 [0.140, 0.381]), equivalent to a partial Spearman correlation of 0.506 [0.375, 0.617] between conservation and annotation at fixed accessibility. The interaction adds little (partial $\eta^2$ = 0.032 [0.002, 0.087]). Accessibility relates to conservation very differently inside and outside the functional set, but 27 residues are too few for that difference in slope to hold much of the total variance.
+
+Some functional labels are partly defined by conservation. With the 12 P-loop and DGFPR-loop residues removed and ranks recomputed (n = 197; 15 functional), annotation still adds 11.2 percentage points [3.6, 21.5] (partial $\eta^2$ = 0.152 [0.051, 0.275]). About half the apparent contribution therefore comes from the motifs, but not all of it.
+
+These are partitions of rank variance in one family and one structure. They show that, in this data set, functional annotation is associated with conservation that accessibility does not account for. They do not show that function causes the extra conservation, nor that accessibility is insufficient in any sense beyond this description. The bootstrap intervals assume independent residues and are probably too narrow; the spatial bootstrap suggests by up to about a third.
+
+% ===================== Discussion, Summary of findings: replaces the last sentence of paragraph 2
+And accessibility does not account for conservation alone. In the exploratory partition, functional annotation accounts for a further fifth of the variance in conservation ranks. The correlation all but vanishes within annotated residues while remaining strong among unannotated ones.
+
+% ===================== Appendix D: replaces "Hypothesis tests (H1--H3)"
+Hypothesis tests (H1, H2), Aim 3 summaries
+
+% ===================== Appendix, Post-hoc revision checks rows: add
+Exploratory Aim 3 & \texttt{aim3\_\allowbreak{}heterogeneity.\allowbreak{}py} $\rightarrow$ \texttt{aim3\_\allowbreak{}heterogeneity.\allowbreak{}tsv}

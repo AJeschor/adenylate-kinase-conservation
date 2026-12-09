@@ -1,0 +1,45 @@
+section	quantity	estimate	ci_low	ci_high	note
+dispersion (primary)	SD, buried (n = 61)	0.2501	0.1878	0.3038	
+dispersion (primary)	IQR, buried (n = 61)	0.3688	0.3688	0.3688	
+dispersion (primary)	MAD, buried (n = 61)	0.0116	0.0000	0.3652	
+dispersion (primary)	distinct values, buried	22			median -0.1666
+dispersion (primary)	SD, partial (n = 35)	0.7212	0.4654	0.8958	
+dispersion (primary)	IQR, partial (n = 35)	0.8510	0.3722	1.0055	
+dispersion (primary)	MAD, partial (n = 35)	0.3688	0.1650	0.5338	
+dispersion (primary)	distinct values, partial	18			median -0.5338
+dispersion (primary)	SD, exposed (n = 113)	0.8140	0.7194	0.8876	
+dispersion (primary)	IQR, exposed (n = 113)	0.5414	0.5408	1.9308	
+dispersion (primary)	MAD, exposed (n = 113)	0.5408	0.0661	0.7704	
+dispersion (primary)	distinct values, exposed	35			median -1.0746
+dispersion (primary)	Levene (mean)	16.00			W; df = 2, 206; p = 3.5e-07
+dispersion (primary)	Brown-Forsythe (median)	13.27			W; df = 2, 206; p = 3.8e-06
+dispersion (R6)	SD, buried (n = 61)	0.2649	0.1845	0.3331	
+dispersion (R6)	IQR, buried (n = 61)	0.2409	0.2406	0.3360	
+dispersion (R6)	MAD, buried (n = 61)	0.1732	0.0197	0.2392	
+dispersion (R6)	distinct values, buried	46			median -0.2187
+dispersion (R6)	SD, partial (n = 35)	0.6321	0.4206	0.7834	
+dispersion (R6)	IQR, partial (n = 35)	0.6030	0.3374	1.2033	
+dispersion (R6)	MAD, partial (n = 35)	0.3220	0.1535	0.5629	
+dispersion (R6)	distinct values, partial	26			median -0.4400
+dispersion (R6)	SD, exposed (n = 113)	0.7645	0.6881	0.8282	
+dispersion (R6)	IQR, exposed (n = 113)	0.8463	0.5321	1.8735	
+dispersion (R6)	MAD, exposed (n = 113)	0.6972	0.4082	0.8501	
+dispersion (R6)	distinct values, exposed	76			median -1.2861
+dispersion (R6)	Levene (mean)	27.03			W; df = 2, 206; p = 3.8e-11
+dispersion (R6)	Brown-Forsythe (median)	21.18			W; df = 2, 206; p = 4.3e-09
+rank partition	R2 M1 (RSA)	0.265	0.169	0.375	
+rank partition	R2 M2 (+ functional)	0.453	0.354	0.559	
+rank partition	R2 M3 (+ interaction)	0.470	0.366	0.585	
+rank partition	R2 gain, M3 over M1	0.206	0.108	0.316	
+rank partition	partial eta2, functional | RSA	0.256	0.140	0.381	
+rank partition	partial eta2, interaction | RSA, functional	0.032	0.002	0.087	
+rank partition	partial eta2, functional block (main + interaction) | RSA	0.280	0.153	0.416	
+rank partition	partial Spearman, conservation ~ functional | RSA	0.506	0.375	0.617	
+rank partition, motif residues removed (n = 197)	R2 M1 (RSA)	0.309	0.201	0.429	
+rank partition, motif residues removed (n = 197)	R2 M2 (+ functional)	0.414	0.307	0.530	
+rank partition, motif residues removed (n = 197)	R2 M3 (+ interaction)	0.421	0.311	0.543	
+rank partition, motif residues removed (n = 197)	R2 gain, M3 over M1	0.112	0.036	0.215	
+rank partition, motif residues removed (n = 197)	partial eta2, functional | RSA	0.152	0.051	0.275	
+rank partition, motif residues removed (n = 197)	partial eta2, interaction | RSA, functional	0.011	0.000	0.047	
+rank partition, motif residues removed (n = 197)	partial eta2, functional block (main + interaction) | RSA	0.161	0.055	0.298	
+rank partition, motif residues removed (n = 197)	partial Spearman, conservation ~ functional | RSA	0.390	0.226	0.525	
