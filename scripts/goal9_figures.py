@@ -242,7 +242,10 @@ def fig4(sens, h1, out):
                     (max(hi[yi], 0) + 0.012, yi), va="center", fontsize=6.5,
                     color="#444444")
     ax.set_yticks(y)
-    ax.set_yticklabels(s.description, fontsize=6.5)
+    # goal8 still words the NMP + LID family as the "dynamics set"
+    relabel = {"Dynamics set restricted to evidence tier \u2260 none":
+               "Mobile-domain set restricted to its 11 annotated residues"}
+    ax.set_yticklabels([relabel.get(x, x) for x in s.description], fontsize=6.5)
     ax.set_ylim(-0.8, len(s) - 0.2)
     ax.set_xlim(-0.82, 0.30)
     ax.set_xlabel("Spearman $\\rho$ (conservation vs RSA), 95% bootstrap CI")
@@ -314,7 +317,9 @@ def figS2(h2, out):
     for yi, r in s.iterrows():
         ax.annotate(f"{r.cliffs_delta:+.3f}   {fmt_q(r.q)}", (hi[yi] + 0.02, yi),
                     va="center", fontsize=6.5, color="#444444")
-    labels = [f"{n.replace('_', ' ')}  (n = {k})"
+    # goal6 still keys the NMP + LID family as "dynamics"; label it by what it is.
+    names = {"dynamics": "mobile domain (NMP + LID)"}
+    labels = [f"{names.get(n, n.replace('_', ' '))}  (n = {k})"
               for n, k in zip(s.family, s.n_annotated)]
     ax.set_yticks(y)
     ax.set_yticklabels(labels, fontsize=7)
@@ -325,10 +330,10 @@ def figS2(h2, out):
     ax.set_xlabel("Cliff's $\\delta$, annotated vs remaining residues "
                   "(positive = annotated more conserved)")
     ax.set_title("Functionally annotated residues are more conserved; the "
-                 "dynamics set is not", pad=16)
+                 "mobile domains are not", pad=16)
     fig.text(0.125, 0.885,
-             "'dynamics' membership is identical to LID \u222a NMP, so that row is a "
-             "domain-location contrast, not an independent dynamics result.",
+             "The mobile-domain row is NMP \u222a LID against CORE: a "
+             "domain-location contrast, not a test of residue-level dynamics.",
              fontsize=6, color="#666666", ha="left")
     return save(fig, out, "S2_annotation_effects")
 
@@ -791,9 +796,9 @@ each testable annotation family, with 95% bootstrap CIs and Benjamini\u2013Hochb
 q values from a permutation test on \u03b4 ({thou(m['nperm'])} permutations; family of
 {m['n_h2']} tests). Positive \u03b4 indicates greater conservation among annotated
 residues, and the number of annotated residues is given beside each family label.
-Membership of the conformational-transition ("dynamics") set is identical to membership
-of the LID and NMP domains, so that row is a contrast of domain location rather than an
-independent test of dynamic behaviour, and it overlaps the per-domain analyses in
+The mobile-domain row (NMP plus LID; the conformational-transition set of the annotation
+table) is a contrast of domain location rather than a test of residue-level dynamic
+behaviour, and it overlaps the per-domain analyses in
 Figure 2; its estimate is \u03b4 = {dyn.cliffs_delta:.3f} ({ci(dyn)}, {qtxt(dyn.q)}).
 Annotation is drawn from UniProt and the primary literature and is independent of the
 conservation estimates. {gap_note}. {assoc}

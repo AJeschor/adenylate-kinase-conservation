@@ -1,0 +1,210 @@
+resnum	aa	domain	cons	rsa	rsa_class	highly_conserved	conserved_exposed	mobile_domain	mobile_domain_annotated	evidence_tier	functional	annotations
+1	M	CORE	-0.16498	0.2321	partial	yes	no	no	no	none	no	
+2	R	CORE	-0.53382	0.2226	partial	no	no	no	no	none	no	
+3	I	CORE	-0.53404	0	buried	no	no	no	no	none	no	
+4	I	CORE	-0.53338	0.0016	buried	no	no	no	no	none	no	
+5	L	CORE	-0.53375	0.0145	buried	no	no	no	no	none	no	
+6	L	CORE	-0.17053	0.0299	buried	no	no	no	no	none	no	
+7	G	CORE	-0	0.0848	buried	yes	no	no	no	none	no	
+8	A	CORE	-0.16735	0.0872	buried	no	no	no	no	none	no	
+9	P	CORE	-0.16498	0.3339	exposed	yes	yes	no	no	annotation	yes	p_loop;characterised_mutation
+10	G	CORE	-0.16498	0.3756	exposed	yes	yes	no	no	annotation	yes	nucleotide_binding;p_loop;characterised_mutation
+11	A	CORE	-0.16498	0.0258	buried	yes	no	no	no	annotation	yes	nucleotide_binding;p_loop
+12	G	CORE	-0	0.3338	exposed	yes	yes	no	no	annotation	yes	nucleotide_binding;p_loop
+13	K	CORE	-0	0.1623	partial	yes	no	no	no	annotation	yes	nucleotide_binding;p_loop;lys13;characterised_mutation
+14	G	CORE	-0.16498	0.449	exposed	yes	yes	no	no	annotation	yes	nucleotide_binding;p_loop
+15	T	CORE	-0.16498	0.4622	exposed	yes	yes	no	no	annotation	yes	nucleotide_binding;p_loop
+16	Q	CORE	-0.16498	0.0201	buried	yes	no	no	no	none	no	
+17	A	CORE	-0.16498	0.0701	buried	yes	no	no	no	none	no	
+18	Q	CORE	-1.0746	0.6396	exposed	no	no	no	no	none	no	
+19	F	CORE	-2.3619	0.1003	partial	no	no	no	no	none	no	
+20	I	CORE	-0.53382	0	buried	no	no	no	no	none	no	
+21	M	CORE	-0.53879	0.3066	exposed	no	no	no	no	none	no	
+22	E	CORE	-2.4646	0.6579	exposed	no	no	no	no	none	no	
+23	K	CORE	-2.4646	0.434	exposed	no	no	no	no	none	no	
+24	Y	CORE	-1.0746	0.1502	partial	no	no	no	no	none	no	
+25	G	CORE	-1.0746	0.4336	exposed	no	no	no	no	none	no	
+26	I	CORE	-0.53382	0.0322	buried	no	no	no	no	none	no	
+27	P	CORE	-1.0728	0.1488	partial	no	no	no	no	none	no	
+28	Q	CORE	-0.16498	0.3256	exposed	yes	yes	no	no	none	no	
+29	I	CORE	-0.16498	0.0242	buried	yes	no	no	no	none	no	
+30	S	NMP	-0.16498	0.1272	partial	yes	no	yes	no	none	no	
+31	T	NMP	-0.16498	0.1028	partial	yes	no	yes	yes	annotation	yes	nucleotide_binding
+32	G	NMP	-0	0.2314	partial	yes	no	yes	no	none	no	
+33	D	NMP	-0.16498	0.4133	exposed	yes	yes	yes	no	none	no	
+34	M	NMP	-0.16498	0.0439	buried	yes	no	yes	no	none	no	
+35	L	NMP	-0.16498	0.1585	partial	yes	no	yes	no	none	no	
+36	R	NMP	-0.16498	0.5728	exposed	yes	yes	yes	yes	annotation	yes	nucleotide_binding;catalytic;conserved_arg_cluster
+37	A	NMP	-0.53384	0.2988	exposed	no	no	yes	no	none	no	
+38	A	NMP	-0.16659	0.0485	buried	no	no	yes	no	none	no	
+39	V	NMP	-0.53382	0.1926	partial	no	no	yes	no	none	no	
+40	K	NMP	-1.0739	0.6643	exposed	no	no	yes	no	none	no	
+41	S	NMP	-1.0746	0.441	exposed	no	no	yes	no	none	no	
+42	G	NMP	-1.0746	0.4545	exposed	no	no	yes	no	none	no	
+43	S	NMP	-0.16501	0.255	exposed	no	no	yes	no	none	no	
+44	E	NMP	-1.0746	0.5587	exposed	no	no	yes	no	none	no	
+45	L	NMP	-0.53381	0.2169	partial	no	no	yes	no	none	no	
+46	G	NMP	-0.16498	0	buried	yes	no	yes	no	none	no	
+47	K	NMP	-2.4646	0.4035	exposed	no	no	yes	no	none	no	
+48	Q	NMP	-1.0746	0.3358	exposed	no	no	yes	no	none	no	
+49	A	NMP	-0.16498	0	buried	yes	no	yes	no	none	no	
+50	K	NMP	-0.53382	0.3361	exposed	no	no	yes	no	none	no	
+51	D	NMP	-1.0746	0.4568	exposed	no	no	yes	no	none	no	
+52	I	NMP	-0.95919	0.1401	partial	no	no	yes	no	none	no	
+53	M	NMP	-0.16498	0.3934	exposed	yes	yes	yes	no	none	no	
+54	D	NMP	-0.53382	0.529	exposed	no	no	yes	no	none	no	
+55	A	NMP	-1.0746	0.5129	exposed	no	no	yes	no	none	no	
+56	G	NMP	-0	0.6793	exposed	yes	yes	yes	no	none	no	
+57	K	NMP	-1.0746	0.5169	exposed	no	no	yes	yes	annotation	yes	nucleotide_binding
+58	L	NMP	-0.16498	0.818	exposed	yes	yes	yes	yes	annotation	yes	nucleotide_binding
+59	V	NMP	-0.16498	0.1357	partial	yes	no	yes	yes	annotation	yes	nucleotide_binding
+60	T	CORE	-0.53331	0.4083	exposed	no	no	no	no	none	no	
+61	D	CORE	-0.16498	0.2548	exposed	yes	yes	no	no	none	no	
+62	E	CORE	-1.0746	0.5762	exposed	no	no	no	no	none	no	
+63	L	CORE	-0.53382	0.0778	buried	no	no	no	no	none	no	
+64	V	CORE	-0.16498	0.0783	buried	yes	no	no	no	none	no	
+65	I	CORE	-0.53382	0.0727	buried	no	no	no	no	none	no	
+66	A	CORE	-1.0746	0.2028	partial	no	no	no	no	none	no	
+67	L	CORE	-0.53382	0.0092	buried	no	no	no	no	none	no	
+68	V	CORE	-0.16498	0	buried	yes	no	no	no	none	no	
+69	K	CORE	-1.0746	0.4337	exposed	no	no	no	no	none	no	
+70	E	CORE	-1.0745	0.3051	exposed	no	no	no	no	none	no	
+71	R	CORE	-0.34696	0.1456	partial	no	no	no	no	none	no	
+72	I	CORE	-0.53382	0.1097	partial	no	no	no	no	none	no	
+73	A	CORE	-2.4646	0.606	exposed	no	no	no	no	none	no	
+74	Q	CORE	-1.0746	0.3681	exposed	no	no	no	no	none	no	
+75	E	CORE	-2.4646	0.5949	exposed	no	no	no	no	none	no	
+76	D	CORE	-0.53382	0.3838	exposed	no	no	no	no	none	no	
+77	C	CORE	-0.53382	0.0577	buried	no	no	no	no	none	no	
+78	R	CORE	-2.4646	0.6581	exposed	no	no	no	no	none	no	
+79	N	CORE	-2.4646	0.4551	exposed	no	no	no	no	none	no	
+80	G	CORE	-0.16499	0.0503	buried	no	no	no	no	none	no	
+81	F	CORE	-0.53382	0.0008	buried	no	no	no	no	none	no	
+82	L	CORE	-0.36841	0.0009	buried	no	no	no	no	none	no	
+83	L	CORE	-0.16498	0.0001	buried	yes	no	no	no	none	no	
+84	D	CORE	-0.16498	0.1689	partial	yes	no	no	no	annotation	yes	catalytic;dgfpr_loop
+85	G	CORE	-0	0.2429	partial	yes	no	no	no	annotation	yes	nucleotide_binding;dgfpr_loop
+86	F	CORE	-0.16652	0.0021	buried	no	no	no	no	annotation	yes	nucleotide_binding;dgfpr_loop
+87	P	CORE	-0.16498	0.0108	buried	yes	no	no	no	annotation	yes	nucleotide_binding;dgfpr_loop
+88	R	CORE	-0	0.3387	exposed	yes	yes	no	no	annotation	yes	nucleotide_binding;catalytic;dgfpr_loop;conserved_arg_cluster
+89	T	CORE	-0.16498	0.2333	partial	yes	no	no	no	none	no	
+90	I	CORE	-0.53478	0.325	exposed	no	no	no	no	none	no	
+91	P	CORE	-1.0746	0.5474	exposed	no	no	no	no	none	no	
+92	Q	CORE	-0	0.0392	buried	yes	no	no	no	annotation	yes	nucleotide_binding
+93	A	CORE	-0.16498	0.0225	buried	yes	no	no	no	none	no	
+94	D	CORE	-1.0752	0.2865	exposed	no	no	no	no	none	no	
+95	A	CORE	-0.53382	0.2617	exposed	no	no	no	no	none	no	
+96	M	CORE	-0.16498	0.017	buried	yes	no	no	no	none	no	
+97	K	CORE	-1.0746	0.4014	exposed	no	no	no	no	none	no	
+98	E	CORE	-2.4646	0.6221	exposed	no	no	no	no	none	no	
+99	A	CORE	-1.0746	0.2786	exposed	no	no	no	no	none	no	
+100	G	CORE	-1.0746	0.5529	exposed	no	no	no	no	none	no	
+101	I	CORE	-1.0746	0.0497	buried	no	no	no	no	none	no	
+102	N	CORE	-2.4646	0.4513	exposed	no	no	no	no	none	no	
+103	V	CORE	-0.5339	0.0591	buried	no	no	no	no	none	no	
+104	D	CORE	-0.53382	0.2337	partial	no	no	no	no	none	no	
+105	Y	CORE	-1.0746	0.0792	buried	no	no	no	no	none	no	
+106	V	CORE	-0.16498	0	buried	yes	no	no	no	none	no	
+107	L	CORE	-0.53505	0.0043	buried	no	no	no	no	none	no	
+108	E	CORE	-0.55031	0.1215	partial	no	no	no	no	none	no	
+109	F	CORE	-0.53382	0.0434	buried	no	no	no	no	none	no	
+110	D	CORE	-2.4633	0.2669	exposed	no	no	no	no	none	no	
+111	V	CORE	-0.16498	0.0446	buried	yes	no	no	no	none	no	
+112	P	CORE	-1.0746	0.3754	exposed	no	no	no	no	none	no	
+113	D	CORE	-1.0746	0.2788	exposed	no	no	no	no	none	no	
+114	E	CORE	-1.0749	0.399	exposed	no	no	no	no	none	no	
+115	L	CORE	-1.0746	0.362	exposed	no	no	no	no	none	no	
+116	I	CORE	-0.16572	0	buried	no	no	no	no	none	no	
+117	V	CORE	-0.53398	0.0143	buried	no	no	no	no	none	no	
+118	D	CORE	-2.4646	0.3868	exposed	no	no	no	no	none	no	
+119	R	CORE	-0	0.3042	exposed	yes	yes	no	no	annotation	yes	nucleotide_binding
+120	I	CORE	-0.53258	0.0558	buried	no	no	no	no	none	no	
+121	V	CORE	-0.58969	0.192	partial	no	no	no	no	none	no	
+122	G	LID	-0.53382	0.0516	buried	no	no	yes	no	none	no	
+123	R	LID	-0	0.217	partial	yes	no	yes	yes	annotation	yes	nucleotide_binding;catalytic;conserved_arg_cluster
+124	R	LID	-0.53382	0.2936	exposed	no	no	yes	no	none	no	
+125	V	LID	-0.53382	0.0592	buried	no	no	yes	no	none	no	
+126	H	LID	-0.16498	0.0076	buried	yes	no	yes	no	none	no	
+127	A	LID	-1.0746	0.5439	exposed	no	no	yes	no	none	no	
+128	P	LID	-1.0751	0.6296	exposed	no	no	yes	no	none	no	
+129	S	LID	-0.16498	0.3604	exposed	yes	yes	yes	no	none	no	
+130	G	LID	-0.5338	0.5022	exposed	no	no	yes	no	none	no	
+131	R	LID	-0.53397	0.3039	exposed	no	no	yes	no	none	no	
+132	V	LID	-0.53382	0.4047	exposed	no	no	yes	yes	annotation	yes	nucleotide_binding
+133	Y	LID	-0.16522	0.0711	buried	no	no	yes	yes	annotation	yes	nucleotide_binding
+134	H	LID	-0.16498	0.0408	buried	yes	no	yes	no	none	no	
+135	V	LID	-1.0741	0.2097	partial	no	no	yes	no	none	no	
+136	K	LID	-2.4646	0.6177	exposed	no	no	yes	no	none	no	
+137	F	LID	-1.0746	0.5417	exposed	no	no	yes	no	none	no	
+138	N	LID	-0.53383	0.3528	exposed	no	no	yes	no	none	no	
+139	P	LID	-0.54749	0.4197	exposed	no	no	yes	no	none	no	
+140	P	LID	-0.53382	0.0362	buried	no	no	yes	no	none	no	
+141	K	LID	-1.0672	0.7615	exposed	no	no	yes	no	none	no	
+142	V	LID	-1.0746	0.5362	exposed	no	no	yes	no	none	no	
+143	E	LID	-1.0783	0.4489	exposed	no	no	yes	no	none	no	
+144	G	LID	-0.79891	0.2429	partial	no	no	yes	no	none	no	
+145	K	LID	-1.0757	0.3367	exposed	no	no	yes	no	none	no	
+146	D	LID	-0.16498	0.0069	buried	yes	no	yes	no	none	no	
+147	D	LID	-0.16499	0.2596	exposed	no	no	yes	no	none	no	
+148	V	LID	-1.845	0.6528	exposed	no	no	yes	no	none	no	
+149	T	LID	-0.16498	0.4155	exposed	yes	yes	yes	no	none	no	
+150	G	LID	-0.54847	0.5468	exposed	no	no	yes	no	none	no	
+151	E	LID	-1.0085	0.357	exposed	no	no	yes	no	none	no	
+152	E	LID	-2.4646	0.5048	exposed	no	no	yes	no	none	no	
+153	L	LID	-0.53382	0.0953	buried	no	no	yes	no	none	no	
+154	T	LID	-1.0746	0.4011	exposed	no	no	yes	no	none	no	
+155	T	LID	-0.53382	0.4247	exposed	no	no	yes	no	none	no	
+156	R	LID	-0	0.405	exposed	yes	yes	yes	yes	annotation	yes	nucleotide_binding;catalytic;conserved_arg_cluster
+157	K	LID	-1.0746	0.6531	exposed	no	no	yes	no	none	no	
+158	D	LID	-0	0.337	exposed	yes	yes	yes	yes	inferred	yes	d_orienting
+159	D	LID	-0	0.0072	buried	yes	no	yes	yes	inferred	yes	d_orienting
+160	Q	CORE	-1.0746	0.4254	exposed	no	no	no	no	none	no	
+161	E	CORE	-1.0631	0.3688	exposed	no	no	no	no	none	no	
+162	E	CORE	-1.0743	0.5178	exposed	no	no	no	no	none	no	
+163	T	CORE	-0.53382	0.1582	partial	no	no	no	no	none	no	
+164	V	CORE	-0.16498	0.0126	buried	yes	no	no	no	none	no	
+165	R	CORE	-1.0746	0.3643	exposed	no	no	no	no	none	no	
+166	K	CORE	-1.0746	0.4887	exposed	no	no	no	no	none	no	
+167	R	CORE	-0	0.3131	exposed	yes	yes	no	no	annotation	yes	nucleotide_binding;catalytic;conserved_arg_cluster
+168	L	CORE	-0.17818	0.0191	buried	no	no	no	no	none	no	
+169	V	CORE	-2.4646	0.4809	exposed	no	no	no	no	none	no	
+170	E	CORE	-0.53382	0.4414	exposed	no	no	no	no	none	no	
+171	Y	CORE	-0.16498	0.1256	partial	yes	no	no	no	none	no	
+172	H	CORE	-1.0746	0.3546	exposed	no	no	no	no	none	no	
+173	Q	CORE	-2.4646	0.5872	exposed	no	no	no	no	none	no	
+174	M	CORE	-0.53382	0.3092	exposed	no	no	no	no	none	no	
+175	T	CORE	-0.16498	0.0427	buried	yes	no	no	no	none	no	
+176	A	CORE	-1.0746	0.4938	exposed	no	no	no	no	none	no	
+177	P	CORE	-0.52666	0.426	exposed	no	no	no	no	none	no	
+178	L	CORE	-0.20425	0.0025	buried	no	no	no	no	none	no	
+179	I	CORE	-0.54054	0.1562	partial	no	no	no	no	none	no	
+180	G	CORE	-2.4644	0.3585	exposed	no	no	no	no	none	no	
+181	Y	CORE	-0.60346	0.1311	partial	no	no	no	no	none	no	
+182	Y	CORE	-0.16498	0.0452	buried	yes	no	no	no	none	no	
+183	S	CORE	-2.4646	0.2085	partial	no	no	no	no	none	no	
+184	K	CORE	-2.4646	0.687	exposed	no	no	no	no	none	no	
+185	E	CORE	-1.2664	0.1005	partial	no	no	no	no	none	no	
+191	T	CORE	-1.0746	0.0676	buried	no	no	no	no	none	no	
+192	K	CORE	-2.4646	0.429	exposed	no	no	no	no	annotation	no	
+193	Y	CORE	-0.53382	0.1771	partial	no	no	no	no	none	no	
+194	A	CORE	-2.4646	0.1495	partial	no	no	no	no	none	no	
+195	K	CORE	-2.4646	0.4964	exposed	no	no	no	no	none	no	
+196	V	CORE	-0.53382	0.0307	buried	no	no	no	no	none	no	
+197	D	CORE	-1.0746	0.314	exposed	no	no	no	no	none	no	
+198	G	CORE	-0.16498	0.0974	buried	yes	no	no	no	none	no	
+199	T	CORE	-1.0746	0.3016	exposed	no	no	no	no	none	no	
+200	K	CORE	-1.0746	0.2802	exposed	no	no	no	no	annotation	yes	nucleotide_binding
+201	P	CORE	-2.4646	0.5226	exposed	no	no	no	no	none	no	
+202	V	CORE	-0.53387	0.5302	exposed	no	no	no	no	none	no	
+203	A	CORE	-1.0746	0.5962	exposed	no	no	no	no	none	no	
+204	E	CORE	-2.4646	0.34	exposed	no	no	no	no	none	no	
+205	V	CORE	-0.16498	0.015	buried	yes	no	no	no	none	no	
+206	R	CORE	-1.0746	0.4032	exposed	no	no	no	no	none	no	
+207	A	CORE	-2.4646	0.286	exposed	no	no	no	no	none	no	
+208	D	CORE	-2.4614	0.1437	partial	no	no	no	no	none	no	
+209	L	CORE	-0.53382	0.0108	buried	no	no	no	no	none	no	
+210	E	CORE	-2.4646	0.2858	exposed	no	no	no	no	none	no	
+211	K	CORE	-2.4646	0.6812	exposed	no	no	no	no	none	no	
+212	I	CORE	-1.0746	0.2769	exposed	no	no	no	no	none	no	
+213	L	CORE	-0.53382	0.0575	buried	no	no	no	no	none	no	
+214	G	CORE	-2.4646	0.8023	exposed	no	no	no	no	none	no	

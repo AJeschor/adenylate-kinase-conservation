@@ -1,0 +1,10 @@
+set	test	background	n_set	n_rest	median_set	median_rest	delta	delta_ci_low	delta_ci_high	mwu_p	n_ce	n_bg	ce_in_set	bg_in_set	expected_ce_in_set	haldane	odds_ratio	or_ci_low	or_ci_high	enrichment_factor	perm_p
+mobile_domain	cliffs_delta	all_remaining	68	141	-0.5338	-0.5339	0.147	-0.01053	0.3035	0.083											0.08139
+mobile_domain	enrichment	all_remaining									19	190	9	59	6.174	no	1.998	0.7716	5.175	1.525	0.1959
+mobile_domain	enrichment	exposed_not_conserved									19	94	9	35	7.398	no	1.517	0.5621	4.095	1.272	0.4509
+mobile_domain	enrichment	buried									19	61	9	13	5.21	no	3.323	1.118	9.877	2.223	0.0398
+mobile_domain_annotated	cliffs_delta	all_remaining	11	198	-0.165	-0.5339	0.6162	0.3453	0.8333	0.0005319											0.0005
+mobile_domain_annotated	enrichment	all_remaining									19	190	4	7	1.002	no	6.971	1.832	26.53	5.714	0.0112
+mobile_domain_annotated	enrichment	exposed_not_conserved									19	94	4	2	1.008	no	12.27	2.062	72.96	9.895	0.007099
+mobile_domain_annotated	enrichment	buried									19	61	4	2	1.434	no	7.867	1.314	47.09	6.421	0.025
+mobile_domain_annotated	cliffs_delta	other_functional	11	16	-0.165	-0.165	-0.142	-0.5511	0.2784	0.5244											0.5556
