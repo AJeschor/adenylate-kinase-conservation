@@ -1,0 +1,6 @@
+check	n_sequences	rho	rho_vs_primary_score	rho_p2.5	rho_p97.5	rho_min	rho_max
+primary phylogenetic score (-rate)	355	-0.5146	1				
+Shannon, unweighted	355	-0.4344	0.9128				
+Shannon, genus-weighted	355	-0.4275	0.9093				
+Shannon, one per genus (1000 subsamples)	253	-0.4264		-0.4297	-0.4226		
+-rate, one per genus (10 subsamples, fixed pruned tree)	253	-0.5091	0.9931			-0.513	-0.5054
